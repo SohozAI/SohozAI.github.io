@@ -8,4 +8,6 @@ The earlier *Public Procurement Skill Assessment* portal now lives at https://so
 
 Bangla AI course (31 chapters): https://sohozai.github.io/ai-training/
 
-Bangla cyber security course (12 steps, animated scenes, practice labs): https://sohozai.github.io/cyber-security/
+Bangla cyber security course (12 steps): https://sohozai.github.io/cyber-security/
+
+Daily visitor and course-reader counts come from `count.js` (Abacus counter; one count per browser per day, no names or cookies).
