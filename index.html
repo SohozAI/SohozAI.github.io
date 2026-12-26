@@ -183,7 +183,7 @@ footer{background:var(--deep);color:#d5e8df;padding-block:44px}footer h2{color:#
   <div class="row"><a class="btn" href="https://github.com/SohozAI"><span lang="bn">GitHub</span><span lang="en">GitHub</span></a><a class="btn" href="https://www.kaggle.com/monirhossaindss"><span lang="bn">Kaggle</span><span lang="en">Kaggle</span></a><a class="btn" href="https://sohozai.onedss.services"><span lang="bn">SohozAI</span><span lang="en">SohozAI</span></a></div>
   <small>© <span lang="bn">২০২৬ মনির হোসেন। ব্যক্তিগত ওয়েবসাইট।</span><span lang="en">2026 Monir Hossain. Personal website.</span></small>
 </div></footer>
-<script src="count.js"></script>
+<script src="count.js?v=2"></script>
 <script>
 {
 const LOOK={rina:{s:"#0f8a7a",p:"#0b5f55",h:"#241a16",f:1},officer:{s:"#24508f",p:"#2b3340",h:"#241a16",g:1},guard:{s:"#3f5f3a",p:"#2f3b2c",h:"#241a16",cap:"#22351f"},thief:{s:"#2b2b33",p:"#1c1c22",h:"#111",mask:1},citizen:{s:"#f0ead8",p:"#7b6a52",h:"#d9d9d9",beard:1},vendor:{s:"#fff",p:"#3b3f52",h:"#241a16",tie:1},tester:{s:"#d9772b",p:"#2b3340",h:"#241a16",g:1}};
@@ -223,15 +223,12 @@ $('st').onclick=e=>{const h=e.target.closest('.house'),f=e.target.closest('.fig'
 wlk.style.transform='translate(80px,298px)';addEventListener('resize',pos);visit(0,calm());if(!calm())startTour();
 
 /* গণনা */
-const START='2026-12-26';
-const cnt=async()=>{const C=window.Count,miss=T('এখন দেখা যাচ্ছে না','Not available now'),put=(id,v)=>$(id).innerHTML=v==null?'–':N(v);if(!C){$('cSite').innerHTML='–';return}
- await C.ready.catch?.(()=>{});const g=k=>C.get(k).catch(()=>null),d=C.day();
- const [s,a,c,S,A,Y]=await Promise.all([g('site-'+d),g('ai-'+d),g('cyber-'+d),g('site-total'),g('ai-total'),g('cyber-total')]);
- put('cSite',s);if(s!=null)$('cHero').innerHTML=T(`আজ ${bnD(s)} জন এসেছেন, দেখুন`,`${s} visitors today`);put('cS2',s);put('cAi',a);put('cCy',c);put('tSite',S);put('tAi',A);put('tCy',Y);
- if(s==null){$('since').innerHTML=miss;return}$('since').innerHTML=T('গণনা শুরু ২৬ ডিসেম্বর ২০২৬। একজনকে দিনে একবারই ধরা হয়।','Counting since 26 December 2026. Each person is counted once a day.');
- let cache={};try{cache=JSON.parse(localStorage.getItem('day-counts')||'{}')}catch(e){}const rows=[],keep={};
- for(let n=6;n>=0;n--){const k=C.day(n);if(n==0)rows.push([k,s,(a||0)+(c||0)]);else if(k<START)rows.push([k,null,null]);else if(cache[k])rows.push([k,...(keep[k]=cache[k])]);else{const v=await Promise.all([g('site-'+k),g('ai-'+k),g('cyber-'+k)]);if(v.includes(null))rows.push([k,null,null]);else rows.push([k,...(keep[k]=[v[0],v[1]+v[2]])])}}
- try{localStorage.setItem('day-counts',JSON.stringify(keep))}catch(e){}
+const cnt=async()=>{const C=window.Count,put=(id,v)=>$(id).innerHTML=v==null?'–':N(v);let j=null;try{await C.ready;j=await C.stats()}catch(e){}
+ if(!j){['cSite','cS2','cAi','cCy','tSite','tAi','tCy'].forEach(i=>put(i));$('since').innerHTML=T('এখন দেখা যাচ্ছে না','Not available now');return}
+ const d=j.days[6],o=j.total,s=d.site;put('cSite',s);put('cS2',s);put('cAi',d.ai);put('cCy',d.cyber);put('tSite',o.site);put('tAi',o.ai);put('tCy',o.cyber);
+ $('cHero').innerHTML=T(`আজ ${bnD(s)} জন এসেছেন, দেখুন`,`${s} visitors today`);
+ $('since').innerHTML=T('গণনা শুরু ২৬ ডিসেম্বর ২০২৬। একজনকে দিনে একবারই ধরা হয়।','Counting since 26 December 2026. Each person is counted once a day.');
+ const rows=j.days.map(x=>x.day<'2026-12-26'?[x.day,null,null]:[x.day,x.site,x.ai+x.cyber]);
  const mx=Math.max(4,...rows.flatMap(r=>[r[1]||0,r[2]||0]));$('chart').innerHTML=rows.map(r=>r[1]==null?'<div></div>':`<div><i style="height:${r[1]/mx*82}%"><span>${N(r[1])}</span></i><i style="height:${r[2]/mx*82}%"><span>${N(r[2])}</span></i></div>`).join('');
  const wd=(k,l)=>new Date(k+'T06:00:00Z').toLocaleDateString(l,{weekday:'short',timeZone:'Asia/Dhaka'});$('days').innerHTML=rows.map((r,i)=>`<span>${i==6?T('আজ','Today'):T(wd(r[0],'bn-BD'),wd(r[0],'en-GB'))}</span>`).join('');
  $('chart').setAttribute('aria-label',rows.filter(r=>r[1]!=null).map(r=>`${r[0]}: ${r[1]} visitors, ${r[2]} readers`).join('; '))};

@@ -10,4 +10,4 @@ Bangla AI course (31 chapters): https://sohozai.github.io/ai-training/
 
 Bangla cyber security course (12 steps): https://sohozai.github.io/cyber-security/
 
-Daily visitor and course-reader counts come from `count.js` (Abacus counter; one count per browser per day, no names or cookies).
+Daily visitor and course-reader counts come from `count.js` (self-hosted counter; one count per browser per day, no names or cookies).
