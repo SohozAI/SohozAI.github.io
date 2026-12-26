@@ -99,11 +99,14 @@ label.hsw{padding:12px 16px 0;color:#fff}.pal{display:flex;gap:14px;align-items:
 body.still *{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:600px){.bub{font-size:14px;padding:3px 8px;max-width:66%}header{gap:12px}header>a{display:none}#mv{font-size:13px;padding:2px 7px}.hero p{font-size:18px}}
+.key{background:var(--lemon);padding:12px 18px;border-radius:4px;max-width:none;font-size:19px}
+main details>summary{font-size:19px;padding:8px 0}main details{max-width:none}.ht{min-height:84px}
+.nx{margin-top:10px}.q[hidden]{display:none}.play .cap{min-height:1.6em}
 </style></head><body>
 <header><a href="#start">দপ্তরের সাইবার নিরাপত্তা</a><div class="bar" role="progressbar" aria-label="শেখার অগ্রগতি" aria-valuemin="0" aria-valuemax="12"><i></i><svg id="wk" viewBox="-30 -135 60 140" aria-hidden="true"></svg></div><span id="pct"></span><button id="mv" aria-pressed="false">নড়াচড়া থামাও</button></header>
 <div class="hero" id="hero"><div>
 <div><h1>হাতেকলমে সাইবার নিরাপত্তা</h1>
-<p>একটি সফটওয়্যারকে সরকারি অফিস ভাবো। গেট, কক্ষ, আলমারি, জানালা সবই আছে। কোনটি খোলা রয়ে গেছে, তা খুঁজে বন্ধ করানোই তোমার কাজ।</p><p>যেকোনো অংশ নির্বাচন করো, চোর সেই পথে আসবে। তারপর সুরক্ষা চালু করে আবার দেখো।</p>
+<p>সফটওয়্যার যেন একটি অফিস। কোন পথটি খোলা? একটি অংশ নির্বাচন করো, চোর সেই পথে আসবে।</p>
 <div class="row"><button class="main" id="go">প্রথম ধাপ শুরু করো</button></div></div>
 <div class="office"><div class="stage"><svg id="hs" viewBox="0 0 640 400" role="img" aria-label="একটি অফিস ভবনে চোর ঢোকার চেষ্টা করছে, পাহারাদার আটকাচ্ছে"></svg><div class="bub" hidden></div></div>
 <label class="c hsw"><input type="checkbox" id="hsw"><span>সুরক্ষা চালু</span></label><div class="hb" id="hb"></div><div class="ht" id="ht" aria-live="polite"></div></div>
@@ -111,43 +114,32 @@ body.still *{animation:none!important;transition:none!important}
 <div class="wrap"><nav aria-label="ধাপের তালিকা"><ol id="nav"></ol></nav>
 <main><select id="pick" aria-label="ধাপ নির্বাচন করো"></select>
 
-<section id="start"><h2>এই প্যাক কীভাবে ব্যবহার করবে</h2>
-<p class="lead">লক্ষ্য পেশাদার হ্যাকার হওয়া নয়। লক্ষ্য হলো দপ্তরের সিস্টেমে ঝুঁকি চেনা, ভেন্ডরকে দিয়ে ঠিক করানো, আর সত্যিই ঠিক হয়েছে কি না নিজে যাচাই করা।</p>
-<ol class="flow"><li><b>দেখো</b>প্রতি ধাপে একটি ছোট নাটক, দুইভাবে</li><li><b>ভাঙো</b>পাতার ভেতরের কল্পিত সিস্টেমে ত্রুটি কাজে লাগাও</li><li><b>ঠিক করো</b>প্রতিকার চালু করে আবার চেষ্টা করো</li><li><b>অনুশীলন করো</b>২৬ সপ্তাহের কাজ ও আসল ল্যাব</li></ol>
-<h3>১২ ধাপের পথ</h3><div class="two three">
-<div><h3>ভিত্তি</h3><p>ধাপ ১ থেকে ৩: সিস্টেম কীভাবে চলে, ঝুঁকি কীভাবে মাপে, কোন পরীক্ষা বৈধ।</p></div>
-<div><h3>ত্রুটি ধরা</h3><p>ধাপ ৪ থেকে ৮: লগইন, অনুমতি, ইনজেকশন, ফাইল আপলোড, ফিশিং।</p></div>
-<div><h3>রক্ষা করা</h3><p>ধাপ ৯ থেকে ১২: সার্ভার, লগ, হামলার প্রথম ২৪ ঘণ্টা, নিরীক্ষা ও ভেন্ডর।</p></div></div>
-<h3>সময়ের হিসাব</h3><p>সপ্তাহে ৫ ঘণ্টা ধরে ৬ মাসে প্রায় ১৩০ ঘণ্টা। প্রতি সপ্তাহে ১ ঘণ্টা পড়া, ৩ ঘণ্টা অনুশীলন, ১ ঘণ্টা নিজের ভাষায় নোট। সময় কমে গেলেও ধাপ ৫ (অনুমতি), ধাপ ৯ (সার্ভার) ও ধাপ ১১ (ব্যাকআপ) বাদ দেবে না।</p>
-<div class="note"><p>পাতার সব পরীক্ষাগার কল্পিত এবং ইন্টারনেট ছাড়াই চলে। এখান থেকে কোনো আসল সাইটে কিছু যায় না। তোমার অগ্রগতি শুধু এই ব্রাউজারে জমা থাকে।</p></div>
+<section id="start"><h2>যেভাবে শিখবে</h2>
+<ol class="flow"><li><b>দেখো</b>ছোট একটি দৃশ্য</li><li><b>ভাঙো</b>নকল সিস্টেমে হাত চালাও</li><li><b>ঠিক করো</b>প্রতিকার চালু করো</li><li><b>যাচাই করো</b>৩টি প্রশ্ন</li></ol>
+<p>সবকিছু কল্পিত, আসল কোনো সাইটে কিছু যায় না। সপ্তাহে ৫ ঘণ্টা দিলে ৬ মাসে শেষ হবে।</p>
 <div class="row"><button id="all" aria-pressed="false">সব ধাপ একসঙ্গে দেখাও</button><button id="reset">অগ্রগতি মুছে নতুন করে শুরু</button></div></section>
 
 <section id="system" data-t="সিস্টেম কীভাবে চলে"><h2>সিস্টেম কীভাবে চলে</h2>
-<p class="goal">এই ধাপ শেষে তুমি যেকোনো দাপ্তরিক সফটওয়্যারের ছবি এঁকে দুর্বল জায়গা দেখাতে পারবে।</p>
-<p class="lead">তুমি সাইটে একটি মেনু নির্বাচন করলে ব্রাউজার একটি অনুরোধ পাঠায়। সার্ভার অনুরোধটি যাচাই করে, ডেটাবেজ থেকে তথ্য আনে, তারপর উত্তর ফেরত দেয়।</p>
-<ol class="flow"><li><b>ব্রাউজার</b>নাগরিক বা কর্মীর হাতে। এখানকার কিছুই বিশ্বাস করা যায় না।</li><li><b>ইন্টারনেট</b>পথ। HTTPS থাকলে পথে কেউ পড়তে পারে না।</li><li><b>সার্ভার</b>নিয়ম যাচাইয়ের আসল জায়গা।</li><li><b>ডেটাবেজ</b>তথ্যের আলমারি। শুধু সার্ভার এটি খুলবে।</li></ol>
-<div class="note"><p><b>সবচেয়ে দরকারি কথা:</b> ব্রাউজারে বোতাম লুকালে নিরাপত্তা হয় না। ব্যবহারকারী চাইলে অনুরোধ নিজে বানিয়ে পাঠাতে পারেন। তাই প্রতিটি যাচাই সার্ভারে হতে হবে।</p></div>
-<div class="lab"><h3>পরীক্ষাগার: অনুরোধের ভেতরটা দেখো</h3><p>এটি ব্রাউজারের Network তালিকার নমুনা। একেকটি অনুরোধ নির্বাচন করো এবং ভাবো, এতে সমস্যা কোথায়।</p><div class="row" id="rq"></div><div class="prompt code"><pre id="rqb"></pre></div><p id="rqn" aria-live="polite"></p></div>
-<h3>নিজের সিস্টেমে দেখো (বৈধ ও নিরাপদ)</h3><ol><li>নিজের অ্যাকাউন্টে লগইন করে F12 চেপে Network অংশ খোলো।</li><li>একটি মেনু নির্বাচন করো। কোন অনুরোধ গেল, দেখো।</li><li>Response অংশে দেখো, পর্দায় যা দেখাচ্ছে তার চেয়ে বেশি তথ্য এসেছে কি না।</li><li>শুধু দেখবে। নম্বর বা লেখা বদলে পাঠাবে না, সেটি ধাপ ৫-এ ল্যাবে করবে।</li></ol>
-<h3>সিস্টেমের ছবি আঁকার ৬টি প্রশ্ন</h3><ul><li>কে কে ব্যবহার করে: নাগরিক, কর্মী, অ্যাডমিন, ভেন্ডর?</li><li>কোন তথ্য জমা থাকে এবং কোথায়?</li><li>কোন সার্ভারে চলে, কে তার চাবি রাখে?</li><li>অন্য কোন সিস্টেমের সঙ্গে তথ্য আদান-প্রদান হয়?</li><li>ব্যাকআপ কোথায় যায়?</li><li>কোন সিস্টেম এখন কেউ দেখে না, তবু চালু আছে?</li></ul></section>
+<p class="lead">ব্রাউজার অনুরোধ পাঠায়, সার্ভার যাচাই করে, ডেটাবেজ তথ্য দেয়।</p>
+<div class="lab"><h3>নিজে দেখো: অনুরোধের ভেতরে কী থাকে?</h3><div class="row" id="rq"></div><div class="prompt code"><pre id="rqb"></pre></div><p id="rqn" aria-live="polite"></p></div>
+<p class="key"><b>মনে রাখো:</b> যাচাই হবে সার্ভারে। বোতাম লুকালে নিরাপত্তা হয় না।</p>
+<details><summary>নিজের সাইটে দেখার নিয়ম</summary><ol><li>নিজের অ্যাকাউন্টে ঢুকে F12 চেপে Network খোলো।</li><li>একটি মেনু নির্বাচন করো, Response দেখো।</li><li>পর্দার চেয়ে বেশি তথ্য এলে লিখে রাখো।</li></ol><p>শুধু দেখবে, কিছু বদলাবে না।</p></details>
+<details><summary>সিস্টেম বোঝার ৬টি প্রশ্ন</summary><ul><li>কারা ব্যবহার করে?</li><li>কোন তথ্য কোথায় থাকে?</li><li>সার্ভারের চাবি কার কাছে?</li><li>আর কোন সিস্টেমের সঙ্গে যুক্ত?</li><li>ব্যাকআপ কোথায়?</li><li>কোনটি চালু, অথচ কেউ দেখে না?</li></ul></details></section>
 
 <section id="risk" data-t="ঝুঁকি মাপা"><h2>ঝুঁকি মাপা</h2>
-<p class="goal">এই ধাপ শেষে তুমি দশটি ত্রুটির মধ্যে কোনটি আগে ঠিক করাতে হবে, তা বলতে পারবে।</p>
-<p class="lead">নিরাপত্তা মানে তিনটি জিনিস রক্ষা করা। যেকোনো ঘটনা দেখলে আগে ভাবো, তিনটির কোনটি ভাঙল।</p>
-<div class="two three"><div><h3>গোপনীয়তা</h3><p>যার দেখার কথা, শুধু সে দেখবে।</p><p>ভাঙলে: উপকারভোগীর NID বাইরে চলে গেল।</p></div><div><h3>সঠিকতা</h3><p>তথ্য অনুমতি ছাড়া বদলাবে না।</p><p>ভাঙলে: ভাতার মোবাইল হিসাব নম্বর বদলে গেল।</p></div><div><h3>সচলতা</h3><p>দরকারের সময় সেবা চলবে।</p><p>ভাঙলে: আবেদনের শেষ দিনে সাইট বন্ধ।</p></div></div>
-<h3>ঝুঁকি = ঘটার সম্ভাবনা × ক্ষতির মাত্রা</h3>
-<div class="lab"><h3>পরীক্ষাগার: আগে কোনটি ঠিক করবে?</h3><p>প্রতিটি ত্রুটির সম্ভাবনা ও ক্ষতি নির্বাচন করো। তালিকা নিজে থেকেই ঝুঁকি অনুযায়ী সাজবে।</p><div id="rk"></div><h3>তোমার কাজের ক্রম</h3><ol id="rko" aria-live="polite"></ol><details><summary><small>নমুনা বিচার দেখো</small></summary><p>অন্য অফিসের তথ্য দেখা যাওয়া সবার আগে (৩ × ৩ = ৯)। কারণ লগইন করা যে কেউ পারে, আর ক্ষতি হাজারো মানুষের। ব্যাকআপ পরীক্ষা না হওয়া তার পরে (২ × ৩ = ৬)। পুরোনো নোটিশের সাইটের ত্রুটি এবং লোগোর ভুল শেষে। তোমার বিচার ভিন্ন হতে পারে, তবে কারণ লিখতে পারতে হবে।</p></details></div>
-<h3>হামলাকারী কারা</h3><table class="k"><thead><tr><th>কে</th><th>কী চায়</th><th>কোথা দিয়ে আসে</th></tr></thead><tbody><tr><td>স্বয়ংক্রিয় বট</td><td>যেকোনো দুর্বল সার্ভার</td><td>পুরোনো সফটওয়্যার, সহজ পাসওয়ার্ড</td></tr><tr><td>প্রতারক চক্র</td><td>ভাতার টাকা, NID, মোবাইল নম্বর</td><td>ফিশিং, ফোন, কর্মীর অ্যাকাউন্ট</td></tr><tr><td>ভেতরের কেউ</td><td>তালিকা দেখা বা বদলানো</td><td>প্রয়োজনের চেয়ে বেশি অনুমতি</td></tr><tr><td>মুক্তিপণ চক্র</td><td>তথ্য আটকে টাকা</td><td>ইমেইলের ফাইল, খোলা রিমোট সংযোগ</td></tr></tbody></table></section>
+<p class="lead">সব ত্রুটি সমান নয়। ঝুঁকি = সম্ভাবনা × ক্ষতি।</p>
+<div class="lab"><h3>নিজে করো: আগে কোনটি ঠিক করবে?</h3><div id="rk"></div><h3>তোমার কাজের ক্রম</h3><ol id="rko" aria-live="polite"></ol><details><summary>নমুনা উত্তর</summary><p>অন্যের তথ্য দেখা যাওয়া সবার আগে (৩ × ৩ = ৯), তারপর ব্যাকআপ (২ × ৩ = ৬)। বাকি দুটি পরে।</p></details></div>
+<div class="two three"><div><h3>গোপনীয়তা</h3><p>NID বাইরে গেলে এটি ভাঙে।</p></div><div><h3>সঠিকতা</h3><p>হিসাব নম্বর কেউ বদলালে এটি ভাঙে।</p></div><div><h3>সচলতা</h3><p>শেষ দিনে সাইট বন্ধ হলে এটি ভাঙে।</p></div></div>
+<p class="key"><b>মনে রাখো:</b> নিরাপত্তা মানে এই তিনটি রক্ষা করা।</p>
+<details><summary>হামলা করে কারা?</summary><ul><li><b>বট:</b> পুরোনো সফটওয়্যার আর সহজ পাসওয়ার্ড খোঁজে</li><li><b>প্রতারক:</b> ফোন ও নকল লিংকে টাকা বা তথ্য নেয়</li><li><b>ভেতরের কেউ:</b> বাড়তি অনুমতি কাজে লাগায়</li><li><b>মুক্তিপণ চক্র:</b> তথ্য আটকে টাকা চায়</li></ul></details></section>
 
 <section id="law" data-t="অনুমতি ও আইন"><h2>অনুমতি ও আইন</h2>
-<p class="goal">এই ধাপ শেষে তুমি জানবে কোন পরীক্ষা বৈধ এবং অনুমতিপত্রে কী লিখতে হয়।</p>
-<p class="lead">একই কাজ অনুমতি থাকলে নিরীক্ষা, না থাকলে অপরাধ। ভালো উদ্দেশ্য অনুমতির বিকল্প নয়।</p>
-<div class="two three"><div class="light g"><h3>অনুমতি ছাড়াই</h3><ul><li>এই পাতার পরীক্ষাগার</li><li>PortSwigger-এর অনলাইন ল্যাব</li><li>নিজের কম্পিউটারের Juice Shop</li><li>নিজের অ্যাকাউন্টে F12 দিয়ে শুধু দেখা</li></ul></div><div class="light y"><h3>লিখিত অনুমতি লাগবে</h3><ul><li>দপ্তরের সাইটে ZAP বা Burp চালানো</li><li>দপ্তরের সার্ভারে Nmap চালানো</li><li>অনুরোধের নম্বর বদলে পরীক্ষা</li><li>কর্মীদের কাছে পরীক্ষামূলক ফিশিং ইমেইল</li></ul></div><div class="light r"><h3>কখনো নয়</h3><ul><li>অন্য দপ্তর বা প্রতিষ্ঠানের সিস্টেমে "একটু দেখা"</li><li>চালু সেবায় চাপ দিয়ে অচল করার পরীক্ষা</li><li>পাওয়া আসল তথ্য নামিয়ে রাখা</li><li>ত্রুটির ছবি ফেসবুকে দেওয়া</li></ul></div></div>
-<div class="lab"><h3>পরীক্ষাগার: এটি কি করা যাবে?</h3><p id="lwq"></p><div class="row" id="lwb"></div><p id="lwa" aria-live="polite"></p></div>
-<h3>আইন কী বলে</h3><p><b>সাইবার সুরক্ষা আইন, ২০২৬</b> অনুমতি ছাড়া, অথবা অনুমতির শর্ত ভেঙে, সিস্টেমে ঢোকাকে বে-আইনি প্রবেশ বলে।</p>
-<table class="k"><thead><tr><th>কাজ</th><th>সর্বোচ্চ দণ্ড</th></tr></thead><tbody><tr><td>সাধারণ সিস্টেমে বে-আইনি প্রবেশ, ধারা ১৮</td><td>১ বছর বা ১০ লাখ টাকা, বা দুটিই</td></tr><tr><td>অপরাধের উদ্দেশ্যে প্রবেশ, ধারা ১৮</td><td>২ বছর বা ২০ লাখ টাকা, বা দুটিই</td></tr><tr><td>ঢুকে তথ্য চুরি, নষ্ট বা বদল, ধারা ১৮</td><td>৫ বছর বা ৫০ লাখ টাকা, বা দুটিই</td></tr><tr><td>গুরুত্বপূর্ণ তথ্য পরিকাঠামোতে প্রবেশ, ধারা ১৭</td><td>৫ বছর বা ৫০ লাখ টাকা, বা দুটিই</td></tr><tr><td>সেখানে ঢুকে ক্ষতি করা, ধারা ১৭</td><td>৭ বছর বা ১ কোটি টাকা, বা দুটিই</td></tr></tbody></table>
-<p>নিরাপত্তা পরীক্ষকের জন্য আইনে আলাদা ছাড় খুঁজে পাওয়া যায়নি। তাই লিখিত অনুমতি ও তার শর্ত মেনে চলাই তোমার সুরক্ষা। <b>ব্যক্তিগত উপাত্ত সুরক্ষা আইন, ২০২৬</b>-এর ধারা ২০ অনুযায়ী তথ্য ফাঁসে বড় ক্ষতির আশঙ্কা থাকলে কর্তৃপক্ষকে জানাতে হয়। কত ঘণ্টার মধ্যে, তা প্রবিধানে ঠিক হওয়ার কথা; সেটি জারি হয়েছে কি না নিশ্চিত হওয়া যায়নি।</p><p>এই অংশ আইনের অনলাইন পাঠ ও বিশ্লেষণ থেকে নেওয়া। দাপ্তরিক কাজে গেজেট দেখো এবং আইন শাখার মত নাও।</p>
-<h3>অনুমতিপত্রের খসড়া</h3><div class="prompt"><pre id="lt">বিষয়: [সিস্টেমের নাম]-এর নিরাপত্তা পরীক্ষার অনুমতি
+<p class="lead">অনুমতি থাকলে নিরীক্ষা, না থাকলে অপরাধ।</p>
+<div class="two three"><div class="light g"><h3>করতে পারো</h3><p>এই পাতা, অনলাইন ল্যাব, নিজের কম্পিউটার</p></div><div class="light y"><h3>লিখিত অনুমতি লাগবে</h3><p>দপ্তরের সাইট বা সার্ভারে যেকোনো পরীক্ষা</p></div><div class="light r"><h3>কখনো নয়</h3><p>অন্যের সিস্টেম, সেবা অচল করা, আসল তথ্য নামানো</p></div></div>
+<div class="lab"><h3>নিজে করো: এটি কি করা যাবে?</h3><p id="lwq"></p><div class="row" id="lwb"></div><p id="lwa" aria-live="polite"></p></div>
+<p class="key"><b>মনে রাখো:</b> অনুমতির শর্ত ভাঙাও আইনে বে-আইনি প্রবেশ।</p>
+<details><summary>আইনে দণ্ড কত?</summary><p>সাইবার সুরক্ষা আইন, ২০২৬। সর্বোচ্চ দণ্ড, জেল বা জরিমানা বা দুটিই:</p><table class="k"><tbody><tr><td>শুধু বে-আইনি প্রবেশ (ধারা ১৮)</td><td>১ বছর, ১০ লাখ টাকা</td></tr><tr><td>অপরাধের উদ্দেশ্যে প্রবেশ (ধারা ১৮)</td><td>২ বছর, ২০ লাখ টাকা</td></tr><tr><td>তথ্য চুরি, নষ্ট বা বদল (ধারা ১৮)</td><td>৫ বছর, ৫০ লাখ টাকা</td></tr><tr><td>গুরুত্বপূর্ণ তথ্য পরিকাঠামোতে প্রবেশ (ধারা ১৭)</td><td>৫ বছর, ৫০ লাখ টাকা</td></tr><tr><td>সেখানে ক্ষতি করা (ধারা ১৭)</td><td>৭ বছর, ১ কোটি টাকা</td></tr></tbody></table><p>নিরাপত্তা পরীক্ষকের জন্য আলাদা ছাড় পাওয়া যায়নি। অন্য সাইটের পাঠ থেকে নেওয়া, দাপ্তরিক কাজে গেজেট দেখো।</p><p>তথ্য ফাঁসে বড় ক্ষতির আশঙ্কা থাকলে কর্তৃপক্ষকে জানাতে হয় (ব্যক্তিগত উপাত্ত সুরক্ষা আইন, ২০২৬, ধারা ২০)। কত ঘণ্টার মধ্যে, তা নিশ্চিত হওয়া যায়নি।</p></details>
+<details><summary>অনুমতিপত্রের খসড়া</summary><div class="prompt"><pre id="lt">বিষয়: [সিস্টেমের নাম]-এর নিরাপত্তা পরীক্ষার অনুমতি
 
 ১। পরীক্ষার আওতা: [ঠিকানা ও সার্ভারের তালিকা]। এর বাইরে কোনো সিস্টেমে পরীক্ষা করা হবে না।
 ২। পরীক্ষা হবে টেস্ট কপিতে। চালু সিস্টেমে শুধু [অনুমোদিত কাজ] করা হবে।
@@ -158,122 +150,115 @@ body.still *{animation:none!important;transition:none!important}
 ৭। সমস্যা হলে পরীক্ষা থামিয়ে জানাতে হবে: [নাম ও মোবাইল নম্বর]।
 ৮। প্রতিবেদন যাবে শুধু: [পদবি]।
 
-অনুমোদনকারী: [নাম, পদবি, স্বাক্ষর, তারিখ]</pre><button data-copy="lt">খসড়া কপি করো</button></div><p>হোস্টিং প্রতিষ্ঠান বা ডেটা সেন্টারের আলাদা অনুমতি লাগতে পারে। আগে জেনে নাও।</p></section>
+অনুমোদনকারী: [নাম, পদবি, স্বাক্ষর, তারিখ]</pre><button data-copy="lt">খসড়া কপি করো</button></div><p>হোস্টিং প্রতিষ্ঠানের আলাদা অনুমতি লাগতে পারে।</p></details></section>
 
 <section id="login" data-t="পাসওয়ার্ড ও লগইন"><h2>পাসওয়ার্ড ও লগইন</h2>
-<p class="goal">এই ধাপ শেষে তুমি একটি লগইন পাতার ৮টি দরকারি বিষয় যাচাই করতে পারবে।</p>
-<p class="lead">লগইন হলো গেটের পরিচয়পত্র দেখা। হামলাকারী বেশির ভাগ সময় গেট ভাঙে না, কারও পরিচয়পত্র নিয়ে সোজা ঢোকে।</p>
-<div class="lab"><h3>পরীক্ষাগার: লম্বা না জটিল?</h3><p>দৈর্ঘ্য ও অক্ষরের ধরন বদলে দেখো। এখানে কোনো আসল পাসওয়ার্ড লিখতে হয় না।</p><label for="pl1">দৈর্ঘ্য: <b id="pln"></b></label><input type="range" id="pl1" min="6" max="20" value="8"><div class="f"><label for="pc1">কী কী অক্ষর আছে</label><select id="pc1"><option value="10">শুধু সংখ্যা</option><option value="26">শুধু ছোট হাতের ইংরেজি অক্ষর</option><option value="62">বড়, ছোট অক্ষর ও সংখ্যা</option><option value="94" selected>অক্ষর, সংখ্যা ও চিহ্ন</option></select></div><p class="big" id="pt" aria-live="polite"></p><small>ধরা হয়েছে, পাসওয়ার্ডটি এলোমেলো এবং চুরি হওয়া তালিকার উপর সেকেন্ডে ১ হাজার কোটি বার চেষ্টা চলছে। আসল গতি যন্ত্র ও জমা রাখার পদ্ধতি অনুযায়ী কমবেশি হয়।</small><p><b>তবে:</b> "Dss@1234" চিহ্ন, সংখ্যা ও বড় অক্ষর মিলিয়েও দুর্বল। হামলাকারী এলোমেলো চেষ্টার আগে নাম, সাল আর চেনা ধরন দিয়ে চেষ্টা করে।</p></div>
-<h3>এখনকার নিয়ম</h3><p>মার্কিন মান সংস্থা NIST-এর ২০২৫ সালের নির্দেশনা (SP 800-63B-4) পুরোনো কিছু অভ্যাস বদলে দিয়েছে।</p>
-<div class="two"><div><h3>করো</h3><ul><li>শুধু পাসওয়ার্ডে লগইন হলে অন্তত ১৫ অক্ষর</li><li>সঙ্গে দ্বিতীয় যাচাই থাকলে অন্তত ৮ অক্ষর</li><li>চেনা ও ফাঁস হওয়া পাসওয়ার্ড আটকানো</li><li>পাসওয়ার্ড ম্যানেজার ব্যবহার করতে দেওয়া</li></ul></div><div><h3>বাদ দাও</h3><ul><li>নির্দিষ্ট সময় পরপর সবাইকে বদলাতে বাধ্য করা (ফাঁস হলে অবশ্যই বদলাবে)</li><li>"একটি বড় অক্ষর, একটি চিহ্ন" ধরনের বাধ্যবাধকতা</li><li>পুরো অফিসের জন্য একটি পাসওয়ার্ড</li></ul></div></div>
-<h3>OTP কেন চেষ্টা গুনে আটকাতে হয়</h3><p>৬ অঙ্কের OTP মানে ১০ লাখ সম্ভাবনা। সেকেন্ডে ১০টি চেষ্টা করতে দিলে সব মিলিয়ে দেখতে প্রায় ২৮ ঘণ্টা লাগে। ৫ বার ভুলের পর কোড বাতিল হলে আন্দাজে মেলার সম্ভাবনা ১০ লাখে মাত্র ৫।</p>
-<h3>লগইন পাতা যাচাইয়ের তালিকা</h3><ol><li>ভুল নাম আর ভুল পাসওয়ার্ডে একই বার্তা আসে কি?</li><li>বারবার ভুল করলে থামায় কি?</li><li>অ্যাডমিনের জন্য দ্বিতীয় যাচাই আছে কি?</li><li>প্রথম লগইনে সাময়িক পাসওয়ার্ড বদলাতে বাধ্য করে কি?</li><li>পাসওয়ার্ড ভুলে গেলে পুরোনোটি পাঠায় কি? পাঠালে বড় বিপদ, কারণ সেটি পড়ার মতো করে জমা আছে।</li><li>লগআউটের পর ব্রাউজারের আগের পাতায় ফিরলে তথ্য দেখা যায় কি?</li><li>বদলি বা অবসরে যাওয়া কর্মীর অ্যাকাউন্ট বন্ধ হয় কি?</li><li>কে কখন কোথা থেকে ঢুকল, তার রেকর্ড থাকে কি?</li></ol>
-<div class="note"><p><b>আসল ল্যাব:</b> <a href="https://portswigger.net/web-security/authentication/password-based/lab-username-enumeration-via-different-responses">Username enumeration via different responses</a> এবং <a href="https://portswigger.net/web-security/authentication/multi-factor/lab-2fa-simple-bypass">2FA simple bypass</a></p></div></section>
+<p class="lead">চোর গেট ভাঙে না, কারও পরিচয় নিয়ে সোজা ঢোকে।</p>
+<div class="lab"><h3>নিজে করো: লম্বা না জটিল?</h3><label for="pl1">দৈর্ঘ্য: <b id="pln"></b></label><input type="range" id="pl1" min="6" max="20" value="8"><div class="f"><label for="pc1">কী কী অক্ষর আছে</label><select id="pc1"><option value="10">শুধু সংখ্যা</option><option value="26">শুধু ছোট হাতের ইংরেজি অক্ষর</option><option value="62">বড়, ছোট অক্ষর ও সংখ্যা</option><option value="94" selected>অক্ষর, সংখ্যা ও চিহ্ন</option></select></div><p class="big" id="pt" aria-live="polite"></p><small>এলোমেলো পাসওয়ার্ড, সেকেন্ডে ১ হাজার কোটি চেষ্টা ধরে হিসাব।</small></div>
+<p class="key"><b>মনে রাখো:</b> লম্বা পাসওয়ার্ড, দ্বিতীয় যাচাই, আর ভুল চেষ্টার সীমা। "Dss@1234" চেনা ধরন, তাই দুর্বল।</p>
+<details><summary>এখনকার নিয়ম (NIST, ২০২৫)</summary><ul><li>শুধু পাসওয়ার্ড হলে অন্তত ১৫ অক্ষর</li><li>দ্বিতীয় যাচাই থাকলে অন্তত ৮ অক্ষর</li><li>ফাঁস হওয়া পাসওয়ার্ড আটকাও</li><li>অকারণে নিয়মিত বদলাতে বাধ্য কোরো না, ফাঁস হলে অবশ্যই বদলাও</li></ul></details>
+<details><summary>OTP-তে চেষ্টার সীমা কেন?</summary><p>৬ অঙ্কে ১০ লাখ সম্ভাবনা। সেকেন্ডে ১০ বার চেষ্টা করতে দিলে প্রায় ২৮ ঘণ্টায় সব মেলানো যায়। ৫ বারে থামালে আন্দাজে মেলার সম্ভাবনা ১০ লাখে ৫।</p></details>
+<details><summary>লগইন পাতার ৭টি যাচাই</summary><ol><li>ভুল নাম ও ভুল পাসওয়ার্ডে একই বার্তা আসে?</li><li>বারবার ভুলে থামায়?</li><li>অ্যাডমিনের দ্বিতীয় যাচাই আছে?</li><li>সাময়িক পাসওয়ার্ড বদলাতে বাধ্য করে?</li><li>পুরোনো পাসওয়ার্ড ইমেইলে পাঠায়? পাঠালে বড় বিপদ।</li><li>বদলি হওয়া কর্মীর অ্যাকাউন্ট বন্ধ হয়?</li><li>কে কখন ঢুকল, রেকর্ড থাকে?</li></ol></details>
+<details><summary>আসল ল্যাব</summary><p><a href="https://portswigger.net/web-security/authentication/password-based/lab-username-enumeration-via-different-responses">Username enumeration via different responses</a><br><a href="https://portswigger.net/web-security/authentication/multi-factor/lab-2fa-simple-bypass">2FA simple bypass</a></p></details></section>
 
 <section id="access" data-t="কে কোন তথ্য দেখবে"><h2>কে কোন তথ্য দেখবে</h2>
-<p class="goal">এই ধাপ শেষে তুমি এক অফিসের তথ্য অন্য অফিস দেখতে পায় কি না, তা পরীক্ষা করতে পারবে।</p>
-<p class="lead">গেট দিয়ে ঢোকা মানেই সব কক্ষে ঢোকা নয়। লগইন বলে "তুমি কে", আর অনুমতি বলে "তুমি কী দেখতে পারো"। OWASP-এর ২০২৫ সালের তালিকায় অনুমতির ত্রুটি এক নম্বরে।</p>
-<div class="lab"><h3>পরীক্ষাগার: নম্বর বদলে অন্যের তথ্য</h3><p>তুমি <b>পলাশপুর উপজেলার</b> কর্মী হিসেবে লগইন করেছ। তোমার আবেদন নম্বর ১২৫। ঠিকানার নম্বরটি বদলে ১২৪ বা ১২৬ করো।</p><div class="url"><span>https://seba.example/application?id=</span><input type="text" id="idn" value="125" inputmode="numeric" aria-label="আবেদন নম্বর"><button class="main" id="idg">পাতা খোলো</button></div><label class="c"><input type="checkbox" id="idf"><span>প্রতিকার চালু: সার্ভার দেখবে আবেদনটি এই কর্মীর উপজেলার কি না</span></label><div id="ido" aria-live="polite"></div></div>
-<p>এই ত্রুটির নাম <b>IDOR</b>। কর্মী বৈধ, লগইনও ঠিক, শুধু সার্ভার জিজ্ঞেস করেনি তথ্যটি তাঁর দেখার কথা কি না।</p>
-<h3>প্রতিকারের আগে ও পরে</h3><div class="two"><div><h3>দুর্বল</h3><pre class="cd">SELECT * FROM applications
-WHERE id = ?</pre><p>নম্বর মিললেই তথ্য দেয়।</p></div><div><h3>নিরাপদ</h3><pre class="cd">SELECT * FROM applications
+<p class="lead">গেট দিয়ে ঢুকলেই সব কক্ষে ঢোকা যায় না। ওয়েব সফটওয়্যারে এই ভুলটিই এক নম্বরে।</p>
+<div class="lab"><h3>নিজে করো: নম্বর বদলে অন্যের তথ্য</h3><p>তুমি <b>পলাশপুরের</b> কর্মী। ১২৫ বদলে <b>১২৬</b> লিখে খোলো।</p><div class="url"><span>https://seba.example/application?id=</span><input type="text" id="idn" value="125" inputmode="numeric" aria-label="আবেদন নম্বর"><button class="main" id="idg">পাতা খোলো</button></div><label class="c"><input type="checkbox" id="idf"><span>প্রতিকার চালু: সার্ভার উপজেলা মেলাবে</span></label><div id="ido" aria-live="polite"></div></div>
+<p class="key"><b>মনে রাখো:</b> এই ত্রুটির নাম <b>IDOR</b>। সার্ভার প্রতিবার দেখবে, তথ্যটি কার।</p>
+<details><summary>কোডে তফাত কোথায়?</summary><div class="two"><div><h3>দুর্বল</h3><pre class="cd">SELECT * FROM applications
+WHERE id = ?</pre></div><div><h3>নিরাপদ</h3><pre class="cd">SELECT * FROM applications
 WHERE id = ?
-  AND upazila_id = ?</pre><p>দ্বিতীয় মানটি আসবে সার্ভারের সেশন থেকে, ব্রাউজার থেকে নয়।</p></div></div>
-<h3>অনুমতির ছক বানাও</h3><p>প্রতিটি সিস্টেমের জন্য এমন একটি ছক লাগবে। "না" লেখা প্রতিটি ঘর একটি করে পরীক্ষা।</p>
-<table class="k"><thead><tr><th>কাজ</th><th>নাগরিক</th><th>উপজেলা</th><th>জেলা</th><th>অ্যাডমিন</th></tr></thead><tbody><tr><td>নিজের আবেদন দেখা</td><td>হ্যাঁ</td><td>না</td><td>না</td><td>না</td></tr><tr><td>নিজ উপজেলার আবেদন</td><td>না</td><td>হ্যাঁ</td><td>হ্যাঁ</td><td>শুধু দেখা</td></tr><tr><td>অন্য জেলার আবেদন</td><td>না</td><td>না</td><td>না</td><td>শুধু দেখা</td></tr><tr><td>অনুমোদন</td><td>না</td><td>হ্যাঁ</td><td>না</td><td>না</td></tr><tr><td>ব্যবহারকারী তৈরি</td><td>না</td><td>না</td><td>না</td><td>হ্যাঁ</td></tr></tbody></table>
-<h3>যেভাবে পরীক্ষা করবে (টেস্ট কপিতে, অনুমতি নিয়ে)</h3><ol><li>ক ও খ উপজেলার দুটি পরীক্ষামূলক অ্যাকাউন্ট নাও।</li><li>ক দিয়ে একটি আবেদন খুলে ঠিকানা কপি করো।</li><li>খ দিয়ে লগইন করে সেই ঠিকানা খোলো। তথ্য এলে ত্রুটি।</li><li>দেখা, বদলানো, মোছা, ফাইল নামানো ও Excel রপ্তানি আলাদা করে পরীক্ষা করো। অনেক সময় দেখা আটকায়, রপ্তানি আটকায় না।</li><li>লগইন ছাড়াও ঠিকানাটি খুলে দেখো।</li></ol>
-<div class="note"><p><b>আসল ল্যাব:</b> <a href="https://portswigger.net/web-security/access-control/lab-unprotected-admin-functionality">Unprotected admin functionality</a>, <a href="https://portswigger.net/web-security/access-control/lab-user-id-controlled-by-request-parameter">User ID controlled by request parameter</a> এবং <a href="https://portswigger.net/web-security/access-control/lab-insecure-direct-object-references">Insecure direct object references</a></p></div></section>
+  AND upazila_id = ?</pre></div></div><p>উপজেলার মান আসবে সার্ভারের সেশন থেকে, ব্রাউজার থেকে নয়।</p></details>
+<details><summary>অনুমতির ছক</summary><p>প্রতিটি "না" একটি করে পরীক্ষা।</p><table class="k"><thead><tr><th>কাজ</th><th>নাগরিক</th><th>উপজেলা</th><th>জেলা</th><th>অ্যাডমিন</th></tr></thead><tbody><tr><td>নিজের আবেদন দেখা</td><td>হ্যাঁ</td><td>না</td><td>না</td><td>না</td></tr><tr><td>নিজ উপজেলার আবেদন</td><td>না</td><td>হ্যাঁ</td><td>হ্যাঁ</td><td>শুধু দেখা</td></tr><tr><td>অন্য জেলার আবেদন</td><td>না</td><td>না</td><td>না</td><td>শুধু দেখা</td></tr><tr><td>অনুমোদন</td><td>না</td><td>হ্যাঁ</td><td>না</td><td>না</td></tr><tr><td>ব্যবহারকারী তৈরি</td><td>না</td><td>না</td><td>না</td><td>হ্যাঁ</td></tr></tbody></table></details>
+<details><summary>নিজের সিস্টেমে পরীক্ষা (অনুমতি নিয়ে, টেস্ট কপিতে)</summary><ol><li>দুই উপজেলার দুটি পরীক্ষামূলক অ্যাকাউন্ট নাও।</li><li>প্রথমটি দিয়ে আবেদন খুলে ঠিকানা কপি করো।</li><li>দ্বিতীয়টি দিয়ে সেই ঠিকানা খোলো। তথ্য এলে ত্রুটি।</li><li>বদল, মোছা, ফাইল নামানো ও Excel রপ্তানিও একইভাবে দেখো।</li><li>লগইন ছাড়াও খুলে দেখো।</li></ol></details>
+<details><summary>আসল ল্যাব</summary><p><a href="https://portswigger.net/web-security/access-control/lab-unprotected-admin-functionality">Unprotected admin functionality</a><br><a href="https://portswigger.net/web-security/access-control/lab-user-id-controlled-by-request-parameter">User ID controlled by request parameter</a><br><a href="https://portswigger.net/web-security/access-control/lab-insecure-direct-object-references">Insecure direct object references</a></p></details></section>
 
 <section id="inject" data-t="SQL ইনজেকশন ও XSS"><h2>SQL ইনজেকশন ও XSS</h2>
-<p class="goal">এই ধাপ শেষে তুমি বুঝবে লেখার ঘরে দেওয়া কথা কীভাবে আদেশ হয়ে যায় এবং কীভাবে তা থামে।</p>
-<p class="lead">ধরো ফরমে নামের ঘরে কেউ লিখল "রহিম, আর সব ফাইল আমাকে দিয়ে দিন"। কেরানি যদি পুরোটা আদেশ ভেবে মানেন, সেটিই ইনজেকশন। দোষ লেখার নয়, দোষ তথ্য আর আদেশ আলাদা না করার।</p>
-<div class="lab"><h3>পরীক্ষাগার: পাসওয়ার্ড ছাড়াই লগইন</h3><p>নিচের ছোট ডেটাবেজটি পাতার ভেতরেই চলে। নমুনাগুলো নির্বাচন করো, তারপর নিজে লিখে দেখো।</p><div class="row" id="sqs"></div><div class="two"><div><label for="squ">ব্যবহারকারীর নাম</label><input type="text" id="squ" autocomplete="off" value="rina"></div><div><label for="sqp">পাসওয়ার্ড (কল্পিত)</label><input type="text" id="sqp" autocomplete="off" value="abc"></div></div><label class="c"><input type="checkbox" id="sqf"><span>প্রতিকার চালু: তথ্য ও আদেশ আলাদা পাঠানো (parameterized query)</span></label><div class="prompt code"><pre id="sqq"></pre></div><p id="sqr" class="res" aria-live="polite"></p></div>
-<div class="lab"><h3>পরীক্ষাগার: মন্তব্যের ঘরে কোড (XSS)</h3><p>নাগরিক অভিযোগের ঘরে লেখেন, কর্মকর্তা ড্যাশবোর্ডে পড়েন। লেখাটি কোড হলে কী হয়?</p><div class="row" id="xs"></div><label class="c"><input type="checkbox" id="xsf"><span>প্রতিকার চালু: দেখানোর আগে চিহ্নগুলো সাধারণ লেখায় বদলানো</span></label><div class="prompt code"><pre id="xsq"></pre></div><p id="xsr" class="res" aria-live="polite"></p><small>এখানে কোনো কোড সত্যিই চালানো হয় না, শুধু ফল দেখানো হয়।</small></div>
-<h3>মনে রাখার ছক</h3><table class="k"><thead><tr><th></th><th>SQL ইনজেকশন</th><th>XSS</th></tr></thead><tbody><tr><td>কোথায় চলে</td><td>ডেটাবেজে</td><td>অন্য ব্যবহারকারীর ব্রাউজারে</td></tr><tr><td>কী ক্ষতি</td><td>পুরো তথ্য চুরি, বদল বা মোছা</td><td>কর্মকর্তার হয়ে কাজ করিয়ে নেওয়া</td></tr><tr><td>মূল প্রতিকার</td><td>Parameterized query</td><td>দেখানোর সময় encode করা</td></tr><tr><td>বাড়তি প্রতিকার</td><td>ডেটাবেজ অ্যাকাউন্টের কম ক্ষমতা</td><td>Content Security Policy</td></tr><tr><td>ভেন্ডরকে প্রশ্ন</td><td>কোথাও লেখা জুড়ে SQL বানানো হয় কি?</td><td>কাঁচা HTML কোথাও দেখানো হয় কি?</td></tr></tbody></table>
-<div class="note"><p><b>আসল ল্যাব:</b> <a href="https://portswigger.net/web-security/sql-injection/lab-login-bypass">SQL injection vulnerability allowing login bypass</a>, <a href="https://portswigger.net/web-security/cross-site-scripting/reflected/lab-html-context-nothing-encoded">Reflected XSS into HTML context with nothing encoded</a> এবং <a href="https://portswigger.net/web-security/cross-site-scripting/stored/lab-html-context-nothing-encoded">Stored XSS into HTML context with nothing encoded</a></p></div></section>
+<p class="lead">লেখার ঘরের কথা আদেশ হয়ে গেলে সেটিই ইনজেকশন।</p>
+<div class="lab"><h3>নিজে করো: পাসওয়ার্ড ছাড়াই লগইন</h3><div class="row" id="sqs"></div><div class="two"><div><label for="squ">ব্যবহারকারীর নাম</label><input type="text" id="squ" autocomplete="off" value="rina"></div><div><label for="sqp">পাসওয়ার্ড (কল্পিত)</label><input type="text" id="sqp" autocomplete="off" value="abc"></div></div><label class="c"><input type="checkbox" id="sqf"><span>প্রতিকার চালু: parameterized query</span></label><div class="prompt code"><pre id="sqq"></pre></div><p id="sqr" class="res" aria-live="polite"></p></div>
+<div class="lab"><h3>নিজে করো: অভিযোগের ঘরে কোড (XSS)</h3><div class="row" id="xs"></div><label class="c"><input type="checkbox" id="xsf"><span>প্রতিকার চালু: কোডকে সাধারণ লেখা বানানো</span></label><div class="prompt code"><pre id="xsq"></pre></div><p id="xsr" class="res" aria-live="polite"></p><small>কোনো কোড সত্যিই চলে না, শুধু ফল দেখানো হয়।</small></div>
+<p class="key"><b>মনে রাখো:</b> SQL ইনজেকশন চলে ডেটাবেজে, XSS চলে অন্যের ব্রাউজারে। তথ্য আর আদেশ আলাদা রাখলে দুটিই থামে।</p>
+<details><summary>ভেন্ডরকে যা জিজ্ঞেস করবে</summary><ul><li>কোথাও লেখা জুড়ে SQL বানানো হয়?</li><li>কাঁচা HTML কোথাও দেখানো হয়?</li><li>অ্যাপের ডেটাবেজ অ্যাকাউন্টের ক্ষমতা কতটুকু?</li><li>Content Security Policy চালু আছে?</li></ul></details>
+<details><summary>আসল ল্যাব</summary><p><a href="https://portswigger.net/web-security/sql-injection/lab-login-bypass">SQL injection vulnerability allowing login bypass</a><br><a href="https://portswigger.net/web-security/cross-site-scripting/reflected/lab-html-context-nothing-encoded">Reflected XSS into HTML context with nothing encoded</a><br><a href="https://portswigger.net/web-security/cross-site-scripting/stored/lab-html-context-nothing-encoded">Stored XSS into HTML context with nothing encoded</a></p></details></section>
 
 <section id="files" data-t="ফাইল আপলোড ও ভুল সেটিং"><h2>ফাইল আপলোড ও ভুল সেটিং</h2>
-<p class="goal">এই ধাপ শেষে তুমি আপলোডের ঘর ও সাইটের সাধারণ সেটিং যাচাই করতে পারবে।</p>
-<p class="lead">আবেদনের সঙ্গে ছবি বা PDF নেওয়া মানে অচেনা মানুষের প্যাকেট অফিসে ঢোকানো। গেটে শুধু প্যাকেটের গায়ের নাম পড়লে চলবে না।</p>
-<div class="lab"><h3>পরীক্ষাগার: কোন ফাইল ঢুকতে পারল?</h3><p>যাচাইগুলো একটি একটি করে চালু করো। লক্ষ্য: ভালো দুটি ফাইল ঢুকবে, বাকি সব আটকাবে।</p><div id="upc"></div><table><thead><tr><th>ফাইল</th><th>আসলে কী</th><th>ফল</th></tr></thead><tbody id="upt"></tbody></table><p id="upr" class="res" aria-live="polite"></p></div>
-<p><b>আরও দুটি নিয়ম:</b> ফাইলের নাম সার্ভার নিজে দেবে, আর ফাইল এমন জায়গায় থাকবে যেখানে কোড চলে না। NID-এর ছবি কখনো সবার জন্য খোলা লিংকে থাকবে না।</p>
-<h3>যে ৮টি ভুল সেটিং বারবার দেখা যায়</h3><table class="k"><thead><tr><th>ভুল</th><th>কীভাবে বোঝা যায়</th></tr></thead><tbody><tr><td>ভুলের বার্তায় ভেতরের তথ্য</td><td>পাতায় ফাইলের পথ, SQL বা সংস্করণ নম্বর দেখা যায়</td></tr><tr><td>কারখানার পাসওয়ার্ড রয়ে গেছে</td><td>admin দিয়ে ঢোকা যায়</td></tr><tr><td>পরীক্ষার সাইট খোলা</td><td>test বা demo ঠিকানায় আসল তথ্য</td></tr><tr><td>ব্যাকআপ ফাইল ওয়েবে</td><td>.zip বা .sql ফাইল ঠিকানা লিখলেই নামে</td></tr><tr><td>গোপন চাবি কোডে</td><td>GitHub বা ব্রাউজারের কোডে API key</td></tr><tr><td>পুরোনো লাইব্রেরি</td><td>ভেন্ডর শেষ আপডেটের তারিখ বলতে পারে না</td></tr><tr><td>HTTPS দুর্বল বা নেই</td><td>ব্রাউজারে সতর্কবার্তা, মেয়াদ শেষ সনদ</td></tr><tr><td>অ্যাডমিন পাতা সবার জন্য খোলা</td><td>যেকোনো জায়গা থেকে লগইন পাতা আসে</td></tr></tbody></table>
-<h3>নিজের সাইটের HTTPS দেখো</h3><p>ssllabs.com/ssltest-এ নিজের সাইটের নাম দিলে HTTPS সেটিংয়ের বিশ্লেষণ পাবে। আগে "Do not show the results on the boards" ঘরে টিক দাও, নইলে ফল সবার সামনে তালিকায় আসতে পারে।</p>
-<div class="note"><p><b>আসল ল্যাব:</b> <a href="https://portswigger.net/web-security/file-upload/lab-file-upload-remote-code-execution-via-web-shell-upload">Remote code execution via web shell upload</a>, <a href="https://portswigger.net/web-security/file-path-traversal/lab-simple">File path traversal, simple case</a> এবং <a href="https://portswigger.net/web-security/information-disclosure/exploiting/lab-infoleak-in-error-messages">Information disclosure in error messages</a></p></div></section>
+<p class="lead">প্যাকেটের গায়ের নাম নয়, ভেতরটা দেখতে হয়।</p>
+<div class="lab"><h3>নিজে করো: খারাপ ফাইল আটকাও</h3><p>ভালো দুটি ঢুকবে, বাকি তিনটি আটকাবে।</p><div id="upc"></div><table><thead><tr><th>ফাইল</th><th>আসলে কী</th><th>ফল</th></tr></thead><tbody id="upt"></tbody></table><p id="upr" class="res" aria-live="polite"></p></div>
+<p class="key"><b>মনে রাখো:</b> ধরন, ভেতর ও আকার, তিনটিই মেলাও। NID-এর ছবি কখনো খোলা লিংকে নয়।</p>
+<details><summary>যে ৮টি ভুল বারবার হয়</summary><ul><li>ভুলের বার্তায় ভেতরের তথ্য দেখায়</li><li>কারখানার পাসওয়ার্ড রয়ে গেছে</li><li>টেস্ট সাইটে আসল তথ্য</li><li>ওয়েবে ব্যাকআপ ফাইল (.zip, .sql)</li><li>কোডে গোপন চাবি</li><li>পুরোনো লাইব্রেরি</li><li>HTTPS নেই বা মেয়াদ শেষ</li><li>অ্যাডমিন পাতা সবার জন্য খোলা</li></ul></details>
+<details><summary>নিজের সাইটের HTTPS দেখো</summary><p>ssllabs.com/ssltest-এ সাইটের নাম দাও। আগে "Do not show the results on the boards" ঘরে টিক দাও, নইলে ফল সবাই দেখতে পারে।</p></details>
+<details><summary>আসল ল্যাব</summary><p><a href="https://portswigger.net/web-security/file-upload/lab-file-upload-remote-code-execution-via-web-shell-upload">Remote code execution via web shell upload</a><br><a href="https://portswigger.net/web-security/file-path-traversal/lab-simple">File path traversal, simple case</a><br><a href="https://portswigger.net/web-security/information-disclosure/exploiting/lab-infoleak-in-error-messages">Information disclosure in error messages</a></p></details></section>
 
 <section id="phish" data-t="ফিশিং ও মানুষের ভুল"><h2>ফিশিং ও মানুষের ভুল</h2>
-<p class="goal">এই ধাপ শেষে তুমি নকল লিংক চিনবে এবং সহকর্মীদের শেখাতে পারবে।</p>
-<p class="lead">সবচেয়ে মজবুত তালাও কাজে আসে না, যদি কেউ নিজের হাতে চাবি দিয়ে দেয়। ফিশিং মানে বিশ্বাসযোগ্য সেজে চাবি চাওয়া।</p>
-<h3>ঠিকানা পড়ার নিয়ম</h3><p>প্রথম একক "/" চিহ্ন পর্যন্ত যাও, তারপর ডান থেকে বামে পড়ো। শেষের অংশটিই আসল মালিক।</p>
-<div class="prompt code"><pre>https://<b>dss.gov.bd</b>/notice          মালিক: dss.gov.bd
-https://dss.gov.bd.<b>seba-check.example</b>/   মালিক: seba-check.example</pre></div>
-<div class="lab"><h3>পরীক্ষাগার: আসল না নকল?</h3><p class="mono" id="phq"></p><div class="row" id="phb"></div><p id="pha" aria-live="polite"></p></div>
-<h3>পাঁচটি লক্ষণ</h3><ul><li><b>তাড়া:</b> "আজ রাত ১২টার মধ্যে না করলে অ্যাকাউন্ট বন্ধ।"</li><li><b>ভয় বা লোভ:</b> "আপনার নামে অভিযোগ", "বকেয়া ভাতা জমা আছে।"</li><li><b>গোপন তথ্য চাওয়া:</b> পাসওয়ার্ড, OTP বা PIN।</li><li><b>অচেনা পথ:</b> দাপ্তরিক কাজ, অথচ ব্যক্তিগত ইমেইল বা নতুন নম্বর থেকে।</li><li><b>অস্বাভাবিক ফাইল:</b> "নোটিশ.pdf.exe" বা পাসওয়ার্ড দেওয়া zip।</li></ul>
-<div class="two"><div><h3>লিংকে ঢুকে পড়লে</h3><ol><li>আর কিছু লিখবে না, পাতা বন্ধ করো।</li><li>পাসওয়ার্ড দিয়ে থাকলে আসল সাইটে গিয়ে সঙ্গে সঙ্গে বদলাও।</li><li>একই পাসওয়ার্ড যেখানে আছে, সেখানেও বদলাও।</li><li>আইটি দায়িত্বপ্রাপ্তকে জানাও। লুকালে ক্ষতি বাড়ে।</li></ol></div><div><h3>কর্মকর্তা হিসেবে তুমি</h3><ol><li>যে জানায়, তাকে বকা দেবে না, ধন্যবাদ দেবে।</li><li>একই বার্তা আর কে পেয়েছে, খোঁজ নাও।</li><li>সবাইকে সতর্ক করো, নকল লিংকটি ছড়াবে না।</li><li>অ্যাডমিন অ্যাকাউন্টে দ্বিতীয় যাচাই চালু করাও।</li></ol></div></div>
-<p>নিজের ইমেইল আগের কোনো তথ্য ফাঁসে আছে কি না, haveibeenpwned.com-এ দেখা যায়।</p></section>
+<p class="lead">ফিশিং মানে চেনা কেউ সেজে চাবি চাওয়া।</p>
+<div class="prompt code"><pre>https://<b>dss.gov.bd</b>/notice
+https://dss.gov.bd.<b>seba-check.example</b>/</pre></div>
+<p>প্রথম একক "/" চিহ্নের ঠিক আগের অংশই আসল মালিক। উপরে লাল অংশ দুটি দেখো।</p>
+<div class="lab"><h3>নিজে করো: আসল না নকল?</h3><p class="mono" id="phq"></p><div class="row" id="phb"></div><p id="pha" aria-live="polite"></p></div>
+<p class="key"><b>মনে রাখো:</b> তাড়া, ভয়, লোভ বা OTP চাওয়া দেখলেই থামো।</p>
+<details><summary>ভুল লিংকে ঢুকে পড়লে</summary><ol><li>পাতা বন্ধ করো।</li><li>আসল সাইটে গিয়ে পাসওয়ার্ড বদলাও।</li><li>একই পাসওয়ার্ড অন্য কোথাও থাকলে সেটিও বদলাও।</li><li>আইটি দায়িত্বপ্রাপ্তকে জানাও।</li></ol></details>
+<details><summary>কর্মকর্তা হিসেবে তোমার কাজ</summary><ul><li>যে জানায়, তাকে বকা নয়, ধন্যবাদ দাও।</li><li>আর কে বার্তাটি পেয়েছে, খোঁজ নাও।</li><li>সবাইকে সতর্ক করো, লিংকটি ছড়িয়ো না।</li></ul><p>নিজের ইমেইল কোনো ফাঁসে আছে কি না, haveibeenpwned.com-এ দেখা যায়।</p></details></section>
 
 <section id="server" data-t="সার্ভার ও ডেটাবেজ সুরক্ষা"><h2>সার্ভার ও ডেটাবেজ সুরক্ষা</h2>
-<p class="goal">এই ধাপ শেষে তুমি বলতে পারবে সার্ভারের কোন দরজা খোলা থাকবে আর কোনটি নয়।</p>
-<p class="lead">পোর্ট হলো ভবনের নম্বর দেওয়া দরজা। প্রতিটি খোলা দরজার পেছনে একজন কর্মী বসে থাকেন। যে দরজা লাগে না, সেটি বন্ধ থাকবে।</p>
-<div class="lab"><h3>পরীক্ষাগার: দরজা কে কে খুলতে পারবে?</h3><p>একটি আবেদন সাইটের সার্ভারে ৬টি পোর্ট সবার জন্য খোলা। প্রতিটির ঠিক সেটিং নির্বাচন করো।</p><div id="po"></div><button class="main" id="poc">যাচাই করো</button><div id="por" aria-live="polite"></div></div>
-<h3>সার্ভার চালুর আগে ১০টি কাজ</h3><ol><li>সব আপডেট দাও এবং নিয়মিত আপডেটের দায়িত্ব একজনকে দাও।</li><li>ফায়ারওয়ালে শুধু দরকারি পোর্ট খোলো।</li><li>SSH-এ পাসওয়ার্ড বন্ধ করে চাবি (key) ব্যবহার করো।</li><li>root দিয়ে সরাসরি ঢোকা বন্ধ করো।</li><li>প্রত্যেকের আলাদা অ্যাকাউন্ট দাও। ভেন্ডরেরও।</li><li>ডেটাবেজ শুধু ভেতর থেকে খোলা রাখো।</li><li>অ্যাপের ডেটাবেজ অ্যাকাউন্টে শুধু দরকারি ক্ষমতা দাও।</li><li>অ্যাপ root হিসেবে চালাবে না।</li><li>লগ অন্য জায়গায়ও জমা রাখো।</li><li>ব্যাকআপ চালু করে একবার ফিরিয়ে এনে দেখো।</li></ol>
-<h3>দেখার কমান্ড (কিছু বদলায় না)</h3><p>নিজের অনুশীলনের Ubuntu-তে চালাও।</p><div class="prompt code"><pre id="cm">whoami                       # আমি কে
+<p class="lead">পোর্ট হলো সার্ভারের দরজা। যেটি লাগে না, সেটি বন্ধ।</p>
+<div class="lab"><h3>নিজে করো: দরজা কে খুলতে পারবে?</h3><p>এখন ৬টিই সবার জন্য খোলা। ঠিক করো।</p><div id="po"></div><button class="main" id="poc">যাচাই করো</button><div id="por" aria-live="polite"></div></div>
+<p class="key"><b>মনে রাখো:</b> নাগরিকের জন্য শুধু 443 আর 80। ডেটাবেজ কখনো বাইরে খোলা নয়।</p>
+<details><summary>সার্ভার চালুর আগে ৮টি কাজ</summary><ol><li>সব আপডেট দাও, দায়িত্ব একজনের।</li><li>ফায়ারওয়ালে শুধু দরকারি পোর্ট খোলো।</li><li>SSH-এ পাসওয়ার্ড নয়, চাবি।</li><li>root দিয়ে সরাসরি ঢোকা বন্ধ।</li><li>সবার আলাদা অ্যাকাউন্ট, ভেন্ডরেরও।</li><li>অ্যাপ ও তার ডেটাবেজ অ্যাকাউন্টে কম ক্ষমতা।</li><li>লগের কপি অন্য জায়গায়।</li><li>ব্যাকআপ একবার ফিরিয়ে এনে দেখো।</li></ol><p>দূরের সার্ভারে সেটিং বদলানোর সময় আগের সংযোগ খোলা রেখো, নইলে নিজেই আটকে যেতে পারো।</p></details>
+<details><summary>দেখার কমান্ড</summary><p>নিজের অনুশীলনের Ubuntu-তে চালাও। এগুলো কিছু বদলায় না।</p><div class="prompt code"><pre id="cm">whoami                       # আমি কে
 ss -tulpn                    # কোন পোর্ট খোলা
 sudo ufw status verbose      # ফায়ারওয়ালের নিয়ম
 apt list --upgradable        # কোন আপডেট বাকি
 last -n 20                   # শেষ ২০টি লগইন
 df -h                        # ডিস্কে জায়গা
-sudo sshd -T | grep -Ei 'permitroot|passwordauth'</pre><button data-copy="cm">কমান্ড কপি করো</button></div>
-<div class="note"><p><b>সাবধান:</b> দূরের সার্ভারে ফায়ারওয়াল বা SSH বদলানোর সময় আগের সংযোগ খোলা রেখে নতুন একটি সংযোগ পরীক্ষা করো। নইলে নিজেই বাইরে আটকে যেতে পারো। আগে টেস্ট সার্ভারে করো।</p></div>
-<h3>Nmap দিয়ে পোর্ট দেখা</h3><p>Nmap-এর নিজস্ব নির্দেশনা হলো, স্ক্যানের আগে সব সময় লিখিত অনুমতি নাও। অনুশীলনের জন্য নিজের কম্পিউটার বা তাদের খোলা রাখা scanme.nmap.org ব্যবহার করো। সেখানে দিনে এক ডজনের বেশি স্ক্যান নয়, আর হামলার পরীক্ষাও নয়।</p><div class="prompt code"><pre id="nm">nmap 127.0.0.1
-nmap -sV scanme.nmap.org</pre><button data-copy="nm">কমান্ড কপি করো</button></div></section>
+sudo sshd -T | grep -Ei 'permitroot|passwordauth'</pre><button data-copy="cm">কমান্ড কপি করো</button></div></details>
+<details><summary>Nmap দিয়ে পোর্ট দেখা</summary><div class="prompt code"><pre id="nm">nmap 127.0.0.1
+nmap -sV scanme.nmap.org</pre><button data-copy="nm">কমান্ড কপি করো</button></div><p>প্রথমটি নিজের কম্পিউটার, দ্বিতীয়টি অনুশীলনের জন্য খোলা সাইট (দিনে এক ডজনের বেশি নয়)। অন্য কোথাও লিখিত অনুমতি ছাড়া নয়।</p></details></section>
 
 <section id="logs" data-t="লগ পড়া ও নজরদারি"><h2>লগ পড়া ও নজরদারি</h2>
-<p class="goal">এই ধাপ শেষে তুমি লগের সারি দেখে সন্দেহজনক কাজ চিনতে পারবে।</p>
-<p class="lead">লগ হলো ভবনের আসা-যাওয়ার রেজিস্টার। হামলা থামায় না, কিন্তু কে, কখন, কী করল তা বলে দেয়। রেজিস্টার না থাকলে তদন্তও হয় না।</p>
-<h3>একটি সারি যেভাবে পড়বে</h3><div class="prompt code"><pre>203.0.113.9   02:14:07   POST /login   401
-কোথা থেকে     কখন       কী চাইল        ফল</pre></div><p><b>ফলের সংকেত:</b> 200 মানে সফল, 401 মানে লগইন হয়নি, 403 মানে অনুমতি নেই, 404 মানে পাতা নেই, 500 মানে সার্ভারে ভুল।</p>
-<div class="lab"><h3>পরীক্ষাগার: রেজিস্টারে চোর ধরো</h3><p>সন্দেহজনক সারিগুলো নির্বাচন করো। লগটি কল্পিত।</p><div class="sent mono" id="lg"></div><button class="main" id="lgc">উত্তর দেখাও</button><p id="lgr" aria-live="polite"></p></div>
-<h3>কী কী লিখে রাখতে হবে</h3><div class="two"><div><h3>রাখবে</h3><ul><li>সফল ও ব্যর্থ লগইন</li><li>তথ্য দেখা, বদলানো, মোছা ও রপ্তানি</li><li>অনুমতি বা ভূমিকা বদল</li><li>হিসাব নম্বর বদল: আগের ও পরের মান</li><li>অ্যাডমিনের প্রতিটি কাজ</li></ul></div><div><h3>রাখবে না</h3><ul><li>পাসওয়ার্ড ও OTP</li><li>পুরো NID বা হিসাব নম্বর</li><li>সেশনের গোপন টোকেন</li></ul><p>লগ থেকেও তথ্য ফাঁস হয়। দরকারে শেষ ৪ অঙ্ক রাখো।</p></div></div>
-<h3>যে ৫টি ঘটনায় সঙ্গে সঙ্গে সতর্কবার্তা চাই</h3><ol><li>এক জায়গা থেকে অল্প সময়ে অনেক ব্যর্থ লগইন</li><li>অফিস সময়ের বাইরে অ্যাডমিন লগইন</li><li>একবারে বড় তালিকা রপ্তানি</li><li>একসঙ্গে অনেক হিসাব নম্বর বদল</li><li>লগ আসা হঠাৎ বন্ধ হয়ে যাওয়া</li></ol></section>
+<p class="lead">লগ হলো আসা-যাওয়ার রেজিস্টার: কে, কখন, কী চাইল, কী ফল।</p>
+<p><b>200</b> সফল, <b>401</b> লগইন হয়নি, <b>404</b> পাতা নেই, <b>500</b> সার্ভারে ভুল।</p>
+<div class="lab"><h3>নিজে করো: চোর ধরো</h3><p>সন্দেহজনক সারিগুলো নির্বাচন করো।</p><div class="sent mono" id="lg"></div><button class="main" id="lgc">উত্তর দেখাও</button><p id="lgr" aria-live="polite"></p></div>
+<p class="key"><b>মনে রাখো:</b> অনেক 401-এর পর একই জায়গা থেকে 200 মানে অ্যাকাউন্ট বেদখল।</p>
+<details><summary>লগে কী থাকবে, কী থাকবে না</summary><p><b>থাকবে:</b> লগইন, তথ্য দেখা, বদল, মোছা, রপ্তানি, অনুমতি বদল, অ্যাডমিনের সব কাজ।</p><p><b>থাকবে না:</b> পাসওয়ার্ড, OTP, পুরো NID, সেশনের টোকেন।</p></details>
+<details><summary>কখন সঙ্গে সঙ্গে সতর্কবার্তা চাই</summary><ul><li>অনেক ব্যর্থ লগইন</li><li>অসময়ে অ্যাডমিন লগইন</li><li>একবারে বড় তালিকা রপ্তানি</li><li>একসঙ্গে অনেক হিসাব নম্বর বদল</li><li>লগ আসা হঠাৎ বন্ধ</li></ul></details></section>
 
-<section id="incident" data-t="ব্যাকআপ ও হামলার ২৪ ঘণ্টা"><h2>ব্যাকআপ ও হামলার প্রথম ২৪ ঘণ্টা</h2>
-<p class="goal">এই ধাপ শেষে তুমি হামলার খবর পেলে মাথা ঠান্ডা রেখে ঠিক ক্রমে কাজ করতে পারবে।</p>
-<p class="lead">আগুন লাগার পর জরুরি নম্বর খোঁজা দেরি। কে ফোন করবে, কে সার্ভার আলাদা করবে, কে নাগরিককে জানাবে, আগেই লিখে রাখতে হয়।</p>
-<div class="lab"><h3>পরীক্ষাগার: রাত ২টায় ফোন এল</h3><p>"অচেনা কেউ অ্যাডমিন হয়ে তালিকা নামাচ্ছে।" কাজগুলো ঠিক ক্রমে একটির পর একটি নির্বাচন করো।</p><div class="sent" id="inb"></div><p id="inr" class="res" aria-live="polite"></p><button id="inz">আবার শুরু করো</button></div>
-<h3>২৪ ঘণ্টার ছক</h3><ol class="flow"><li><b>প্রথম ১ ঘণ্টা</b>সময় লেখা, দায়িত্বপ্রাপ্তকে জানানো, প্রমাণ রেখে সিস্টেম আলাদা করা</li><li><b>১ থেকে ৪ ঘণ্টা</b>লগ ও সার্ভারের কপি নেওয়া, চুরি যাওয়া অ্যাকাউন্ট বন্ধ, চাবি বদল</li><li><b>৪ থেকে ১২ ঘণ্টা</b>কী তথ্য গেছে, কত মানুষের, তা বের করা; CIRT-কে জানানো</li><li><b>১২ থেকে ২৪ ঘণ্টা</b>ত্রুটি বন্ধ করে পরিষ্কার কপি থেকে চালু, কর্তৃপক্ষকে প্রতিবেদন</li></ol>
-<div class="note"><p><b>জাতীয় সাইবার টিম (BGD e-GOV CIRT):</b> ইমেইল cirt@cirt.gov.bd, ফোন +880255007183, অনলাইন ফরম <a href="https://www.cirt.gov.bd/report-incident">cirt.gov.bd/report-incident</a>। নম্বর বদলাতে পারে, তাই আগেই একবার মিলিয়ে নিজের জরুরি তালিকায় রাখো।</p></div>
-<h3>যা করবে না</h3><ul><li>তাড়াহুড়ো করে সার্ভার মুছে নতুন করে বসানো, এতে প্রমাণ হারায়</li><li>কী হয়েছে না জেনে "কোনো তথ্য ফাঁস হয়নি" বলা</li><li>হামলাকারীর সঙ্গে নিজে যোগাযোগ বা পাল্টা হামলা</li></ul>
-<h3>ব্যাকআপের ৩-২-১ নিয়ম</h3><ol class="flow"><li><b>৩টি কপি</b>মূল তথ্যসহ</li><li><b>২ ধরনের জায়গা</b>একই ডিস্কে নয়</li><li><b>১টি দূরে</b>অন্য ভবনে, মূল সার্ভার থেকে মোছা যায় না এমন</li></ol>
-<div class="lab"><h3>পরীক্ষাগার: কত কাজ হারাবে?</h3><div class="f"><label for="bk">কত ঘণ্টা পরপর ব্যাকআপ হয়: <b id="bkn"></b></label><input type="range" id="bk" min="1" max="168" value="24"></div><div class="f"><label for="be">ঘণ্টায় কয়টি আবেদন আসে: <b id="ben"></b></label><input type="range" id="be" min="10" max="1000" step="10" value="200"></div><p class="big" id="bo" aria-live="polite"></p><p>যে ব্যাকআপ কখনো ফিরিয়ে এনে দেখা হয়নি, সেটি আসলে আশা, ব্যাকআপ নয়। প্রতি তিন মাসে একবার আলাদা জায়গায় ফিরিয়ে এনে সারির সংখ্যা মেলাও।</p></div></section>
+<section id="incident" data-t="ব্যাকআপ ও হামলার ২৪ ঘণ্টা"><h2>ব্যাকআপ ও হামলার ২৪ ঘণ্টা</h2>
+<p class="lead">কে কী করবে, আগেই লিখে রাখো।</p>
+<div class="lab"><h3>নিজে করো: রাত ২টায় ফোন এল</h3><p>"অচেনা কেউ তালিকা নামাচ্ছে।" কাজগুলো ঠিক ক্রমে নির্বাচন করো।</p><div class="sent" id="inb"></div><p id="inr" class="res" aria-live="polite"></p><button id="inz">আবার শুরু করো</button></div>
+<div class="lab"><h3>নিজে করো: কত কাজ হারাবে?</h3><label for="bk">ব্যাকআপ হয় <b id="bkn"></b> পরপর</label><input type="range" id="bk" min="1" max="168" value="24"><label for="be">ঘণ্টায় আবেদন আসে <b id="ben"></b></label><input type="range" id="be" min="10" max="1000" step="10" value="200"><p class="big" id="bo" aria-live="polite"></p></div>
+<ol class="flow"><li><b>৩টি কপি</b>মূলটিসহ</li><li><b>২ ধরনের জায়গা</b>একই ডিস্কে নয়</li><li><b>১টি দূরে</b>অন্য ভবনে</li></ol>
+<p class="key"><b>মনে রাখো:</b> ব্যাকআপ ফিরিয়ে এনে না দেখলে সেটির ভরসা নেই। হামলার পর সার্ভার মুছবে না, প্রমাণ হারায়।</p>
+<div class="note"><p><b>জাতীয় সাইবার টিম (CIRT):</b> cirt@cirt.gov.bd, +880255007183, <a href="https://www.cirt.gov.bd/report-incident">অনলাইন ফরম</a></p></div>
+<details><summary>২৪ ঘণ্টার ছক</summary><ul><li><b>প্রথম ১ ঘণ্টা:</b> সময় লেখা, জানানো, সিস্টেম আলাদা করা</li><li><b>১ থেকে ৪ ঘণ্টা:</b> লগের কপি, অ্যাকাউন্ট বন্ধ, চাবি বদল</li><li><b>৪ থেকে ১২ ঘণ্টা:</b> কার কী তথ্য গেছে বের করা, CIRT-কে জানানো</li><li><b>১২ থেকে ২৪ ঘণ্টা:</b> ত্রুটি বন্ধ করে চালু, প্রতিবেদন</li></ul><p>না জেনে "কোনো তথ্য ফাঁস হয়নি" বলবে না।</p></details></section>
 
 <section id="audit" data-t="নিরীক্ষা, প্রতিবেদন ও ভেন্ডর"><h2>নিরীক্ষা, প্রতিবেদন ও ভেন্ডর</h2>
-<p class="goal">এই ধাপ শেষে তুমি ত্রুটি এমনভাবে লিখবে, যাতে ভেন্ডর এড়াতে না পারে আর কর্তৃপক্ষ সহজে বোঝেন।</p>
-<ol class="flow"><li><b>অনুমতি</b>আওতা ও সময় লিখিত</li><li><b>তালিকা</b>ঠিকানা, ভূমিকা, তথ্য</li><li><b>পরীক্ষা</b>ধাপ ৪ থেকে ৯ মিলিয়ে</li><li><b>প্রতিবেদন</b>প্রমাণ ও প্রতিকারসহ</li><li><b>আবার যাচাই</b>ঠিক হয়েছে কি না নিজে দেখা</li></ol>
-<div class="lab"><h3>পরীক্ষাগার: ত্রুটির প্রতিবেদন লেখো</h3><p>নমুনাটি বদলে নিজের মতো লেখো। এখানে আসল সিস্টেমের গোপন তথ্য বা নাগরিকের তথ্য লিখবে না।</p><div id="ff"></div><div class="prompt"><pre id="fo"></pre><button data-copy="fo">প্রতিবেদন কপি করো</button></div></div>
-<h3>OWASP Top 10: ২০২৫ সালের তালিকা</h3><p>ওয়েব সফটওয়্যারের বড় ঝুঁকির আন্তর্জাতিক তালিকা। দরপত্র ও নিরীক্ষায় এই নামগুলো ব্যবহার করতে পারো।</p><table class="k"><thead><tr><th>ঝুঁকি</th><th>সহজ কথায়</th><th>ধাপ</th></tr></thead><tbody id="ow"></tbody></table>
-<h3>চালুর আগে চেকলিস্ট</h3><p id="ckc" aria-live="polite"></p><div id="ck"></div>
-<h3>ভেন্ডরের চুক্তিতে যা থাকবে</h3><ol><li>সোর্স কোড, ডেটাবেজ ও সব চাবির মালিক দপ্তর।</li><li>চালুর আগে তৃতীয় পক্ষের নিরাপত্তা পরীক্ষা, আর বড় ত্রুটি বন্ধ না করে চালু নয়।</li><li>ত্রুটি ঠিক করার সময়সীমা। যেমন: অতি গুরুতর ৪৮ ঘণ্টা, গুরুতর ৭ দিন, মাঝারি ৩০ দিন।</li><li>তথ্য ফাঁসের কথা জানতে পারলে সঙ্গে সঙ্গে লিখিত জানানো।</li><li>কাজ শেষে ভেন্ডরের সব প্রবেশাধিকার বন্ধ, আর তথ্যের কপি মোছার লিখিত প্রমাণ।</li><li>আসল নাগরিক তথ্য দিয়ে পরীক্ষা বা প্রদর্শন করা যাবে না।</li></ol><p>সময়সীমাগুলো নমুনা প্রস্তাব, কোনো আইনের বাধ্যবাধকতা নয়।</p></section>
+<p class="lead">ভেন্ডর "ঠিক করেছি" বললেই শেষ নয়, নিজে আবার দেখো।</p>
+<ol class="flow"><li><b>অনুমতি</b>লিখিত</li><li><b>পরীক্ষা</b>ধাপ ৪ থেকে ৯</li><li><b>প্রতিবেদন</b>প্রমাণসহ</li><li><b>আবার যাচাই</b>নিজে</li></ol>
+<div class="lab"><h3>নিজে করো: ত্রুটির প্রতিবেদন</h3><p>নমুনাটি বদলে লেখো। আসল গোপন তথ্য দেবে না।</p><div id="ff"></div><details><summary>তৈরি প্রতিবেদন দেখো</summary><div class="prompt"><pre id="fo"></pre></div></details><button class="main" data-copy="fo">প্রতিবেদন কপি করো</button></div>
+<p class="key"><b>মনে রাখো:</b> ঘটানোর ধাপ আর প্রতিকার লেখা থাকলে কেউ এড়াতে পারে না।</p>
+<details><summary>চালুর আগে চেকলিস্ট</summary><p id="ckc" aria-live="polite"></p><div id="ck"></div></details>
+<details><summary>ভেন্ডরের চুক্তিতে যা থাকবে</summary><ol><li>কোড, ডেটাবেজ ও চাবির মালিক দপ্তর।</li><li>তৃতীয় পক্ষের পরীক্ষায় বড় ত্রুটি থাকলে চালু নয়।</li><li>ঠিক করার সময়সীমা, যেমন অতি গুরুতর ৪৮ ঘণ্টা, গুরুতর ৭ দিন, মাঝারি ৩০ দিন (নমুনা প্রস্তাব)।</li><li>তথ্য ফাঁস জানলে সঙ্গে সঙ্গে লিখিত জানানো।</li><li>কাজ শেষে ভেন্ডরের সব প্রবেশ বন্ধ, তথ্যের কপি মোছার প্রমাণ।</li><li>আসল নাগরিক তথ্য দিয়ে পরীক্ষা নয়।</li></ol></details>
+<details><summary>OWASP Top 10: ২০২৫ সালের বড় ঝুঁকির তালিকা</summary><table class="k"><thead><tr><th>ঝুঁকি</th><th>সহজ কথায়</th><th>ধাপ</th></tr></thead><tbody id="ow"></tbody></table></details></section>
 
 <section id="tools" data-t="টুল ও নিজের ল্যাব"><h2>টুল ও নিজের ল্যাব</h2>
-<p class="lead">প্রথম তিন মাসে ব্রাউজারই যথেষ্ট। কিছু ইনস্টল না করেই PortSwigger-এর অনলাইন ল্যাব চলে।</p><div id="tl"></div>
-<h3>নিজের কম্পিউটারে ভাঙার মতো একটি সাইট</h3><p>OWASP Juice Shop ইচ্ছা করে দুর্বল বানানো একটি দোকানের সাইট। এটি শুধু নিজের কম্পিউটারে চালাবে, ইন্টারনেটে কখনো খোলা রাখবে না।</p>
-<ol><li>PowerShell অ্যাডমিন হিসেবে খুলে নিচের প্রথম কমান্ড চালাও, তারপর কম্পিউটার বন্ধ করে চালু করো।</li><li>Ubuntu খুলে বাকি কমান্ডগুলো চালাও।</li><li>ব্রাউজারে http://localhost:3000 খোলো।</li></ol>
+<p class="lead">প্রথম তিন মাসে ব্রাউজারই যথেষ্ট।</p><div id="tl"></div>
+<h3>নিজের কম্পিউটারে ভাঙার সাইট</h3><p>Juice Shop ইচ্ছা করেই দুর্বল বানানো। ইন্টারনেটে কখনো খোলা রাখবে না।</p>
+<details><summary>বসানোর নিয়ম</summary><ol><li>PowerShell অ্যাডমিন হিসেবে খুলে প্রথম কমান্ডটি চালাও, কম্পিউটার আবার চালু করো।</li><li>Ubuntu খুলে বাকিগুলো চালাও।</li><li>ব্রাউজারে http://localhost:3000 খোলো।</li></ol>
 <div class="prompt code"><pre id="js">wsl --install
 
 sudo apt update
 sudo apt install docker.io
 sudo docker run --rm -p 127.0.0.1:3000:3000 bkimminich/juice-shop</pre><button data-copy="js">কমান্ড কপি করো</button></div>
-<ul><li>C ড্রাইভে জায়গা কম থাকলে wsl --install কমান্ডের --location অপশন দিয়ে অন্য ড্রাইভ বেছে নেওয়া যায়।</li><li>Docker Desktop নামের আলাদা প্রোগ্রামটি ব্যক্তিগত ব্যবহার ও শিক্ষার জন্য বিনামূল্যে, কিন্তু সরকারি দপ্তরের ব্যবহারে পেইড সাবস্ক্রিপশন লাগে। উপরের পথে সেটি লাগে না।</li><li>অফিসের কম্পিউটারে বসানোর আগে আইটি শাখার অনুমতি নাও।</li></ul></section>
+<ul><li>C ড্রাইভে জায়গা কম হলে --location অপশনে অন্য ড্রাইভ দাও।</li><li>Docker Desktop সরকারি দপ্তরে পেইড, তবে এই পথে সেটি লাগে না।</li><li>অফিসের কম্পিউটারে আগে আইটি শাখার অনুমতি নাও।</li></ul></details></section>
 
 <section id="plan" data-t="২৬ সপ্তাহের অনুশীলন"><h2>২৬ সপ্তাহের অনুশীলন</h2>
-<p class="goal">প্রতি সপ্তাহে একটি কাজ। শেষ হলে টিক দাও, পাতাটি মনে রাখবে।</p><p id="pc" aria-live="polite"></p><div id="pl"></div>
-<h3>প্রতি সপ্তাহের নোটে তিনটি উত্তর লেখো</h3><ol><li>ত্রুটিটি কী?</li><li>কীভাবে ধরলাম?</li><li>কীভাবে বন্ধ হয়, আর বন্ধ হয়েছে কি না কীভাবে বুঝব?</li></ol></section>
+<p class="lead">সপ্তাহে একটি কাজ। শেষ হলে টিক দাও।</p><p id="pc" aria-live="polite"></p><div id="pl"></div>
+<p class="key"><b>প্রতি সপ্তাহে তিনটি কথা লিখে রাখো:</b> ত্রুটিটি কী, কীভাবে ধরলাম, কীভাবে বন্ধ হয়।</p></section>
 
-<section id="test" data-t="শেষ পরীক্ষা"><h2>শেষ পরীক্ষা</h2><p class="lead">১২টি প্রশ্ন, সবই দপ্তরের পরিস্থিতি নিয়ে। কম হলে ভুলগুলোর ব্যাখ্যা পড়ে আবার দাও।</p><div id="tq"></div><p class="goal" id="ts" aria-live="polite"></p><button id="tr">আবার পরীক্ষা দাও</button></section>
+<section id="test" data-t="শেষ পরীক্ষা"><h2>শেষ পরীক্ষা</h2><p class="lead">দপ্তরের ১২টি পরিস্থিতি। তুমি হলে কী করতে?</p><div id="tq"></div><p class="goal" id="ts" aria-live="polite"></p><button id="tr">আবার পরীক্ষা দাও</button></section>
 
-<section id="words" data-t="শব্দকোষ ও উৎস"><h2>শব্দকোষ ও উৎস</h2><div class="f"><label for="gs">শব্দ খোঁজো</label><input type="search" id="gs" placeholder="যেমন: ফায়ারওয়াল"></div><dl id="gl"></dl>
-<h3>তথ্যের উৎস</h3><p>সব পাতা দেখা হয়েছে ২৬ ডিসেম্বর ২০২৬।</p><ul id="src"></ul></section>
+<section id="words" data-t="শব্দকোষ ও উৎস"><h2>শব্দকোষ ও উৎস</h2><div class="f"><label for="gs">শব্দ খোঁজো</label><input type="search" id="gs" placeholder="যেমন: ফায়ারওয়াল"></div><details open><summary>সব শব্দ</summary><dl id="gl"></dl></details>
+<details><summary>তথ্যের উৎস</summary><p>দেখা হয়েছে ২৬ ডিসেম্বর ২০২৬।</p><ul id="src"></ul></details></section>
 </main></div>
 <footer><p>এটি শেখার উপকরণ, সরকারি নির্দেশনা বা আইনি পরামর্শ নয়। উদাহরণের নাম, নম্বর, ঠিকানা ও লগ কল্পিত।</p></footer>
 <script>
@@ -420,11 +405,13 @@ $("all").onclick=e=>{const on=document.body.classList.toggle("all");e.target.set
 let sure=0;$("reset").onclick=e=>{if(!sure){sure=1;e.target.textContent="সব টিক ও উত্তর মুছে যাবে। আবার নির্বাচন করলে মুছবে";return}S={done:{},ans:{},plan:{},ck:{},rk:{},ff:null};save();sure=0;e.target.textContent="অগ্রগতি মুছে নতুন করে শুরু";redraw()};
 
 // quiz
-const quiz=(box,k,qs,after)=>{box.innerHTML=qs.map((q,i)=>`<fieldset class="q"><legend>${bn(i+1)}. ${q[0]}</legend>${q[1].map((o,j)=>`<button data-i="${i}" data-j="${j}">${o}</button>`).join("")}<p aria-live="polite"></p></fieldset>`).join("");
-const draw=()=>{qs.forEach((q,i)=>{const a=S.ans[k+i],f=box.children[i];if(a==null)return;[...f.querySelectorAll("button")].forEach((b,j)=>{b.disabled=true;b.className=j==q[2]?"good":j==a?"bad":""});f.querySelector("p").textContent=q[3]});after&&after()};
-box.onclick=e=>{const b=e.target.closest("button");if(!b)return;S.ans[k+b.dataset.i]=+b.dataset.j;save();draw();cheer(box,+b.dataset.j==qs[b.dataset.i][2])};draw()};
+const quiz=(box,k,qs,after)=>{let at=0;box.innerHTML=qs.map((q,i)=>`<fieldset class="q"><legend>${bn(i+1)}/${bn(qs.length)}. ${q[0]}</legend>${q[1].map((o,j)=>`<button data-i="${i}" data-j="${j}">${o}</button>`).join("")}<p aria-live="polite"></p></fieldset>`).join("")+`<button class="nx main">পরের প্রশ্ন</button>`;
+const ans=i=>S.ans[k+i],nx=box.querySelector(".nx"),show=()=>{const all=qs.every((q,i)=>ans(i)!=null),fin=all&&at>=qs.length;qs.forEach((q,i)=>box.children[i].hidden=fin?ans(i)==q[2]:i!=at);nx.hidden=fin||ans(at)==null||(at==qs.length-1&&k!="test");nx.textContent=at==qs.length-1?"ফল দেখাও":"পরের প্রশ্ন"};
+const draw=()=>{qs.forEach((q,i)=>{const a=ans(i),f=box.children[i];if(a==null)return;[...f.querySelectorAll("button")].forEach((b,j)=>{b.disabled=true;b.className=j==q[2]?"good":j==a?"bad":""});f.querySelector("p").textContent=q[3]});show();after&&after()};
+box.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b==nx){at++;show();(box.children[at]?.querySelector("button")||nx).focus({preventScroll:true});return}S.ans[k+b.dataset.i]=+b.dataset.j;save();draw();cheer(box,+b.dataset.j==qs[b.dataset.i][2])};
+while(at<qs.length&&ans(at)!=null)at++;if(k!="test"&&at==qs.length)at--;draw()};
 steps.forEach((id,n)=>{const s=$(id);if(Q[id])s.insertAdjacentHTML("beforeend",`<div class="quiz"><h3>নিজেকে যাচাই করো</h3><div id="q-${id}"></div></div>`);s.insertAdjacentHTML("beforeend",`<div class="end">${`<button data-go="${ids[n]}">আগের ধাপ</button>`}<button class="fin" data-s="${id}"></button><button class="main" data-go="${ids[n+2]}">পরের ধাপ</button></div>`)});
-const score=()=>{const d=TQ.filter((q,i)=>S.ans["test"+i]!=null).length,r=TQ.filter((q,i)=>S.ans["test"+i]==q[2]).length;$("ts").textContent=d<TQ.length?`${bn(d)}টি উত্তর দিয়েছ, ${bn(TQ.length-d)}টি বাকি।`:`তোমার ফল: ১২টির মধ্যে ${bn(r)}টি ঠিক। `+(r>=10?"এবার অনুমতি নিয়ে একটি টেস্ট সিস্টেমে হাত দিতে পারো।":"যেগুলো ভুল হয়েছে, সেই ধাপগুলো আবার পড়ো।")};
+const score=()=>{const d=TQ.filter((q,i)=>S.ans["test"+i]!=null).length,r=TQ.filter((q,i)=>S.ans["test"+i]==q[2]).length;$("ts").textContent=d<TQ.length?`${bn(d)}টি উত্তর দিয়েছ, ${bn(TQ.length-d)}টি বাকি।`:`তোমার ফল: ১২টির মধ্যে ${bn(r)}টি ঠিক। `+(r>=10?"এবার অনুমতি নিয়ে একটি টেস্ট সিস্টেমে হাত দিতে পারো।":"উপরে ভুলগুলো দেখো, তারপর আবার দাও।")};
 const quizAll=()=>{for(const k in Q)quiz($("q-"+k),k,Q[k]);quiz($("tq"),"test",TQ,score);score()};
 $("tr").onclick=()=>{TQ.forEach((q,i)=>delete S.ans["test"+i]);save();quiz($("tq"),"test",TQ,score);scrollTo(0,0)};
 document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.go)location.hash=b.dataset.go;if(b.dataset.s){S.done[b.dataset.s]=S.done[b.dataset.s]?0:1;save();progress()}
@@ -434,7 +421,7 @@ if(b.dataset.copy){const t=$(b.dataset.copy).textContent,old=b.textContent;let o
 // hero
 $("hb").innerHTML=HOT.map((h,i)=>`<button data-i="${i}">${h[0]}</button>`).join("");
 const hero=Stage($("hs").parentNode,640,400);let hi=1;
-const hot1=async(i,go=1)=>{hi=i;const h=HOT[i],[path,ok,bad,end]=HERO[i],safe=$("hsw").checked;[...$("hb").children].forEach((b,j)=>b.setAttribute("aria-pressed",i==j));$("ht").innerHTML=`<p><b>অফিসে:</b> ${h[1]}</p><p><b>সিস্টেমে:</b> ${h[2]}</p><p>${safe?"<b>এখন:</b> সুরক্ষা চালু, পথটি বন্ধ।":`<b>খোলা থাকলে:</b> ${h[3]}`}</p>`;
+const hot1=async(i,go=1)=>{hi=i;const h=HOT[i],[path,ok,bad,end]=HERO[i],safe=$("hsw").checked;[...$("hb").children].forEach((b,j)=>b.setAttribute("aria-pressed",i==j));$("ht").innerHTML=`<p><b>${h[0]} মানে:</b> ${h[2]}</p><p>${safe?"সুরক্ষা চালু, পথটি বন্ধ।":h[3]}</p>`;
 const r=hero.load(HBG,{g:["guard",326,346],t:["thief",go?690:560,346],b:["bag",292,460],f:["fire",180,340]},.66),el=$("hs");el.querySelectorAll(".hs").forEach(g=>{g.classList.toggle("on",g.dataset.h==i);g.onclick=()=>hot1(+g.dataset.h)});el.querySelector('[data-a="f"]').classList.add("gone");if(!safe)el.querySelector('[data-a="g"]').classList.add("gone");if(!go)return;
 const L=[["zz",300]];let up=0;for(const q of path){if(q.length==1){L.push(["on","t","gone"]);up=1}else if(up){L.push(["at","t",...q],["off","t","gone"]);up=2}else L.push(["go","t",...q,.2])}
 const last=path[path.length-1];
@@ -446,13 +433,13 @@ $("hb").onclick=e=>{const b=e.target.closest("button");if(b)hot1(+b.dataset.i)};
 
 // ধাপের নাটক
 const stages={};steps.forEach(id=>{const c=SC[id],s=$(id);s.querySelector(".lead,.goal").insertAdjacentHTML("afterend",`<div class="play"><div class="stage"><svg viewBox="0 0 640 290" role="img" aria-label="চলমান দৃশ্য: ${c.b[0][0]} এবং ${c.b[1][0]}"></svg><div class="bub" hidden></div></div><div class="row">${c.b.map((b,i)=>`<button data-p="${i}">${b[0]}</button>`).join("")}</div><p class="cap" aria-live="polite"></p></div>`);
-const p=s.querySelector(".play"),st=Stage(p.querySelector(".stage"),640,290),cap=p.querySelector(".cap"),bs=[...p.querySelectorAll("[data-p]")];const idle=()=>{st.load(c.bg,c.a);cap.className="cap";cap.textContent="একটি নির্বাচন করো, দৃশ্যটি চলবে। চরিত্রকে ছুঁলেও নড়ে উঠবে।"};
+const p=s.querySelector(".play"),st=Stage(p.querySelector(".stage"),640,290),cap=p.querySelector(".cap"),bs=[...p.querySelectorAll("[data-p]")];const idle=()=>{st.load(c.bg,c.a);cap.className="cap";cap.textContent="একটি নির্বাচন করে দৃশ্যটি দেখো।"};
 const go=async i=>{bs.forEach((b,j)=>b.setAttribute("aria-pressed",i==j));const r=st.load(c.bg,c.a),b=c.b[i];cap.className="cap";cap.textContent="দৃশ্য চলছে...";if(await st.play(r,b[1])){cap.className="cap "+(b[2]?"ok":"bad");cap.textContent=b[3]+(b[2]?"":" এবার অন্যটি চালিয়ে দেখো।")}};
 p.querySelector(".row").onclick=e=>{const b=e.target.closest("button");if(b)go(+b.dataset.p)};idle();stages[id]={go,stop:()=>{st.stop();bs.forEach(b=>b.setAttribute("aria-pressed",false));idle()},seen:0}});
 let cur=null;const act=()=>{const h=ids.includes(location.hash.slice(1))?location.hash.slice(1):"start";if(cur==h)return;if(stages[cur])stages[cur].stop();if(cur=="start")hot1(hi,0);cur=h;if(still())return h=="start"&&hot1(hi,0);if(h=="start")hot1(hi);else if(stages[h]&&!stages[h].seen){stages[h].seen=1;stages[h].go(0)}};addEventListener("hashchange",act);
 
 // সঙ্গী চরিত্র
-steps.forEach(id=>{const q=document.querySelector(`#${id} .quiz h3`);if(q)q.insertAdjacentHTML("afterend",`<div class="pal"><svg viewBox="-36 -140 72 146" aria-hidden="true"><g>${person("rina")}</g></svg><p aria-live="polite">আমি রিনা। উত্তর দাও, আমি সঙ্গে আছি।</p></div>`)});
+steps.forEach(id=>{const q=document.querySelector(`#${id} .quiz h3`);if(q)q.insertAdjacentHTML("afterend",`<div class="pal"><svg viewBox="-36 -140 72 146" aria-hidden="true"><g>${person("rina")}</g></svg><p aria-live="polite">আমি রিনা। চলো, উত্তর দিই!</p></div>`)});
 const cheer=(box,ok)=>{const p=box.parentNode.querySelector(".pal");if(!p)return;const g=p.querySelector("svg>g");p.querySelector("p").textContent=ok?"দারুণ! ঠিক ধরেছ।":"একটু ভুল হলো। নিচের ব্যাখ্যাটি পড়ো।";if(ok)hop(g);else{g.classList.add("no");setTimeout(()=>g.classList.remove("no"),800)}};
 $("wk").innerHTML=person("officer");let wn=null;const walker=n=>{const w=$("wk");w.style.left=n/12*100+"%";if(wn!=null&&wn!=n){w.classList.add("walk");setTimeout(()=>w.classList.remove("walk"),950)}wn=n};
 const motion=on=>{document.body.classList.toggle("still",on);$("mv").setAttribute("aria-pressed",on);$("mv").textContent=on?"নড়াচড়া চালাও":"নড়াচড়া থামাও";try{localStorage.setItem("cyber-pack-still",on?1:"")}catch(e){}};
@@ -524,8 +511,8 @@ const find=()=>{$("fo").textContent=FF.map(f=>[f[1],$("ff-"+f[0]).value.trim()])
 // lists
 $("ow").innerHTML=OW.map(o=>`<tr><td>${o[0]}</td><td>${o[1]}</td><td>${o[2]}</td></tr>`).join("");
 const ck=()=>{$("ck").innerHTML=CK.map((t,i)=>`<label class="c"><input type="checkbox" id="ck-${i}"${S.ck[i]?" checked":""}><span>${t}</span></label>`).join("");ckc()},ckc=()=>$("ckc").textContent=`${bn(CK.length)}টির মধ্যে ${bn(Object.values(S.ck).filter(Boolean).length)}টি হয়েছে।`;$("ck").onchange=e=>{S.ck[e.target.id.slice(3)]=e.target.checked?1:0;save();ckc()};
-$("tl").innerHTML=TOOLS.map((t,i)=>`<details${i?"":" open"}><summary>${t[0]}<small>${t[1]}</small></summary><p>${t[4]}</p><p><b>খরচ:</b> ${t[2]}<br><b>কখন শিখবে:</b> ${t[3]}${t[6]?`<br><b>ঠিকানা:</b> <a href="${t[6]}">${t[6].replace("https://","")}</a>`:""}</p><p class="note"><b>সতর্কতা:</b> ${t[5]}</p></details>`).join("");
-let wk=0;const plan=()=>{wk=0;$("pl").innerHTML=PLAN.map((w,i)=>`<h3>${w[0]}</h3>`+w[1].map((t,j)=>`<label class="c"><input type="checkbox" id="pl-${i}-${j}"${S.plan[i+"-"+j]?" checked":""}><span><b>সপ্তাহ ${bn(++wk)}:</b> ${t}</span></label>`).join("")).join("");pc()},pc=()=>$("pc").textContent=`২৬ সপ্তাহের মধ্যে ${bn(Object.values(S.plan).filter(Boolean).length)}টির কাজ শেষ।`;
+$("tl").innerHTML=TOOLS.map((t,i)=>`<details><summary>${t[0]}<small>${t[1]}</small></summary><p>${t[4]}</p><p><b>খরচ:</b> ${t[2]}<br><b>কখন শিখবে:</b> ${t[3]}${t[6]?`<br><b>ঠিকানা:</b> <a href="${t[6]}">${t[6].replace("https://","")}</a>`:""}</p><p class="note"><b>সতর্কতা:</b> ${t[5]}</p></details>`).join("");
+let wk=0;const plan=()=>{wk=0;const cm=Math.max(0,PLAN.findIndex((w,i)=>w[1].some((t,j)=>!S.plan[i+"-"+j])));$("pl").innerHTML=PLAN.map((w,i)=>`<details${i==cm?" open":""}><summary>${w[0]}</summary>`+w[1].map((t,j)=>`<label class="c"><input type="checkbox" id="pl-${i}-${j}"${S.plan[i+"-"+j]?" checked":""}><span><b>সপ্তাহ ${bn(++wk)}:</b> ${t}</span></label>`).join("")+"</details>").join("");pc()},pc=()=>$("pc").textContent=`২৬ সপ্তাহের মধ্যে ${bn(Object.values(S.plan).filter(Boolean).length)}টির কাজ শেষ।`;
 $("pl").onchange=e=>{S.plan[e.target.id.slice(3)]=e.target.checked?1:0;save();pc()};
 const gloss=()=>{const v=$("gs").value.trim().toLowerCase(),r=G.filter(g=>g.join(" ").toLowerCase().includes(v));$("gl").innerHTML=r.map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join("")||"<dd>এই শব্দটি তালিকায় নেই।</dd>"};$("gs").oninput=gloss;gloss();
 $("src").innerHTML=SRC.map(s=>`<li><a href="${s[1]}">${s[0]}</a></li>`).join("");
