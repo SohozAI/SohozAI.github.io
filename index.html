@@ -227,7 +227,7 @@ footer{background:var(--board);color:#e2e8f0;padding-block:56px}footer h2.st{col
 
 <section class="band alt" id="code" style="--c:var(--t2)"><div class="in">
   <h2 class="st"><span lang="bn">ওপেন সোর্স প্রকল্প</span><span lang="en">Open-source projects</span></h2>
-  <ul class="code" id="repos"><li><a href="https://github.com/SohozAI/one-dss-demo">one dss demo</a><br><span lang="bn">ONE-DSS-এর বাংলা প্রোটোটাইপ ও ফরম ইঞ্জিন।</span><span lang="en">Bangla prototype and form engine of ONE-DSS.</span></li><li><a href="https://github.com/SohozAI/gazzette">gazzette</a><br><span lang="bn">বাংলাদেশ গেজেটের (সাপ্তাহিক ও অতিরিক্ত) সূচি ও স্ক্র্যাপার।</span><span lang="en">Index and scrapers for the Bangladesh Gazette (weekly and extraordinary).</span></li><li><a href="https://github.com/SohozAI/GovDecision-Toolkit">GovDecision Toolkit</a><br><span lang="bn">সিদ্ধান্ত নেওয়ার ১২টি পদ্ধতি, বাংলা নোটবুক ও স্লাইডসহ।</span><span lang="en">Twelve decision-making methods, with Bangla notebooks and slides.</span></li><li><a href="https://github.com/SohozAI/PublicServant-AI-Toolkit">PublicServant AI Toolkit</a><br><span lang="bn">দাপ্তরিক কাজের এআই প্রম্পট ও ওয়ার্কফ্লো।</span><span lang="en">AI prompts and workflows for office tasks.</span></li><li><a href="https://github.com/SohozAI/auto-vlookup">auto vlookup</a><br><span lang="bn">দুই বা বেশি এক্সেল তালিকা মেলানোর অফলাইন টুল।</span><span lang="en">Offline tool that compares two or more Excel lists.</span></li></ul>
+  <ul class="code" id="repos"><li><a href="https://github.com/SohozAI/one-dss-demo">one dss demo</a><br><span lang="bn">ONE-DSS-এর বাংলা প্রোটোটাইপ ও ফরম ইঞ্জিন।</span><span lang="en">Bangla prototype and form engine of ONE-DSS.</span></li><li><a href="https://github.com/SohozAI/gazzette">gazzette</a><br><span lang="bn">বাংলাদেশ গেজেটের (সাপ্তাহিক ও অতিরিক্ত) সূচি ও স্ক্র্যাপার।</span><span lang="en">Index and scrapers for the Bangladesh Gazette (weekly and extraordinary).</span></li><li><a href="https://github.com/SohozAI/GovDecision-Toolkit">GovDecision Toolkit</a><br><span lang="bn">সিদ্ধান্ত নেওয়ার ১২টি পদ্ধতি, বাংলা নোটবুক ও স্লাইডসহ।</span><span lang="en">Twelve decision-making methods, with Bangla notebooks and slides.</span></li><li><a href="https://github.com/SohozAI/auto-vlookup">auto vlookup</a><br><span lang="bn">দুই বা বেশি এক্সেল তালিকা মেলানোর অফলাইন টুল।</span><span lang="en">Offline tool that compares two or more Excel lists.</span></li></ul>
 </div></section>
 
 
@@ -357,7 +357,6 @@ const repos=[
  ["one-dss-demo","ONE-DSS-এর বাংলা প্রোটোটাইপ ও ফরম ইঞ্জিন।","Bangla prototype and form engine of ONE-DSS.","TypeScript"],
  ["gazzette","বাংলাদেশ গেজেটের (সাপ্তাহিক ও অতিরিক্ত) সূচি ও স্ক্র্যাপার।","Index and scrapers for the Bangladesh Gazette (weekly and extraordinary).","Python"],
  ["GovDecision-Toolkit","সিদ্ধান্ত নেওয়ার ১২টি পদ্ধতি, বাংলা নোটবুক ও স্লাইডসহ।","Twelve decision-making methods, with Bangla notebooks and slides.","Jupyter"],
- ["PublicServant-AI-Toolkit","দাপ্তরিক কাজের এআই প্রম্পট ও ওয়ার্কফ্লো।","AI prompts and workflows for office tasks.","HTML"],
  ["auto-vlookup","দুই বা বেশি এক্সেল তালিকা মেলানোর অফলাইন টুল।","Offline tool that compares two or more Excel lists.","JavaScript"]
 ];
 $('repos').innerHTML=repos.map(r=>`<li><a href="https://github.com/SohozAI/${r[0]}">${r[0].replace(/[-_]/g,' ')}</a><br>${T(r[1],r[2])}</li>`).join('');
