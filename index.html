@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>মনির হোসেন | Monir Hossain</title>
+<title>মনির হোসেন | এআই ও সাইবার নিরাপত্তা শিখুন বাংলায়</title>
 <meta name="description" content="Monir Hossain, Social Services Officer, Bangladesh. Free Bangla courses on AI and cyber security, public-service software and open datasets on Bangladesh.">
 <meta name="author" content="Monir Hossain">
 <link rel="canonical" href="https://sohozai.github.io/">
@@ -11,18 +11,28 @@
 <meta property="og:url" content="https://sohozai.github.io/">
 <meta property="og:title" content="মনির হোসেন | এআই ও সাইবার নিরাপত্তা শিখুন বাংলায়">
 <meta property="og:description" content="Free Bangla courses, public-service software and open data on Bangladesh.">
-<meta property="og:image" content="https://sohozai.github.io/img/ai.webp">
+<meta property="og:image" content="https://sohozai.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="bn_BD">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b5d45">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b5d45'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'%3EMH%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/kalpurush.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Monir Hossain","jobTitle":"Social Services Officer","worksFor":{"@type":"GovernmentOrganization","name":"Department of Social Services, Bangladesh"},"address":{"@type":"PostalAddress","addressLocality":"Dhaka","addressCountry":"BD"},"url":"https://sohozai.github.io/","sameAs":["https://github.com/SohozAI","https://www.kaggle.com/monirhossaindss"]}</script>
 <style>
 @font-face{font-family:Kalpurush;src:url(fonts/kalpurush.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url(fonts/source-sans-3.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Literata;src:url(fonts/literata.woff2) format("woff2");font-weight:600;font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d1512);--ink:light-dark(#10201a,#e8efe9);--soft:light-dark(#475850,#adbbb4);--g:#0b5d45;--deep:#073b2c;--mist:light-dark(#eaf3ee,#15231d);--line:light-dark(#cbdad2,#2b4037);--tg:light-dark(#0b5d45,#7fd3b2);--red:light-dark(#c01f34,#ff8f9c);--sky:#bfe0f2;--hill:#8fbf9a}
 .night{--sky:#16264a;--hill:#24473f}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip{position:absolute;left:12px;top:-80px;z-index:20;background:#fff;color:#0b5d45;padding:10px 18px;border-radius:0 0 6px 6px}.skip:focus{top:0}
+.nb{white-space:nowrap}
+button,a{touch-action:manipulation}
 html{scroll-padding-top:76px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Kalpurush,"Noto Sans Bengali",sans-serif;overflow-x:clip}
 [lang=en]{font-family:"Source Sans 3",system-ui,sans-serif;font-size:.95em}
@@ -44,7 +54,7 @@ header .in{display:flex;align-items:center;gap:18px;min-height:64px}
 nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:5px}nav a:hover,nav a.on{background:#ffffff24}
 #lang{min-height:44px;padding:4px 14px;background:#fff;border-color:#fff;color:var(--g);flex:none}
-@media(max-width:820px){header .in{flex-wrap:wrap;gap:4px 12px;padding-block:8px}nav{order:3;width:100%}h1{font-size:44px}html{scroll-padding-top:124px}}
+@media(max-width:820px){header .in{flex-wrap:wrap;gap:4px 12px;padding-block:8px}nav{order:3;width:100%;justify-content:space-between;gap:0}nav a{padding:11px 4px;font-size:17px}h1{font-size:44px}html{scroll-padding-top:70px}header{top:-54px}}
 .hero{background:var(--deep);color:#fff}
 .hero .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,72px);align-items:end;padding-block:clamp(32px,4.5vw,60px) clamp(24px,3vw,40px)}
 .hero h1{margin:0}.hero .role{font-size:20px;color:#bfe0d2;margin:6px 0 0}
@@ -66,6 +76,8 @@ nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:5px}nav a:h
 .sneak{animation:sn 7s ease-in-out infinite}@keyframes sn{0%,55%,100%{transform:translateX(0)}65%,85%{transform:translateX(-24px)}}
 .hopp{animation:hp .3s ease-out 2 alternate}@keyframes hp{to{transform:translateY(-22px)}}
 .cl{animation:cl 60s linear infinite}@keyframes cl{to{transform:translateX(1500px)}}
+.scene.off *{animation-play-state:paused!important}
+.go{margin-top:20px}.go .btn{background:#ffe08a;color:#2a2100;border-color:#ffe08a}.go .btn+.btn{background:transparent;color:#fff;border-color:#7fb8a2}
 body.still .scene *,body.still #walk{animation:none!important;transition:none!important}
 .counts{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end}
 .today{font-size:24px;line-height:1.5}.today b{font-size:clamp(64px,9vw,112px);line-height:1;color:var(--tg);display:block;font-weight:700}
@@ -93,14 +105,15 @@ input,select{font:inherit;padding:8px 12px;border:1.5px solid var(--soft);border
 .code{columns:2;column-gap:56px;list-style:none;padding:0;margin:24px 0 0}.code li{break-inside:avoid;padding:11px 0;border-bottom:1px solid var(--line)}.code a{font:600 18px "Source Sans 3",system-ui,sans-serif;color:var(--tg)}
 .me{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}.me dl{margin:0}.me dt{font-weight:700;font-size:20px}.me dd{margin:0 0 16px;color:var(--soft)}
 footer{background:var(--deep);color:#d5e8df;padding-block:44px}footer h2{color:#fff}footer .btn{background:transparent;color:#fff;border-color:#7fb8a2}footer small{display:block;margin-top:30px;font-size:15px}
-@media(max-width:820px){.hero .top,.counts,.course,.course+.course,.show,.try,.me{grid-template-columns:minmax(0,1fr)}.course+.course .shot{order:0}.ds a{grid-template-columns:minmax(0,1fr);gap:0}.code{columns:1}.hero .say{font-size:20px}.show .list{display:flex;overflow-x:auto;gap:6px;padding-bottom:6px}.show .list button{flex:none;width:auto;border-left:0;border-bottom:4px solid var(--line)}.show .list button[aria-pressed=true]{border-bottom-color:var(--g)}.bub{font-size:16px}}
+@media(max-width:820px){.hero .top,.counts,.course,.course+.course,.show,.try,.me{grid-template-columns:minmax(0,1fr)}.course+.course .shot{order:0}.ds a{grid-template-columns:minmax(0,1fr);gap:0}.code{columns:1}.hero .say{font-size:20px}.show .list{display:flex;flex-wrap:wrap;gap:8px}.show .list button{width:auto;border:1.5px solid var(--line);border-radius:6px;padding:8px 14px;font-size:18px}.show .list button[aria-pressed=true]{border-color:var(--g)}#df{gap:8px}#df button{font-size:17px;padding:6px 13px;min-height:44px}.pick .stop{margin-left:0}.bub{font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main"><span lang="bn">মূল অংশে যান</span><span lang="en">Skip to content</span></a>
 <header><div class="in">
   <a class="brand" href="#top"><span lang="bn">মনির হোসেন</span><span lang="en">Monir Hossain</span></a>
-  <nav id="nav">
+  <nav id="nav" aria-label="মেনু / Menu">
     <a href="#learn"><span lang="bn">শিখুন</span><span lang="en">Learn</span></a>
     <a href="#work"><span lang="bn">কাজ</span><span lang="en">Work</span></a>
     <a href="#data"><span lang="bn">ডেটা</span><span lang="en">Data</span></a>
@@ -110,34 +123,20 @@ footer{background:var(--deep);color:#d5e8df;padding-block:44px}footer h2{color:#
   </nav>
   <button id="lang" type="button"><span lang="bn">English</span><span lang="en">বাংলা</span></button>
 </div></header>
-<main>
+<main id="main">
 <section class="hero" id="top">
   <div class="in top">
     <div><h1><span lang="bn">মনির হোসেন</span><span lang="en">Monir Hossain</span></h1>
     <p class="role"><span lang="bn">সমাজসেবা অফিসার, সমাজসেবা অধিদফতর</span><span lang="en">Social Services Officer, Department of Social Services, Bangladesh</span></p></div>
-    <div><p class="say"><span lang="bn">সরকারি সেবার সফটওয়্যার বানাই, দেশের তথ্য গুছিয়ে সবার জন্য খুলে দিই, আর এআই ও সাইবার নিরাপত্তা শেখাই সহজ বাংলায়।</span><span lang="en">I build software for public services, publish open data on Bangladesh, and teach AI and cyber security in plain Bangla.</span></p><p class="now"><a href="#count" id="cHero"></a></p></div>
+    <div><p class="say"><span lang="bn">সরকারি সেবার সফটওয়্যার বানাই, দেশের তথ্য গুছিয়ে সবার জন্য খুলে দিই, আর এআই ও সাইবার নিরাপত্তা শেখাই সহজ বাংলায়।</span><span lang="en">I build software for public services, publish open data on Bangladesh, and teach AI and cyber security in plain Bangla.</span></p><div class="row go" id="go"><a class="btn" href="#learn"><span lang="bn">কোর্স শুরু করুন</span><span lang="en">Start a course</span></a><a class="btn" href="#work"><span lang="bn">আমার কাজ দেখুন</span><span lang="en">See my work</span></a></div><p class="now"><a href="#count" id="cHero" hidden></a></p></div>
   </div>
-  <div class="scene" id="scene"><svg id="st" viewBox="0 0 1280 330" role="img" aria-label="একটি রাস্তা, চারটি ভবন, একজন কর্মকর্তা হেঁটে ঘুরে দেখাচ্ছেন"></svg><div class="bub" id="bub" aria-live="polite" hidden></div></div>
+  <div class="scene" id="scene"><svg id="st" viewBox="0 0 1280 330" role="img" aria-label="একটি রাস্তা, চারটি ভবন, একজন কর্মকর্তা হেঁটে ঘুরে দেখাচ্ছেন"></svg><div class="bub" id="bub" hidden></div></div>
   <div class="pick"><div class="in row" id="pick"></div></div>
 </section>
 
-<section class="band" id="count" style="padding-top:44px"><div class="in counts">
-  <div>
-    <p class="today"><b id="cSite">…</b><span lang="bn">জন আজ এই সাইটে এসেছেন</span><span lang="en">people visited this site today</span></p>
-    <table class="rd"><thead><tr><th></th><th><span lang="bn">আজ</span><span lang="en">Today</span></th><th><span lang="bn">মোট</span><span lang="en">Total</span></th></tr></thead><tbody>
-      <tr><td><span lang="bn">এআই কোর্স পড়েছেন</span><span lang="en">Read the AI course</span></td><td id="cAi">…</td><td id="tAi">…</td></tr>
-      <tr><td><span lang="bn">সাইবার নিরাপত্তা কোর্স পড়েছেন</span><span lang="en">Read the cyber security course</span></td><td id="cCy">…</td><td id="tCy">…</td></tr>
-      <tr><td><span lang="bn">সাইটে এসেছেন</span><span lang="en">Visited the site</span></td><td id="cS2">…</td><td id="tSite">…</td></tr>
-    </tbody></table>
-  </div>
-  <div><h3><span lang="bn">গত ৭ দিন</span><span lang="en">Last 7 days</span></h3><div class="chart" id="chart" role="img"></div><div class="days" id="days"></div>
-    <div class="keyx"><span class="a"><span lang="bn">সাইটে এসেছেন</span><span lang="en">Visitors</span></span><span class="b"><span lang="bn">কোর্স পড়া হয়েছে</span><span lang="en">Course reads</span></span></div>
-    <p class="keyx" id="since"></p></div>
-</div></section>
-
 <section class="band alt" id="learn"><div class="in">
   <h2><span lang="bn">দুটি কোর্স, একদম বিনামূল্যে</span><span lang="en">Two free courses, in Bangla</span></h2>
-  <div id="courses"></div>
+  <div id="courses"><article class="course"><a class="shot" href="ai-training/" tabindex="-1" aria-hidden="true"><img src="img/ai.webp" srcset="img/ai-480.webp 480w,img/ai.webp 960w" sizes="(max-width:820px) 92vw,640px" width="960" height="600" alt="" loading="lazy"></a><div><h3 style="font-size:32px"><span lang="bn">সহজ বাংলায় এআই শিখি</span><span lang="en">Learn AI in Bangla</span></h3><p><span lang="bn">অফিসের চিঠি, সভার কার্যবিবরণী, ছবি, হিসাব। এআই দিয়ে এগুলো কীভাবে করবেন, তূর্য আর বিটু গল্প করতে করতে দেখায়।</span><span lang="en">Letters, minutes, pictures, sums: Turjo and Bitu show you how to do them with AI.</span></p><p><span lang="bn">৩১টি অধ্যায়। অ্যাকাউন্ট লাগে না।</span><span lang="en">31 chapters. No account needed.</span></p><a class="btn main" href="ai-training/"><span lang="bn">শুরু করুন</span><span lang="en">Start</span></a></div></article><article class="course"><a class="shot" href="cyber-security/" tabindex="-1" aria-hidden="true"><img src="img/cyber.webp" srcset="img/cyber-480.webp 480w,img/cyber.webp 960w" sizes="(max-width:820px) 92vw,640px" width="960" height="600" alt="" loading="lazy"></a><div><h3 style="font-size:32px"><span lang="bn">হাতেকলমে সাইবার নিরাপত্তা</span><span lang="en">Hands-on cyber security</span></h3><p><span lang="bn">পাসওয়ার্ড, নকল লিংক, হামলার রাত। প্রতিটি ঘটনা চোখের সামনে ঘটবে, তারপর আপনি নিজে সামলাবেন।</span><span lang="en">Passwords, fake links, the night of an attack. Watch each one happen, then handle it yourself.</span></p><p><span lang="bn">১২টি ধাপ। অ্যাকাউন্ট লাগে না।</span><span lang="en">12 steps. No account needed.</span></p><a class="btn main" href="cyber-security/"><span lang="bn">শুরু করুন</span><span lang="en">Start</span></a></div></article></div>
 </div></section>
 
 <section class="band"><div class="in try">
@@ -147,7 +146,7 @@ footer{background:var(--deep);color:#d5e8df;padding-block:44px}footer h2{color:#
     <label for="pAud"><span><span lang="bn">কে পড়বেন</span><span lang="en">Who will read it</span></span><select id="pAud"></select></label>
     <label for="pLen"><span><span lang="bn">কত বড়</span><span lang="en">How long</span></span><select id="pLen"></select></label>
     <div class="out" id="pOut" aria-live="polite"></div><button type="button" class="main" id="pCopy"><span lang="bn">কপি করুন</span><span lang="en">Copy</span></button> <span id="pMsg" role="status"></span></div>
-  <div><h2><span lang="bn">এটা কি এআই-কে দেওয়া যায়?</span><span lang="en">Can you give this to an AI?</span></h2>
+  <div><h2><span lang="bn">এটা কি <span class="nb">এআই-কে</span> দেওয়া যায়?</span><span lang="en">Can you give this to an AI?</span></h2>
     <p id="qNo"></p><div class="item" id="qItem"></div>
     <div class="row" id="qB"><button type="button" data-a="1"><span lang="bn">দেওয়া যায়</span><span lang="en">Yes</span></button><button type="button" data-a="0"><span lang="bn">দেওয়া যায় না</span><span lang="en">No</span></button></div>
     <p id="qFb" class="lead" role="status" style="min-height:3.4em;margin-top:14px"></p><button type="button" id="qNext" hidden></button></div>
@@ -155,26 +154,41 @@ footer{background:var(--deep);color:#d5e8df;padding-block:44px}footer h2{color:#
 
 <section class="band alt" id="work"><div class="in">
   <h2><span lang="bn">যা যা বানিয়েছি</span><span lang="en">Things I have built</span></h2>
-  <div class="show"><div class="list" id="wl"></div><div id="view" aria-live="polite"></div></div>
+  <div class="show"><div class="list" id="wl"><button type="button" data-i="0" aria-pressed="true"><span lang="bn">ONE-DSS সেবা প্ল্যাটফর্ম</span><span lang="en">ONE-DSS service platform</span></button><button type="button" data-i="1" aria-pressed="false"><span lang="bn">অনলাইনে ভর্তি</span><span lang="en">Online admission</span></button><button type="button" data-i="2" aria-pressed="false"><span lang="bn">SohozAI</span><span lang="en">SohozAI</span></button><button type="button" data-i="3" aria-pressed="false"><span lang="bn">সরকারি ক্রয় শেখা</span><span lang="en">Learning public procurement</span></button><button type="button" data-i="4" aria-pressed="false"><span lang="bn">ফ্যামিলি কার্ড মাঠ পোর্টাল</span><span lang="en">Family Card field portal</span></button><button type="button" data-i="5" aria-pressed="false"><span lang="bn">জনবল ও গ্রেডেশন</span><span lang="en">Staffing and gradation</span></button><button type="button" data-i="6" aria-pressed="false"><span lang="bn">দপ্তর সহকারী এআই</span><span lang="en">Office assistant AI</span></button></div><div id="view" aria-live="polite"></div></div>
 </div></section>
 
 <section class="band" id="data"><div class="in">
   <h2><span lang="bn">বাংলাদেশ নিয়ে <span id="nD"></span>টি ডেটাসেট, নামিয়ে নিন</span><span lang="en"><span id="nE"></span> open datasets on Bangladesh</span></h2>
   <p><span lang="bn">গবেষণা, রিপোর্ট বা ক্লাসের কাজে লাগাতে পারেন। সব Kaggle-এ রাখা।</span><span lang="en">Use them for research, reports or class. All hosted on Kaggle.</span></p>
   <div class="tools"><input type="search" id="ds" aria-label="ডেটাসেট খুঁজুন / Search datasets"></div><div class="row" id="df" style="margin-bottom:18px"></div>
-  <ul class="ds" id="dl"></ul>
+  <ul class="ds" id="dl"><li><a href="https://www.kaggle.com/datasets/monirhossaindss/bbs-population-and-housing-census-dataset-2022"><span><span lang="bn">আদমশুমারি</span><span lang="en">Census</span></span><b>Bangladesh Census 2022: District Tables (BBS)</b><small>District-level tables from the 2022 Population and Housing Census.</small></a></li><li><a href="https://www.kaggle.com/datasets/monirhossaindss/bgd-admpop-adm3-2022"><span><span lang="bn">আদমশুমারি</span><span lang="en">Census</span></span><b>Bangladesh Upazila Population by Age &amp; Sex 2022</b><small>Upazila-level population split by age group and sex.</small></a></li><li><a href="https://www.kaggle.com/datasets/monirhossaindss/union-level-census-2011-analysis"><span><span lang="bn">আদমশুমারি</span><span lang="en">Census</span></span><b>Bangladesh Census 2011 at Union Level</b><small>Census 2011 indicators for every union.</small></a></li><li><a href="https://www.kaggle.com/datasets/monirhossaindss/bd-unionwise-household-avarage-population"><span><span lang="bn">আদমশুমারি</span><span lang="en">Census</span></span><b>Bangladesh Union-wise Households &amp; Population</b><small>Households and population for each union.</small></a></li><li><a href="https://www.kaggle.com/datasets/monirhossaindss/poverty-map"><span><span lang="bn">দারিদ্র্য</span><span lang="en">Poverty</span></span><b>Bangladesh Poverty Map 2022 (Upazila Level)</b><small>Upazila-level poverty estimates.</small></a></li><li><a href="https://www.kaggle.com/datasets/monirhossaindss/bangladesh-village-hierarchy"><span><span lang="bn">প্রশাসনিক এলাকা</span><span lang="en">Admin areas</span></span><b>Bangladesh Village Hierarchy: Division to Village</b><small>Division → district → upazila → union → village lookup.</small></a></li></ul>
+  <button type="button" id="dm" style="margin-top:20px" hidden></button>
 </div></section>
 
 <section class="band alt" id="code"><div class="in">
   <h2><span lang="bn">কোডও খোলা আছে</span><span lang="en">The code is open too</span></h2>
-  <ul class="code" id="repos"></ul>
+  <ul class="code" id="repos"><li><a href="https://github.com/SohozAI/one-dss-demo">one dss demo</a><br><span lang="bn">ONE-DSS-এর বাংলা প্রোটোটাইপ ও ফরম ইঞ্জিন।</span><span lang="en">Bangla prototype and form engine of ONE-DSS.</span></li><li><a href="https://github.com/SohozAI/gazzette">gazzette</a><br><span lang="bn">বাংলাদেশ গেজেটের (সাপ্তাহিক ও অতিরিক্ত) সূচি ও স্ক্র্যাপার।</span><span lang="en">Index and scrapers for the Bangladesh Gazette (weekly and extraordinary).</span></li><li><a href="https://github.com/SohozAI/Automated-Seniority-Gradation-System">Automated Seniority Gradation System</a><br><span lang="bn">নিয়মভিত্তিক জ্যেষ্ঠতা ও গ্রেডেশন তালিকা তৈরির প্ল্যাটফর্ম।</span><span lang="en">Rule-based generation of seniority and gradation lists.</span></li><li><a href="https://github.com/SohozAI/GovDecision-Toolkit">GovDecision Toolkit</a><br><span lang="bn">ডেটা বিশ্লেষণ ও প্রমাণভিত্তিক সিদ্ধান্ত গ্রহণের মডেল।</span><span lang="en">Data-analytics and evidence-based decision models for public servants.</span></li><li><a href="https://github.com/SohozAI/PublicServant-AI-Toolkit">PublicServant AI Toolkit</a><br><span lang="bn">দাপ্তরিক কাজের এআই প্রম্পট ও ওয়ার্কফ্লো।</span><span lang="en">AI prompts and workflows for office tasks.</span></li><li><a href="https://github.com/SohozAI/procurement-skill-assessment">procurement skill assessment</a><br><span lang="bn">সরকারি ক্রয় বিষয়ে বাংলা ই-লার্নিং ও কুইজ।</span><span lang="en">Bangla e-learning and quiz on public procurement.</span></li><li><a href="https://github.com/SohozAI/Unique_Pesonnel_Identifier">Unique Pesonnel Identifier</a><br><span lang="bn">কর্মচারীদের জন্য অনন্য আইডি তৈরির Streamlit অ্যাপ।</span><span lang="en">Streamlit app that generates unique personnel IDs.</span></li><li><a href="https://github.com/SohozAI/StaffAI">StaffAI</a><br><span lang="bn">দপ্তরের কর্মচারীদের কাজ সহজ করতে এআই-এজেন্ট ধারণা।</span><span lang="en">An AI-agent concept to streamline office-staff roles.</span></li></ul>
 </div></section>
 
-<section class="band" id="about"><div class="in me">
+<section class="band" id="count"><div class="in"><h2><span lang="bn">কতজন এলেন, কতজন পড়লেন</span><span lang="en">Visitors and readers</span></h2><div class="counts">
+  <div>
+    <p class="today"><b id="cSite">…</b><span lang="bn">জন আজ এই সাইটে এসেছেন</span><span lang="en">people visited this site today</span></p>
+    <table class="rd"><thead><tr><th><span class="vh">বিষয় / Item</span></th><th><span lang="bn">আজ</span><span lang="en">Today</span></th><th><span lang="bn">মোট</span><span lang="en">Total</span></th></tr></thead><tbody>
+      <tr><td><span lang="bn">এআই কোর্স পড়েছেন</span><span lang="en">Read the AI course</span></td><td id="cAi">…</td><td id="tAi">…</td></tr>
+      <tr><td><span lang="bn">সাইবার নিরাপত্তা কোর্স পড়েছেন</span><span lang="en">Read the cyber security course</span></td><td id="cCy">…</td><td id="tCy">…</td></tr>
+      <tr><td><span lang="bn">সাইটে এসেছেন</span><span lang="en">Visited the site</span></td><td id="cS2">…</td><td id="tSite">…</td></tr>
+    </tbody></table>
+  </div>
+  <div><h3 style="margin-top:0"><span lang="bn">গত ৭ দিন</span><span lang="en">Last 7 days</span></h3><div class="chart" id="chart" role="img"></div><div class="days" id="days"></div>
+    <div class="keyx"><span class="a"><span lang="bn">সাইটে এসেছেন</span><span lang="en">Visitors</span></span><span class="b"><span lang="bn">কোর্স পড়া হয়েছে</span><span lang="en">Course reads</span></span></div>
+    <p class="keyx" id="since"></p></div>
+</div></div></section>
+
+<section class="band alt" id="about"><div class="in me">
   <div><h2><span lang="bn">আমার কথা</span><span lang="en">About me</span></h2>
     <p><span lang="bn">আমি সমাজসেবা অধিদফতরের সদর কার্যালয়ে সংগঠন ও ব্যবস্থাপনা শাখায় কাজ করি। আমার মূল কাজ গ্রেডেশন তালিকা, পদ সৃজন আর আউটসোর্সিংয়ের প্রস্তাব। সঙ্গে ফ্যামিলি কার্ড কর্মসূচি সেলের কারিগরি দিকটাও দেখি।</span><span lang="en">I work in the Organisation &amp; Management branch at the headquarters of the Department of Social Services. My core work is gradation lists, post-creation and outsourcing proposals. I also look after the technical side of the Family Card programme cell.</span></p>
     <p><span lang="bn">ফরম সহজ হবে, পরের ধাপে কী হবে তা আগেই জানা যাবে, আর সেবা মিলবে সময়মতো। আমার কাছে ভালো সরকারি সেবা এটুকুই।</span><span lang="en">A simple form, clear steps and service on time. To me, that is good public service.</span></p></div>
-  <dl id="tl"></dl>
+  <dl id="tl"><dt><span lang="bn">সমাজসেবা অফিসার</span><span lang="en">Social Services Officer</span></dt><dd><span lang="bn">সংগঠন ও ব্যবস্থাপনা শাখা, সদর কার্যালয়</span><span lang="en">Organisation &amp; Management branch, headquarters</span></dd><dt><span lang="bn">ফ্যামিলি কার্ড কর্মসূচি সেল</span><span lang="en">Family Card programme cell</span></dt><dd><span lang="bn">কারিগরি অ্যাডমিন, ড্যাশবোর্ডের ডেভেলপার</span><span lang="en">Technical admin and dashboard developer</span></dd><dt><span lang="bn">ONE-DSS</span><span lang="en">ONE-DSS</span></dt><dd><span lang="bn">সেবা প্ল্যাটফর্মের প্রোটোটাইপ</span><span lang="en">Prototype of the service platform</span></dd><dt><span lang="bn">SohozAI</span><span lang="en">SohozAI</span></dt><dd><span lang="bn">বাংলায় এআই কোর্স ও ওপেন ডেটা</span><span lang="en">AI courses in Bangla and open data</span></dd></dl>
 </div></section>
 </main>
 <footer id="contact"><div class="in">
@@ -183,7 +197,7 @@ footer{background:var(--deep);color:#d5e8df;padding-block:44px}footer h2{color:#
   <div class="row"><a class="btn" href="https://github.com/SohozAI"><span lang="bn">GitHub</span><span lang="en">GitHub</span></a><a class="btn" href="https://www.kaggle.com/monirhossaindss"><span lang="bn">Kaggle</span><span lang="en">Kaggle</span></a><a class="btn" href="https://sohozai.onedss.services"><span lang="bn">SohozAI</span><span lang="en">SohozAI</span></a></div>
   <small>© <span lang="bn">২০২৬ মনির হোসেন। ব্যক্তিগত ওয়েবসাইট।</span><span lang="en">2026 Monir Hossain. Personal website.</span></small>
 </div></footer>
-<script src="count.js?v=2"></script>
+<script src="count.js?v=2" defer></script>
 <script>
 {
 const LOOK={rina:{s:"#0f8a7a",p:"#0b5f55",h:"#241a16",f:1},officer:{s:"#24508f",p:"#2b3340",h:"#241a16",g:1},guard:{s:"#3f5f3a",p:"#2f3b2c",h:"#241a16",cap:"#22351f"},thief:{s:"#2b2b33",p:"#1c1c22",h:"#111",mask:1},citizen:{s:"#f0ead8",p:"#7b6a52",h:"#d9d9d9",beard:1},vendor:{s:"#fff",p:"#3b3f52",h:"#241a16",tie:1},tester:{s:"#d9772b",p:"#2b3340",h:"#241a16",g:1}};
@@ -215,28 +229,32 @@ $('pick').innerHTML=P.map((p,i)=>`<button type="button" data-i="${i}">${T(p.b,p.
 let at=0,tour=null,px=80;const wlk=$('walk'),pos=()=>{const s=$('scene'),k=s.clientHeight/330,w=W*k,v=s.clientWidth,cam=w<=v?(v-w)/2:Math.min(0,Math.max(v-w,v/2-px*k));$('st').style.transform=`translateX(${cam}px)`+(w<v?` scaleX(${v/w})`:'');$('st').style.transformOrigin='left bottom';if(w<v)$('st').style.transform=`scale(${v/w+.004})`;const kk=Math.max(k,v/W),b=$('bub'),h=b.offsetWidth/2+8,c=w<v?0:cam;b.style.left=Math.min(v-h,Math.max(h,px*kk+c))+'px';b.style.bottom=220*kk+'px';b.style.setProperty('--tl',10*kk+'px')};
 const visit=(i,quick)=>{at=i;const p=P[i],to=p.x-62;$('flip').setAttribute('transform',to<px?'scale(-1 1)':'');[...$('pick').querySelectorAll('[data-i]')].forEach((b,j)=>b.setAttribute('aria-pressed',i==j));document.querySelectorAll('.house').forEach((h,j)=>h.classList.toggle('on',i==j));$('enter').href=p.go;$('enter').innerHTML=T(p.gb,p.ge);
  const ms=quick||calm()?0:Math.max(500,Math.abs(to-px)*5);px=to;wlk.style.transitionDuration=ms+'ms';wlk.style.transform=`translate(${to}px,298px)`;$('bub').hidden=true;wlk.classList.add('walk');pos();clearTimeout(wlk.t);wlk.t=setTimeout(()=>{wlk.classList.remove('walk');$('flip').setAttribute('transform','');$('flip').classList.add('talk');$('bub').hidden=false;$('bub').innerHTML=T(...p.s);pos();setTimeout(()=>$('flip').classList.remove('talk'),1900)},ms)};
-const stopTour=()=>{clearInterval(tour);tour=null},startTour=()=>{stopTour();tour=setInterval(()=>{if(!document.hidden&&scrollY<innerHeight)visit((at+1)%4)},6500)};
+const stopTour=()=>{clearInterval(tour);tour=null;$('bub').setAttribute('aria-live','polite')},startTour=()=>{stopTour();$('bub').setAttribute('aria-live','off');let n=0;tour=setInterval(()=>{if(document.hidden||$('scene').classList.contains('off'))return;visit((at+1)%4);if(++n==4)stopTour()},6500)};
 const stopL=()=>{$('stop').innerHTML=calm()?T('নড়াচড়া চালান','Play motion'):T('নড়াচড়া থামান','Stop motion')};
 $('pick').onclick=e=>{const b=e.target.closest('[data-i]');if(b){stopTour();visit(+b.dataset.i)}};
 $('stop').onclick=()=>{const s=document.body.classList.toggle('still');s?stopTour():startTour();stopL()};stopL();
 $('st').onclick=e=>{const h=e.target.closest('.house'),f=e.target.closest('.fig');if(h){stopTour();visit(+h.dataset.i)}else if(f&&!calm()){const g=f.parentNode;g.classList.remove('hopp');void g.getBoundingClientRect();g.classList.add('hopp')}};
 wlk.style.transform='translate(80px,298px)';addEventListener('resize',pos);visit(0,calm());if(!calm())startTour();
+['pointerenter','focusin','touchstart'].forEach(e=>$('pick').addEventListener(e,()=>tour&&stopTour(),{passive:true}));
+new IntersectionObserver(e=>$('scene').classList.toggle('off',!e[0].isIntersecting)).observe($('scene'));
 
 /* গণনা */
 const cnt=async()=>{const C=window.Count,put=(id,v)=>$(id).innerHTML=v==null?'–':N(v);let j=null;try{await C.ready;j=await C.stats()}catch(e){}
  if(!j){['cSite','cS2','cAi','cCy','tSite','tAi','tCy'].forEach(i=>put(i));$('since').innerHTML=T('এখন দেখা যাচ্ছে না','Not available now');return}
  const d=j.days[6],o=j.total,s=d.site;put('cSite',s);put('cS2',s);put('cAi',d.ai);put('cCy',d.cyber);put('tSite',o.site);put('tAi',o.ai);put('tCy',o.cyber);
- $('cHero').innerHTML=T(`আজ ${bnD(s)} জন এসেছেন, দেখুন`,`${s} visitors today`);
+ $('cHero').hidden=false;$('cHero').innerHTML=T(`আজ ${bnD(s)} জন এসেছেন, দেখুন`,`${s} visitors today`);
  $('since').innerHTML=T('গণনা শুরু ২৬ ডিসেম্বর ২০২৬। একজনকে দিনে একবারই ধরা হয়।','Counting since 26 December 2026. Each person is counted once a day.');
  const rows=j.days.map(x=>x.day<'2026-12-26'?[x.day,null,null]:[x.day,x.site,x.ai+x.cyber]);
  const mx=Math.max(4,...rows.flatMap(r=>[r[1]||0,r[2]||0]));$('chart').innerHTML=rows.map(r=>r[1]==null?'<div></div>':`<div><i style="height:${r[1]/mx*82}%"><span>${N(r[1])}</span></i><i style="height:${r[2]/mx*82}%"><span>${N(r[2])}</span></i></div>`).join('');
  const wd=(k,l)=>new Date(k+'T06:00:00Z').toLocaleDateString(l,{weekday:'short',timeZone:'Asia/Dhaka'});$('days').innerHTML=rows.map((r,i)=>`<span>${i==6?T('আজ','Today'):T(wd(r[0],'bn-BD'),wd(r[0],'en-GB'))}</span>`).join('');
  $('chart').setAttribute('aria-label',rows.filter(r=>r[1]!=null).map(r=>`${r[0]}: ${r[1]} visitors, ${r[2]} readers`).join('; '))};
-cnt();
+addEventListener('DOMContentLoaded',cnt);
 
 /* কোর্স */
 const done=(k,n)=>{try{return Math.min(n,Object.values(JSON.parse(localStorage.getItem(k)||'{}').done||{}).filter(Boolean).length)}catch(e){return 0}};
-$('courses').innerHTML=[['ai','ai-training/','সহজ বাংলায় এআই শিখি','Learn AI in Bangla','অফিসের চিঠি, সভার কার্যবিবরণী, ছবি, হিসাব। এআই দিয়ে এগুলো কীভাবে করবেন, তূর্য আর বিটু গল্প করতে করতে দেখায়।','Letters, minutes, pictures, sums: Turjo and Bitu show you how to do them with AI.',31,'অধ্যায়','chapters','aiPack'],['cyber','cyber-security/','হাতেকলমে সাইবার নিরাপত্তা','Hands-on cyber security','পাসওয়ার্ড, নকল লিংক, হামলার রাত। প্রতিটি ঘটনা চোখের সামনে ঘটবে, তারপর আপনি নিজে সামলাবেন।','Passwords, fake links, the night of an attack. Watch each one happen, then handle it yourself.',12,'ধাপ','steps','cyber-pack-v1']].map(c=>{const n=done(c[9],c[6]);return`<article class="course"><a class="shot" href="${c[1]}" tabindex="-1" aria-hidden="true"><img src="img/${c[0]}.webp" width="960" height="600" alt="" loading="lazy"></a><div><h3 style="font-size:32px">${T(c[2],c[3])}</h3><p>${T(c[4],c[5])}</p>${n?`<div class="prog"><i style="width:${n/c[6]*100}%"></i></div><p>${T(`আপনি ${bnD(c[6])}টির মধ্যে ${bnD(n)}টি ${c[7]} শেষ করেছেন।`,`You have finished ${n} of ${c[6]} ${c[8]}.`)}</p>`:`<p>${T(`${bnD(c[6])}টি ${c[7]}। অ্যাকাউন্ট লাগে না।`,`${c[6]} ${c[8]}. No account needed.`)}</p>`}<a class="btn main" href="${c[1]}">${n?T('যেখানে ছিলেন, সেখান থেকে','Continue'):T('শুরু করুন','Start')}</a></div></article>`}).join('');
+$('courses').innerHTML=[['ai','ai-training/','সহজ বাংলায় এআই শিখি','Learn AI in Bangla','অফিসের চিঠি, সভার কার্যবিবরণী, ছবি, হিসাব। এআই দিয়ে এগুলো কীভাবে করবেন, তূর্য আর বিটু গল্প করতে করতে দেখায়।','Letters, minutes, pictures, sums: Turjo and Bitu show you how to do them with AI.',31,'অধ্যায়','chapters','aiPack'],['cyber','cyber-security/','হাতেকলমে সাইবার নিরাপত্তা','Hands-on cyber security','পাসওয়ার্ড, নকল লিংক, হামলার রাত। প্রতিটি ঘটনা চোখের সামনে ঘটবে, তারপর আপনি নিজে সামলাবেন।','Passwords, fake links, the night of an attack. Watch each one happen, then handle it yourself.',12,'ধাপ','steps','cyber-pack-v1']].map(c=>{const n=done(c[9],c[6]);return`<article class="course"><a class="shot" href="${c[1]}" tabindex="-1" aria-hidden="true"><img src="img/${c[0]}.webp" srcset="img/${c[0]}-480.webp 480w,img/${c[0]}.webp 960w" sizes="(max-width:820px) 92vw,640px" width="960" height="600" alt="" loading="lazy"></a><div><h3 style="font-size:32px">${T(c[2],c[3])}</h3><p>${T(c[4],c[5])}</p>${n?`<div class="prog"><i style="width:${n/c[6]*100}%"></i></div><p>${T(`আপনি ${bnD(c[6])}টির মধ্যে ${bnD(n)}টি ${c[7]} শেষ করেছেন।`,`You have finished ${n} of ${c[6]} ${c[8]}.`)}</p>`:`<p>${T(`${bnD(c[6])}টি ${c[7]}। অ্যাকাউন্ট লাগে না।`,`${c[6]} ${c[8]}. No account needed.`)}</p>`}<a class="btn main" href="${c[1]}">${n?T('যেখানে ছিলেন, সেখান থেকে','Continue'):T('শুরু করুন','Start')}</a></div></article>`}).join('');
+
+const kA=done('aiPack',31),kC=done('cyber-pack-v1',12);if(kA||kC){const a=$('go').firstElementChild,c=!kC||kA/31>=kC/12;a.href=c?'ai-training/':'cyber-security/';a.innerHTML=c?T('এআই কোর্সে ফিরে যান','Back to the AI course'):T('সাইবার কোর্সে ফিরে যান','Back to the cyber course')}
 
 /* কাজ */
 const WK=[
@@ -248,7 +266,7 @@ const WK=[
  ['জনবল ও গ্রেডেশন','Staffing and gradation','পদ, কর্মরত জনবল আর গ্রেডেশন তালিকা একসঙ্গে। শাখাগুলো একই তথ্য দেখে কাজ করে।','Posts, serving staff and gradation lists together, so every branch works from the same data.','',[['প্রোটোটাইপের কোড','Prototype code','https://github.com/SohozAI/Automated-Seniority-Gradation-System']]],
  ['দপ্তর সহকারী এআই','Office assistant AI','চিঠি ও বার্তার খসড়া লেখে। কর্মকর্তা অনুমোদন না দিলে কিছু পাঠায় না।','Drafts letters and messages. Nothing goes out until the officer approves it.','',[]]];
 $('wl').innerHTML=WK.map((w,i)=>`<button type="button" data-i="${i}">${T(w[0],w[1])}</button>`).join('');
-const view=i=>{const w=WK[i];[...$('wl').children].forEach((b,j)=>b.setAttribute('aria-pressed',i==j));$('view').innerHTML=(w[4]?`<a class="shot" href="${w[5][0][2]}"><img src="img/${w[4]}.webp" width="960" height="600" alt="${w[1]}"></a>`:'')+`<h3 style="font-size:30px">${T(w[0],w[1])}</h3><p>${T(w[2],w[3])}</p><div class="row">${w[5].map((l,j)=>`<a class="btn${j?'':' main'}" href="${l[2]}">${T(l[0],l[1])}</a>`).join('')}</div>`};
+const view=i=>{const w=WK[i];[...$('wl').children].forEach((b,j)=>b.setAttribute('aria-pressed',i==j));$('view').innerHTML=(w[4]?`<a class="shot" href="${w[5][0][2]}"><img src="img/${w[4]}.webp" srcset="img/${w[4]}-480.webp 480w,img/${w[4]}.webp 960w" sizes="(max-width:820px) 92vw,780px" width="960" height="600" alt="${w[1]}" loading="lazy"></a>`:'')+`<h3 style="font-size:30px">${T(w[0],w[1])}</h3><p>${T(w[2],w[3])}</p><div class="row">${w[5].map((l,j)=>`<a class="btn${j?'':' main'}" href="${l[2]}">${T(l[0],l[1])}</a>`).join('')}</div>`};
 $('wl').onclick=e=>{const b=e.target.closest('button');if(b)view(+b.dataset.i)};view(0);
 
 /* ডেটা */
@@ -271,10 +289,10 @@ const datasets=[
  ["bdjobs-dataset","Bangladesh Job Market & Skill Gap Dataset","Job postings for job-market and skill-gap analysis.","কর্মসংস্থান","Jobs"]
 ];
 $('nD').textContent=bnD(datasets.length);$('nE').textContent=datasets.length;
-const tags=[...new Map(datasets.map(d=>[d[4],d[3]]))];let tg='';
+const tags=[...new Map(datasets.map(d=>[d[4],d[3]]))];let tg='',all=0;
 $('df').innerHTML=`<button type="button" data-t="">${T('সব','All')}</button>`+tags.map(t=>`<button type="button" data-t="${t[0]}">${T(t[1],t[0])}</button>`).join('');
-const drawD=()=>{const q=$('ds').value.trim().toLowerCase(),r=datasets.filter(d=>(!tg||d[4]==tg)&&d.join(' ').toLowerCase().includes(q));[...$('df').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==tg));$('dl').innerHTML=r.map(d=>`<li><a href="https://www.kaggle.com/datasets/monirhossaindss/${d[0]}"><span>${T(d[3],d[4])}</span><b>${d[1]}</b><small>${d[2]}</small></a></li>`).join('')||`<li>${T('এই নামে কিছু পেলাম না। অন্য শব্দ লিখে দেখুন, যেমন census।','Nothing found. Try another word, such as census.')}</li>`};
-$('ds').oninput=drawD;$('df').onclick=e=>{const b=e.target.closest('button');if(b){tg=b.dataset.t;drawD()}};drawD();
+const drawD=()=>{const q=$('ds').value.trim().toLowerCase(),r=datasets.filter(d=>(!tg||d[4]==tg)&&d.join(' ').toLowerCase().includes(q));[...$('df').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==tg));const cut=!all&&!q&&!tg&&r.length>6;$('dm').hidden=!cut;$('dm').innerHTML=T(`বাকি ${bnD(r.length-6)}টিও দেখুন`,`Show ${r.length-6} more`);$('dl').innerHTML=(cut?r.slice(0,6):r).map(d=>`<li><a href="https://www.kaggle.com/datasets/monirhossaindss/${d[0]}"><span>${T(d[3],d[4])}</span><b>${d[1]}</b><small>${d[2]}</small></a></li>`).join('')||`<li>${T('এই নামে কিছু পেলাম না। অন্য শব্দ লিখে দেখুন, যেমন census।','Nothing found. Try another word, such as census.')}</li>`};
+$('ds').oninput=drawD;$('dm').onclick=()=>{all=1;drawD();$('dl').children[6].firstElementChild.focus()};$('df').onclick=e=>{const b=e.target.closest('button');if(b){tg=b.dataset.t;drawD()}};drawD();
 const repos=[
  ["one-dss-demo","ONE-DSS-এর বাংলা প্রোটোটাইপ ও ফরম ইঞ্জিন।","Bangla prototype and form engine of ONE-DSS.","TypeScript"],
  ["gazzette","বাংলাদেশ গেজেটের (সাপ্তাহিক ও অতিরিক্ত) সূচি ও স্ক্র্যাপার।","Index and scrapers for the Bangladesh Gazette (weekly and extraordinary).","Python"],
@@ -299,7 +317,7 @@ let qi=0,sc=0;const showQ=()=>{const q=qs[qi];$('qItem').innerHTML=T(q[0],q[1]);
 $('qB').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const q=qs[qi],ok=+b.dataset.a==q[2],last=qi==qs.length-1;sc+=ok;[...$('qB').children].forEach(x=>x.disabled=true);$('qFb').innerHTML=T((ok?'ঠিক বলেছেন। ':'উঁহু। ')+q[3]+(last?` মোট ${bnD(sc)}টি ঠিক হলো।`:''),(ok?'Right. ':'No. ')+q[4]+(last?` You got ${sc} right.`:''));$('qNext').innerHTML=last?T('আবার খেলি','Play again'):T('পরেরটা','Next');$('qNext').hidden=false};
 $('qNext').onclick=()=>{qi=(qi+1)%qs.length;if(!qi)sc=0;showQ()};showQ();
 
-const setLang=l=>{root.dataset.lang=l;root.lang=l;try{localStorage.setItem('pf-lang',l)}catch(e){}fill();showP();$('ds').placeholder=l=='bn'?'খুঁজুন, যেমন census বা poverty':'Search, e.g. census or poverty';pos()};
+const setLang=l=>{root.dataset.lang=l;root.lang=l;document.title=l=='bn'?'মনির হোসেন | এআই ও সাইবার নিরাপত্তা শিখুন বাংলায়':'Monir Hossain | Public-service software, open data, Bangla courses';try{localStorage.setItem('pf-lang',l)}catch(e){}fill();showP();$('ds').placeholder=l=='bn'?'খুঁজুন, যেমন census বা poverty':'Search, e.g. census or poverty';pos()};
 let l0='bn';try{l0=localStorage.getItem('pf-lang')||'bn'}catch(e){}setLang(l0=='en'?'en':'bn');$('lang').onclick=()=>setLang(lang()=='bn'?'en':'bn');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.hash=='#'+e.target.id))}),{rootMargin:'-40% 0px -55%'});document.querySelectorAll('section,footer').forEach(s=>io.observe(s));
 document.fonts?.ready.then(pos);

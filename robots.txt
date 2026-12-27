@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sohozai.github.io/sitemap.xml
