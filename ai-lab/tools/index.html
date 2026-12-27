@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>কোল্যাব, ক্যাগল ও গুগলের ফ্রি টুল | সহজ এআই</title>
+<meta name="description" content="গুগল কোল্যাব, ক্যাগল আর গুগলের ছয়টি ফ্রি টুল। নকল পর্দায় ধাপে ধাপে হাত পাকান, তারপর আসলটায় করুন।">
+<link rel="canonical" href="https://sohozai.github.io/ai-lab/tools/"><meta property="og:title" content="কোল্যাব, ক্যাগল ও গুগলের ফ্রি টুল শিখুন"><meta property="og:image" content="https://sohozai.github.io/img/og.jpg"><meta name="theme-color" content="#0f172a">
+<link rel="icon" href="../../img/icon-180.png"><link rel="preload" href="../../fonts/kalpurush.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Kalpurush;src:url(../../fonts/kalpurush.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url(../../fonts/source-sans-3.woff2) format("woff2");font-weight:400 700;font-display:swap}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+:root{color-scheme:light dark;--bg:light-dark(#f8fafc,#0b1120);--card:light-dark(#fff,#141d30);--ink:light-dark(#0f172a,#e8eef7);--soft:light-dark(#475569,#a9b6c9);--line:light-dark(#cbd5e1,#33415a);--k:#c2410c;--t:light-dark(#c2410c,#fdba74);--sky:light-dark(#bfe0f2,#16264a)}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Kalpurush,"Source Sans 3","Noto Sans Bengali",sans-serif;overflow-x:clip}
+.in{max-width:1280px;margin:auto;padding-inline:max(4vw,16px)}a{color:inherit}p{margin:0 0 12px;max-width:62ch}
+h1,h2,h3{line-height:1.2;margin:0 0 .4em;text-wrap:balance}h1{font-size:clamp(38px,5.4vw,74px);line-height:1.12}h2{font-size:clamp(28px,3.4vw,42px)}h3{font-size:clamp(23px,2.2vw,28px)}
+button,.btn{font:inherit;cursor:pointer;border-radius:8px;min-height:48px;padding:8px 20px;border:2px solid var(--ink);background:transparent;color:var(--ink);text-decoration:none;display:inline-block;touch-action:manipulation;transition:background-color .2s,color .2s}
+button:hover:not(:disabled),.btn:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}button:disabled{opacity:.45;cursor:default}
+.main,.main:hover:not(:disabled){background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid light-dark(#1d4ed8,#93c5fd);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0}
+header{background:var(--card);border-bottom:1px solid var(--line)}header .in{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;min-height:72px}header a{text-decoration:none;padding:8px 0}header .home{font-weight:700;font-size:22px}header .t{color:var(--soft);padding-left:18px;border-left:2px solid var(--line)}
+.hero{background:var(--sky)}.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center;padding-block:clamp(26px,3.4vw,48px)}.hero p{font-size:22px;line-height:1.55;margin:0}
+.hero svg{width:100%;display:block;overflow:visible}.hero svg text{font-family:Kalpurush,sans-serif}
+.leg,.arm{transform-box:view-box}.eye{animation:bl 4s infinite;transform-origin:0 -109px}@keyframes bl{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.go{animation:go 5s linear infinite;offset-path:path("M172 196C220 120 330 120 392 150");offset-rotate:0deg;opacity:0}.go.b{animation:bk 5s linear infinite}@keyframes go{0%{offset-distance:0;opacity:0}5%,40%{opacity:1}45%,100%{offset-distance:100%;opacity:0}}@keyframes bk{0%,55%{offset-distance:100%;opacity:0}60%,95%{opacity:1}100%{offset-distance:0;opacity:0}}
+.led{animation:ld 1.4s infinite}@keyframes ld{50%{opacity:.2}}.gb{transform-box:fill-box;transform-origin:bottom;animation:gb 5s infinite}@keyframes gb{0%,10%{transform:scaleY(.1)}50%,100%{transform:none}}
+.tabs{background:#0f172a;color:#fff;position:sticky;top:0;z-index:5}.tabs .in{display:flex;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#475569 transparent}
+.tabs a{flex:none;padding:14px 16px 12px;text-decoration:none;color:#cbd5e1;border-bottom:4px solid transparent;font:600 18px/1.4 "Source Sans 3",Kalpurush,sans-serif}.tabs a:hover{color:#fff;background:#ffffff14}.tabs a[aria-current]{color:#fff;border-color:#facc15}.tabs :focus-visible{outline-color:#facc15;outline-offset:-4px}
+.tool{padding-block:clamp(32px,4vw,56px) 72px}.lead{font-size:21px;margin-bottom:26px}
+.lay{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px clamp(20px,4vw,56px);align-items:start}
+.pg{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:4px 0 20px}.pg i{display:block;height:100%;background:var(--k);transform-origin:left;transition:transform .35s}
+.st{min-height:210px}.st p{font-size:20px}.n{color:var(--t)}
+code{font:600 .93em/1.4 "Source Sans 3",Consolas,Kalpurush,monospace;background:color-mix(in srgb,var(--ink) 9%,transparent);padding:1px 6px;border-radius:4px}
+/* নকল পর্দা: আসল টুলের মতো সাদা */
+.win{color-scheme:light;background:#fff;color:#1f2937;border:2px solid #0f172a;border-radius:12px;overflow:hidden;position:relative;font:16px/1.5 "Source Sans 3",Kalpurush,sans-serif;box-shadow:0 14px 34px #0f172a26}
+.url{background:#e2e8f0;padding:8px 14px;font-size:15px;color:#334155;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc{padding:14px;min-height:390px;position:relative}.tb{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid #e2e8f0}.tb b{font-size:18px}.sp{margin-left:auto}
+.win .tg{border:2px solid #1d4ed8;background:#1d4ed8;color:#fff;min-height:40px;padding:5px 14px;border-radius:8px;font:inherit;animation:pu 1.6s infinite}.win .tg:hover{background:#1e40af}@keyframes pu{0%{box-shadow:0 0 0 0 #1d4ed88c}80%,100%{box-shadow:0 0 0 13px #1d4ed800}}
+.x{padding:4px 10px;border:1px solid #cbd5e1;border-radius:7px;white-space:nowrap}.g{color:#64748b}
+.menu{border:1px solid #cbd5e1;border-radius:8px;box-shadow:0 8px 20px #0f172a24;padding:8px;display:grid;gap:2px;width:min(290px,100%);background:#fff;margin-bottom:12px}.menu span{padding:5px 10px}.menu .tg{text-align:left}
+.cell{border:1px solid #cbd5e1;border-radius:8px;margin-bottom:12px;background:#f8fafc;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:10px;align-items:start}.cell .ic{width:40px;height:40px;padding:0!important;border-radius:50%!important;display:grid;place-items:center;border:1px solid #cbd5e1}
+.cell pre{margin:6px 0 0;font:15px/1.55 Consolas,"Source Sans 3",Kalpurush,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.o{grid-column:2;border-top:1px dashed #cbd5e1;padding-top:8px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e2e8f0;padding:4px 8px;text-align:left;font-weight:400}th{color:#475569}
+.br{display:grid;grid-template-columns:118px minmax(0,1fr) 30px;gap:8px;align-items:center;margin:5px 0}.br i{height:20px;background:#0f766e;border-radius:3px;transform-origin:left;animation:gr .8s both}@keyframes gr{from{transform:scaleX(0)}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pn{border:1px solid #cbd5e1;border-radius:9px;padding:12px;background:#f8fafc}.pn>b{display:block;margin-bottom:8px}
+.ln{height:11px;background:#cbd5e1;border-radius:4px;margin:9px 0}.big{font-size:22px;line-height:1.35;margin:16px 0 14px}.ask{border:2px solid #94a3b8;border-radius:9px;padding:10px 14px;background:#fff;margin:10px 0}
+.cu{position:absolute;left:0;top:0;width:30px;height:30px;pointer-events:none;transition:transform .7s cubic-bezier(.3,.7,.3,1);z-index:3;filter:drop-shadow(0 2px 2px #0006)}
+.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}.ph svg{width:100%;background:#dbeafe;border-radius:5px;display:block}.bl{filter:blur(3px)}
+.why{font-size:20px;border-top:5px solid var(--k);padding-top:12px;margin:34px 0 10px}details{border-bottom:1px solid var(--line);max-width:760px}summary{cursor:pointer;padding:12px 0;min-height:48px}
+footer{border-top:1px solid var(--line);padding-block:22px}
+@media(max-width:860px){.hero .in,.lay{grid-template-columns:minmax(0,1fr)}.hero p{font-size:20px}.st{min-height:0}.tabs a{padding-inline:12px;font-size:17px}.sc{min-height:330px;padding:12px}.br{grid-template-columns:104px minmax(0,1fr) 26px}}
+@media(max-width:520px){.hid{display:none}.two.s{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.go{opacity:0}}
+</style></head><body>
+<header><div class="in"><a class="home" href="../../">সহজ এআই</a><a class="t" href="../">এআই ল্যাব</a></div></header>
+<main>
+<section class="hero"><div class="in"><div><h1>শক্তিশালী কম্পিউটার ধার নিন, বিনা খরচে</h1><p>কোল্যাব আর ক্যাগলে কোড চলে অন্যের কম্পিউটারে, আপনার লাগে শুধু ব্রাউজার। আগে এখানে নকল পর্দায় হাত পাকান, তারপর আসলটায় করুন।</p></div>
+<svg id="sv" viewBox="0 0 560 280" role="img" aria-label="ল্যাপটপ থেকে কোড যাচ্ছে বড় কম্পিউটারে, সেখান থেকে চার্ট ফিরে আসছে"></svg></div></section>
+<nav class="tabs" aria-label="টুল"><div class="in" id="tabs"></div></nav>
+<section class="tool"><div class="in">
+<h2 id="h"></h2><p class="lead" id="l"></p>
+<div class="lay"><div><div class="n" id="n"></div><div class="pg"><i id="pg"></i></div><div class="st" aria-live="polite"><h3 id="t"></h3><p id="d"></p></div>
+<div class="row"><button id="pv">আগের ধাপ</button><button class="main" id="nx">পরের ধাপ</button></div></div>
+<div class="win" role="group" aria-label="অনুশীলনের পর্দা"><div class="url" id="u"></div><div class="sc" id="sc"></div><svg class="cu" id="cu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l15 11-7 1 4 7-3 1.500-4-7-5 5z" fill="#facc15" stroke="#0f172a" stroke-width="1.600"/></svg></div></div>
+<p class="why" id="w"></p><div class="row" id="go"></div><div id="q"></div>
+</div></section></main>
+<footer><div class="in"><a href="../">এআই ল্যাবের চারটি পরীক্ষা দেখুন</a></div></footer>
+<script src="../../count.js?v=2" defer></script>
+<script>
+{
+const LOOK={rina:{s:"#0f8a7a",p:"#0b5f55",h:"#241a16",f:1},officer:{s:"#24508f",p:"#2b3340",h:"#241a16",g:1},guard:{s:"#3f5f3a",p:"#2f3b2c",h:"#241a16",cap:"#22351f"},thief:{s:"#2b2b33",p:"#1c1c22",h:"#111",mask:1},citizen:{s:"#f0ead8",p:"#7b6a52",h:"#d9d9d9",beard:1},vendor:{s:"#fff",p:"#3b3f52",h:"#241a16",tie:1},tester:{s:"#d9772b",p:"#2b3340",h:"#241a16",g:1}};
+const person=k=>{const o=LOOK[k],leg=(c,x)=>`<g class="leg ${c}" style="transform-origin:${x}px -46px"><rect x="${x-5.5}" y="-48" width="11" height="44" rx="4" fill="${o.p}"/><path d="M${x-6} -6h13q6 0 6 6h-19z" fill="#17181c"/></g>`,arm=(c,x)=>`<g class="arm ${c}" style="transform-origin:${x}px -82px"><rect x="${x-4.5}" y="-86" width="9" height="36" rx="4.5" fill="${o.s}" stroke="#0003"/><circle cx="${x}" cy="-48" r="5.5" fill="#c58a5c"/></g>`;
+return `<g class="fig"><ellipse rx="20" ry="4" fill="#0003"/>${arm("b",14)}${leg("a",-6)}${leg("b",6)}<path d="M-17-50v-30q0-10 17-10t17 10v30z" fill="${o.s}"/>${o.f?`<path d="M-17-54h34l5 28h-44z" fill="${o.s}"/><path d="M-14-88q14 14 28 0l-4 34h-9z" fill="#f2b84b"/>`:""}${o.tie?`<path d="M-3-88h6l2 26-5 6-5-6z" fill="#c8301c"/>`:""}<rect x="-5" y="-96" width="10" height="10" fill="#b67c50"/>${o.f?`<path d="M-19-108q0-22 19-22t19 22v18h-38z" fill="${o.h}"/>`:""}<circle cy="-109" r="16.5" fill="#c58a5c"/><path d="M-17-109q0-20 17-20t17 20q-6-10-17-10t-17 10z" fill="${o.h}"/>${o.cap?`<path d="M-18-114q2-17 18-17t18 17h8v4h-44z" fill="${o.cap}"/>`:""}${o.mask?`<path d="M-17-114h34v10h-34z" fill="#111"/>`:""}<g class="eye"><circle cx="1" cy="-109" r="${o.mask?3:2.2}" fill="${o.mask?"#fff":"#1b1512"}"/><circle cx="10" cy="-109" r="${o.mask?3:2.2}" fill="${o.mask?"#fff":"#1b1512"}"/></g>${o.g?`<path d="M-4-109a5 5 0 1010 0 5 5 0 10-10 0M6-109h2" fill="none" stroke="#1b1512" stroke-width="1.6"/>`:""}${o.beard?`<path d="M-9-103q8 6 20-1 1 16-9 17-9-2-11-16z" fill="#eee"/>`:`<path class="mouth" d="M1-101q5 4 9 0" fill="none" stroke="#7a3b26" stroke-width="2" stroke-linecap="round"/>`}${arm("a",-14)}</g>`};
+
+const $=i=>document.getElementById(i),bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+$('sv').innerHTML=`<path d="M0 246h560v24H0z" fill="#7c9a6c"/><path d="M92 198h130v9H92z" fill="#475569"/><path d="M106 207h10v39h-10zM198 207h10v39h-10z" fill="#334155"/><path d="M128 142h84v52h-84z" fill="#0f172a"/><path d="M134 148h72v40h-72z" fill="#e0f2fe"/>${[[142,16],[156,26],[170,12],[184,32]].map(([x,h],i)=>`<rect class="gb" style="animation-delay:${i*.15}s" x="${x}" y="${184-h}" width="10" height="${h}" fill="#0f766e"/>`).join('')}<path d="M118 194h104v5H118z" fill="#94a3b8"/><path d="M172 196C220 120 330 120 392 150" fill="none" stroke="#0f172a" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"/><g class="go"><rect x="-26" y="-15" width="52" height="30" rx="5" fill="#fff" stroke="#0f172a" stroke-width="2"/><text y="6" text-anchor="middle" font-size="17" fill="#0f172a">কোড</text></g><g class="go b"><rect x="-26" y="-15" width="52" height="30" rx="5" fill="#facc15" stroke="#0f172a" stroke-width="2"/><text y="6" text-anchor="middle" font-size="17" fill="#0f172a">ফল</text></g><rect x="392" y="46" width="132" height="200" rx="9" fill="#0f172a"/>${[0,1,2,3].map(i=>`<rect x="406" y="${62+i*36}" width="104" height="26" rx="4" fill="#1e293b"/><circle class="led" style="animation-delay:${i*.3}s" cx="420" cy="${75+i*36}" r="5" fill="#facc15"/><path d="M436 ${75+i*36}h60" stroke="#475569" stroke-width="4"/>`).join('')}<text x="458" y="230" text-anchor="middle" font-size="20" fill="#fff">বড় কম্পিউটার</text><g transform="translate(50 250) scale(1.1)">${person('rina')}</g>`;
+
+/* ছোট টুকরো */
+const T=l=>`<button class="tg" data-t>${l}</button>`,X=l=>`<span class="x">${l}</span>`,G=l=>`<span class="g">${l}</span>`;
+const cell=(c,o,run)=>`<div class="cell">${run?`<button class="tg ic" data-t aria-label="চালান">▶</button>`:'<span class="ic">▶</span>'}<pre>${c}</pre>${o?`<div class="o">${o}</div>`:''}</div>`;
+const tab=r=>`<table><tr>${r[0].map(x=>`<th>${x}</th>`).join('')}</tr>${r.slice(1).map(a=>`<tr>${a.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
+const bars=(r,m)=>r.map(([a,v],i)=>`<div class="br"><span>${a}</span><i style="width:${v/m*100}%;animation-delay:${i*.1}s"></i><span>${bn(v)}</span></div>`).join('');
+const HS=[['বয়স্ক ভাতা',22],['বিধবা ভাতা',14],['প্রতিবন্ধী ভাতা',12],['শিক্ষা উপবৃত্তি',7],['চিকিৎসা সহায়তা',5]],hs=tab([['কর্মসূচি','আবেদন'],...HS.map(x=>[x[0],bn(x[1])])]);
+const cb=(b,m='')=>`<div class="tb"><b>ভাতা.ipynb</b>${['File','Edit','Runtime'].map(x=>x==m?T(x):G(x)).join('')}<span class="sp hid">${G('Connect')}</span></div>${b}`;
+const kb=(b,r='')=>`<div class="tb"><b>আমার নোটবুক</b>${G('File')}${G('Run')}<span class="sp">${r||X('Save Version')}</span></div>${b}`;
+const pc='import pandas as pd\ntalika = pd.read_csv("bhata-nomuna.csv")\ntalika["কর্মসূচি"].value_counts()';
+const face=(b,i)=>`<svg viewBox="0 0 40 40"${b?' class="bl"':''}><circle cx="20" cy="16" r="8" fill="${['#b7794e','#8d5a3a','#c98a5e'][i]}"/><path d="M5 40c2-14 28-14 30 0z" fill="${['#0f766e','#1d4ed8','#b45309'][i]}"/></svg>`,phs=b=>`<div class="ph">${[0,1,2].map(i=>face(b,i)).join('')}</div>`;
+const LN=(...a)=>a.map(w=>`<div class="ln" style="width:${w}%"></div>`).join('');
+const nbk='https://colab.research.google.com/github/SohozAI/SohozAI.github.io/blob/main/ai-lab/tools/',kgk='https://www.kaggle.com/kernels/welcome?src=https://github.com/SohozAI/SohozAI.github.io/blob/main/ai-lab/tools/';
+
+/* টুল: [ট্যাব, শিরোনাম, এক লাইন, ঠিকানা, ধাপ[শিরোনাম, কথা, পর্দা], মনে রাখুন, লিংক, আটকে গেলে] */
+const TL={
+colab:['Google Colab','কোল্যাব: ব্রাউজারেই কোডের খাতা','একটা ঘরে কোড লিখবেন, পাশের বোতামে চালাবেন, নিচে ফল আসবে। কিছু ইনস্টল করতে হয় না।','colab.research.google.com',[
+ ['জিমেইল দিয়ে ঢুকুন','ডান কোণের <code>Sign in</code>। জিমেইল থাকলেই হলো।',()=>`<div class="tb"><b>Colab</b><span class="sp">${T('Sign in')}</span></div><p class="big">Welcome to Colab</p>${LN(90,75,82)}`],
+ ['নতুন খাতা খুলুন','<code>File</code> মেনু থেকে <code>New notebook in Drive</code>। খাতাটা আপনার গুগল ড্রাইভে থেকে যাবে।',()=>`<div class="tb"><b>Colab</b><u>File</u>${G('Edit')}${G('Runtime')}</div><div class="menu">${T('New notebook in Drive')}<span>Open notebook</span><span>Upload notebook</span></div>`],
+ ['প্রথম কোড চালান','ঘরে এক লাইন লেখা আছে। পাশের ▶ নির্বাচন করুন। প্রথমবার কয়েক সেকেন্ড লাগে, ওপাশে কম্পিউটারটা চালু হয় তো।',()=>cb(cell('print("আসসালামু আলাইকুম")','',1))],
+ ['ফল এল, আরেকটা ঘর নিন','কোডের নিচেই ফল। এবার <code>+ Code</code> নির্বাচন করলে নিচে নতুন ঘর আসবে।',()=>cb(cell('print("আসসালামু আলাইকুম")','আসসালামু আলাইকুম')+T('+ Code')+' '+X('+ Text'))],
+ ['নিজের ফাইল তুলুন','বাঁ পাশের ফোল্ডার আইকন খুলে ওপরে-তীর আইকনটা নির্বাচন করুন, তারপর ফাইল দেখিয়ে দিন। এখানে ভাতার একটা বানানো তালিকা তুলছি।',()=>cb(`<div class="two s"><div class="pn"><b>Files</b>${T('↑ ফাইল তুলুন')}<p class="g" style="margin:12px 0 0">sample_data</p></div><div class="pn hid">${LN(80,60)}</div></div>`)],
+ ['তালিকা থেকে হিসাব নিন','তিন লাইনের কোড। প্রথম দুটো তালিকা খোলে, শেষেরটা গোনে কোন কর্মসূচিতে কত আবেদন।',()=>cb(cell(pc,'',1))],
+ ['এবার চার্ট','৬০টা আবেদন গোনা শেষ। আরেকটা ঘরে চার্টের কোড বসানো আছে, চালিয়ে দিন।',()=>cb(cell('talika["কর্মসূচি"].value_counts()',hs)+cell('px.bar(hisab)','',1))],
+ ['কোড জানেন না? বাংলায় বলুন','নিচের দিকে Gemini-র তারা আইকন আছে। সেখানে লিখুন কী চান, কোড সে লিখে দেবে।',()=>cb(cell('px.bar(hisab)',bars(HS,22))+`<div class="ask">কোন উপজেলায় সবচেয়ে বেশি আবেদন আটকে আছে, চার্টে দেখাও</div>${T('✦ Gemini-কে বলুন')}`)],
+ ['ভারী কাজে GPU নিন','<code>Runtime</code> থেকে <code>Change runtime type</code>, সেখানে GPU। এআই মডেল চালাতে লাগে, সাধারণ হিসাবে লাগে না।',()=>cb(`<div class="pn"><b>Change runtime type</b><p>Hardware accelerator</p><div class="row" style="margin:0">${X('CPU')}${T('T4 GPU')}</div></div>`)],
+ ['খাতা রেখে দিন, শেয়ার করুন','খাতা ড্রাইভে জমা থাকে। কিন্তু তোলা ফাইল আর বানানো ফল কাজ শেষে মুছে যায়, তাই দরকারি ফাইল আগেই ডাউনলোড করুন।',()=>`<div class="tb"><b>ভাতা.ipynb</b><span class="sp">${X('Share')}</span></div>${bars(HS,22)}<p class="big">হয়ে গেল। এবার আসলটায় করুন।</p>`]],
+ 'কোল্যাবের কম্পিউটারটা ধার করা। দরকারি ফাইল নিজের কাছে নামিয়ে রাখুন।',
+ [['তৈরি খাতা কোল্যাবে খুলুন',nbk+'1-bhata-talika.ipynb'],['এআই দিয়ে অভিযোগ বাছাইয়ের খাতা',nbk+'2-ovijog-bachai.ipynb'],['নমুনা তালিকা নামান','bhata-nomuna.csv',1]],
+ [['"This notebook was not authored by Google" লেখা এল কেন?','খাতাটা গিটহাব থেকে আসছে বলে গুগল সতর্ক করছে। চেনা জায়গার খাতা হলে <code>Run anyway</code> নির্বাচন করুন।'],['GPU পাচ্ছি না','ফ্রি কোল্যাবে GPU সব সময় মেলে না। পরে চেষ্টা করুন, নয়তো ক্যাগলে যান।'],['কতক্ষণ চলে?','ফ্রিতে একটানা সর্বোচ্চ ১২ ঘণ্টা। কাজ না করে ফেলে রাখলে আগেই বন্ধ হয়।']]],
+kaggle:['Kaggle','ক্যাগল: ডেটা আর কোড এক জায়গায়','হাজার হাজার তৈরি ডেটাসেট, পাশেই কোড চালানোর খাতা। প্রতি সপ্তাহে প্রায় ৩০ ঘণ্টা GPU-ও ফ্রি।','kaggle.com',[
+ ['অ্যাকাউন্ট খুলুন','<code>Register</code>, তারপর গুগল অ্যাকাউন্ট দিয়ে। এক মিনিটের কাজ।',()=>`<div class="tb"><b>kaggle</b><span class="sp">${X('Sign In')}</span></div><p class="big">Register</p>${T('Register with Google')}`],
+ ['ফোন নম্বর যাচাই করুন','ছবির আইকন থেকে <code>Settings</code>-এ গিয়ে <code>Phone Verification</code>। এটা না করলে খাতায় ইন্টারনেট আর GPU চালু হয় না।',()=>`<div class="tb"><b>Settings</b></div><div class="pn"><b>Phone Verification</b><p>Not verified</p>${T('Phone verify')}</div>`],
+ ['একটা ডেটাসেট খুঁজুন','<code>kaggle.com/datasets</code> পাতায় গিয়ে ইংরেজিতে লিখুন কী চান। যেমন bangladesh census।',()=>`<div class="tb"><b>Datasets</b></div><div class="ask">bangladesh census</div>${T('Search')}`],
+ ['ডেটাসেট থেকেই খাতা','ডেটাসেট খুলে <code>New Notebook</code> নির্বাচন করুন। ডেটা আপনা থেকেই খাতায় জুড়ে যাবে।',()=>`<p class="big" style="margin-top:4px">Bangladesh Census</p><div class="row" style="margin:0 0 14px">${X('Download')}${T('New Notebook')}</div>${tab([['District','Population'],['...','...'],['...','...']])}`],
+ ['ঘর চালান','কোল্যাবের মতোই, পাশের ▶। প্রথম ঘরে আগে থেকেই লেখা কোড থাকে, সেটা জানায় ফাইলগুলো কোথায় আছে।',()=>kb(cell('for dirname, _, filenames in os.walk("/kaggle/input"):\n    ...','',1))],
+ ['নিজের ফাইল যোগ করুন','ডান পাশে <code>Input</code>-এর নিচে <code>Upload</code>। অন্যের ডেটা আনতে চাইলে <code>Add Input</code>।',()=>kb(cell('/kaggle/input/...','census.csv')+`<div class="pn"><b>Input</b><div class="row" style="margin:0">${X('+ Add Input')}${T('↑ Upload')}</div></div>`)],
+ ['ডেটা আপাতত গোপন রাখুন','ফাইলের একটা নাম দিন। শুরুতে <code>Private</code> থাকে, সেটাই রাখুন। সবাইকে দেখাতে চাইলে পরে <code>Public</code> করা যায়।',()=>`<div class="tb"><b>New Dataset</b></div><div class="ask">bhata-nomuna</div><div class="row">${X('Private')}</div>${T('Create')}`],
+ ['ইন্টারনেট ও GPU','ডান পাশের <code>Session options</code>-এ দুটোই আছে। GPU শুধু এআই মডেল চালানোর সময় নিন, নইলে সপ্তাহের ঘণ্টা ফুরাবে।',()=>kb(`<div class="pn"><b>Session options</b><p>Internet: On</p><p>Accelerator: None</p>${T('GPU চালু করুন')}</div>`)],
+ ['কাজ জমা রাখুন','<code>Save Version</code>, তারপর <code>Save & Run All</code>। ওপর থেকে নিচ পর্যন্ত নিজে চলে জমা হবে, ব্রাউজার বন্ধ করলেও।',()=>kb(cell('talika["কর্মসূচি"].value_counts()',hs),T('Save Version'))],
+ ['ফল নামিয়ে নিন','খাতায় বানানো ফাইল <code>Output</code>-এ থাকে। সেখান থেকে ডাউনলোড করুন।',()=>kb(`<div class="pn"><b>Output</b><p>/kaggle/working</p><p>atke-thaka-abedon.xlsx</p></div><p class="big">হয়ে গেল। এবার আসলটায় করুন।</p>`)]],
+ 'তৈরি ডেটা খুঁজতে হলে ক্যাগল। নিজের ফাইল নিয়ে ঝটপট কাজ হলে কোল্যাব।',
+ [['তৈরি খাতা ক্যাগলে খুলুন',kgk+'1-bhata-talika.ipynb'],['এআই দিয়ে অভিযোগ বাছাইয়ের খাতা',kgk+'2-ovijog-bachai.ipynb'],['বাংলাদেশের ডেটাসেট দেখুন','https://www.kaggle.com/monirhossaindss/datasets']],
+ [['Internet চালু হচ্ছে না','ফোন নম্বর যাচাই হয়নি। <code>Settings</code>-এ গিয়ে আগে সেটা সারুন।'],['FileNotFoundError এল','ফাইলের পথ মেলেনি। ডান পাশের <code>Input</code>-এ ফাইলের নামের পাশ থেকে পথটা কপি করে কোডে বসান।'],['কতক্ষণ চলে?','একবারে ১২ ঘণ্টা পর্যন্ত। GPU সপ্তাহে ৩০ ঘণ্টা, কখনো একটু বেশি।']]],
+notebook:['Gemini Notebook','লম্বা নীতিমালা পড়ার সঙ্গী','আগে এর নাম ছিল NotebookLM। আপনার দেওয়া ফাইল পড়ে উত্তর দেয়, আর কোথায় পেয়েছে সেটাও দেখায়।','notebook.google.com',[
+ ['নতুন নোটবুক খুলুন','জিমেইল দিয়ে ঢুকে <code>Create new notebook</code>।',()=>`<div class="tb"><b>Gemini Notebook</b></div>${T('+ Create new notebook')}`],
+ ['ফাইল দিন','<code>Upload a source</code> থেকে PDF দিন। ওয়েবসাইট বা ইউটিউবের লিংকও চলে।',()=>`<div class="tb"><b>Add sources</b></div><div class="pn">${T('↑ Upload a source')}<p style="margin:12px 0 0">PDF, Google Docs, Website, YouTube</p></div>`],
+ ['বাংলায় প্রশ্ন করুন','যেমন লেখা আছে, সেভাবেই। পাঠিয়ে দিন।',()=>`<div class="pn"><b>Sources</b>ভাতা-নীতিমালা.pdf</div><div class="ask">আবেদন যাচাই কে করবেন? কোন অনুচ্ছেদে আছে?</div>${T('পাঠান')}`],
+ ['উৎস মিলিয়ে দেখুন','উত্তরের পাশে ছোট নম্বর থাকে। নম্বর নির্বাচন করলে মূল নীতিমালার ওই লাইনটা খুলে যায়।',()=>`<div class="pn"><b>Chat</b>${LN(95,88)}<p style="margin:0">${T('১')} ${G('উত্তরটা এখান থেকে নেওয়া')}</p></div>`],
+ ['পড়ার সময় নেই? শুনুন','<code>Studio</code> থেকে <code>Audio Overview</code>। দুজনের আলাপের মতো করে পুরো ফাইলটা বুঝিয়ে দেয়, মিনিট কয়েক লাগে।',()=>`<div class="pn"><b>Studio</b><div class="row" style="margin:0">${T('Audio Overview')}${X('Mind Map')}${X('Reports')}</div></div>`],
+ ['ব্যস, তৈরি','গাড়িতে বসে শুনতে পারেন। কোনো কথায় খটকা লাগলে আবার প্রশ্ন করুন।',()=>`<div class="pn"><b>Audio Overview</b><div style="display:flex;gap:4px;align-items:center;height:70px">${Array.from({length:26},(_,i)=>`<i style="flex:1;border-radius:2px;background:#0f766e;height:${20+Math.abs(Math.sin(i*1.7))*76}%"></i>`).join('')}</div></div>`]],
+ 'উত্তর সুন্দর হলেই মেনে নেবেন না, নম্বর ধরে মূল লাইনটা পড়ুন।',
+ [['Gemini Notebook খুলুন','https://notebook.google.com/']],
+ [['উত্তর ভুল মনে হলে?','প্রশ্নে লিখে দিন "অনুচ্ছেদ নম্বরসহ বলো"। তারপর মূল ফাইলে মিলিয়ে নিন।'],['দাপ্তরিক গোপন ফাইল দেওয়া যাবে?','না। ওয়েবসাইটে প্রকাশিত নীতিমালা, গাইডলাইন বা প্রতিবেদন দিন।']]],
+aistudio:['AI Studio','প্রম্পট পরীক্ষার টেবিল','গুগলের নতুন Gemini মডেল এখানে আগে চেখে দেখা যায়। একই কাজ দশভাবে বলে দেখুন কোনটায় ভালো উত্তর আসে।','aistudio.google.com',[
+ ['ঢুকে পড়ুন','<code>Get started</code>, তারপর জিমেইল।',()=>`<div class="tb"><b>Google AI Studio</b><span class="sp">${T('Get started')}</span></div><p class="big">Try, build and ship</p>${LN(80,60)}`],
+ ['Playground খুলুন','বাঁ পাশের মেনুতে <code>Playground</code>। এটাই লেখার জায়গা।',()=>`<div class="two s"><div class="pn">${T('Playground')}<p style="margin:10px 0 0">History</p></div><div class="pn hid">${LN(70,50)}</div></div>`],
+ ['আগে ভূমিকা ঠিক করুন','<code>System instructions</code>-এ একবার লিখলেই হলো, প্রতিটা উত্তরে সে এটা মেনে চলবে।',()=>`<div class="pn"><b>System instructions</b><div class="ask">সহজ বাংলায় লিখবে। তথ্য না থাকলে বানাবে না, জিজ্ঞেস করবে।</div>${T('রাখুন')}</div>`],
+ ['কাজটা দিন','সত্যিকারের নাম বা নম্বর নয়, <code>[নাম]</code> লিখে দিন।',()=>`<div class="ask">[নাম]-এর প্রতিবন্ধী ভাতার আবেদন অসম্পূর্ণ, সনদ নেই। তাঁকে ভদ্রভাবে একটা চিঠি লেখো।</div>${T('Run')}`],
+ ['বদলে আবার চালান','উত্তর পছন্দ না হলে প্রম্পট একটু বদলে আবার <code>Run</code>। এভাবেই হাত পাকে।',()=>`<div class="ask">আরও ছোট করো, চার লাইনে।</div><div class="pn"><b>Model</b>${LN(92,86,70,40)}</div>`]],
+ 'ফ্রি ব্যবহারে আপনার লেখা গুগল কাজে লাগায়, মানুষও পড়তে পারে। কারও নাম, NID বা মোবাইল নম্বর এখানে দেবেন না।',
+ [['AI Studio খুলুন','https://aistudio.google.com/']],
+ [['ChatGPT বা Gemini অ্যাপের সঙ্গে তফাত কী?','কাজ একই রকম। এখানে মডেল বদলানো আর নির্দেশনা বেঁধে দেওয়া সহজ, তাই প্রম্পট পরীক্ষার জন্য ভালো।'],['সীমা শেষ হয়ে গেছে দেখাচ্ছে','ফ্রিতে দিনে নির্দিষ্ট সংখ্যক বার চালানো যায়। পরে আসুন বা ছোট একটা মডেল নিন।']]],
+teachable:['Teachable Machine','ছবি দেখিয়ে নিজের এআই বানান','কোড লাগে না, অ্যাকাউন্টও না। ধরুন, আবেদনের সঙ্গে আসা ছবি পরিষ্কার না ঝাপসা, এআইকে চিনতে শেখাব।','teachablemachine.withgoogle.com',[
+ ['ছবির প্রজেক্ট নিন','<code>Get Started</code>, তারপর <code>Image Project</code>। শব্দ বা ভঙ্গি চেনানোর প্রজেক্টও আছে।',()=>`<div class="tb"><b>Teachable Machine</b></div><div class="row" style="margin:0">${T('Image Project')}${X('Audio Project')}${X('Pose Project')}</div>`],
+ ['প্রথম দলের ছবি দিন','<code>Class 1</code>-এর নাম দিন "পরিষ্কার", তারপর <code>Upload</code> থেকে ছবি তুলুন। অন্তত ৩০টা দিলে ভালো শেখে।',()=>`<div class="pn"><b>পরিষ্কার</b><p>Add Image Samples:</p><div class="row" style="margin:0">${X('Webcam')}${T('↑ Upload')}</div></div>`],
+ ['দ্বিতীয় দলের ছবি দিন','<code>Class 2</code>-এর নাম "ঝাপসা"। দুই দলে ছবির সংখ্যা কাছাকাছি রাখুন।',()=>`<div class="two"><div class="pn"><b>পরিষ্কার</b>${phs(0)}</div><div class="pn"><b>ঝাপসা</b>${T('↑ Upload')}</div></div>`],
+ ['শেখান','<code>Train Model</code>। শেখানোর সময় ব্রাউজারের ট্যাব বন্ধ করবেন না।',()=>`<div class="two"><div class="pn"><b>পরিষ্কার</b>${phs(0)}</div><div class="pn"><b>ঝাপসা</b>${phs(1)}</div></div><div class="pn" style="margin-top:12px"><b>Training</b>${T('Train Model')}</div>`],
+ ['নতুন ছবি দিয়ে যাচাই','শেখানোর সময় যে ছবি দেননি, সেটা <code>Preview</code>-তে দিন। চিনতে পারলে কাজ হয়েছে।',()=>`<div class="pn"><b>Preview</b><div style="width:110px;margin-bottom:10px">${face(1,2)}</div>${bars([['ঝাপসা',96],['পরিষ্কার',4]],100)}</div>`]],
+ 'এআই যা দেখে, তা-ই শেখে। এক দলে শুধু দিনের ছবি আর আরেক দলে শুধু রাতের ছবি দিলে সে আলো চিনবে, ঝাপসা চিনবে না।',
+ [['Teachable Machine খুলুন','https://teachablemachine.withgoogle.com/']],
+ [['ছবি কোথায় যায়?','শেখার কাজটা আপনার ব্রাউজারেই হয়। তবু অনুশীলনে মানুষের আসল আবেদনের ছবি নয়, নিজের তোলা ছবি নিন।'],['ভুল বলছে','যে ধরনের ছবিতে ভুল করছে, সে রকম আরও ছবি দিয়ে আবার শেখান।']]],
+datastudio:['Data Studio','ড্যাশবোর্ড, যেটা নিজে হালনাগাদ হয়','মাঝে নাম ছিল Looker Studio। গুগল শিটের সংখ্যা বদলালে চার্টও বদলে যায়, প্রতি মাসে নতুন করে আঁকতে হয় না।','datastudio.google.com',[
+ ['নতুন রিপোর্ট','<code>Create</code> থেকে <code>Report</code>।',()=>`<div class="tb"><b>Data Studio</b></div><div class="menu">${T('+ Report')}<span>Data source</span></div>`],
+ ['ডেটা জুড়ে দিন','<code>Google Sheets</code> নির্বাচন করে আপনার শিটটা দেখিয়ে দিন, তারপর <code>Add</code>।',()=>`<div class="tb"><b>Add data to report</b></div><div class="row" style="margin:0">${T('Google Sheets')}${X('BigQuery')}${X('File Upload')}</div>`],
+ ['চার্ট বসান','<code>Add a chart</code> থেকে ধরন বেছে পাতায় বসান। ডান পাশে ঠিক করে দিন কোন কলাম দেখাবে।',()=>`<div class="tb">${T('Add a chart')}${X('Add a control')}<span class="sp">${G('Share')}</span></div><div class="pn">${LN(40)}<div style="height:150px"></div></div>`],
+ ['বাছাইয়ের বোতাম দিন','<code>Add a control</code> দিয়ে উপজেলার তালিকা বসান। যিনি দেখবেন, নিজের উপজেলা নিজেই বেছে নেবেন।',()=>`<div class="tb">${X('Add a chart')}${T('Add a control')}<span class="sp">${G('Share')}</span></div><div class="pn"><b>কর্মসূচিভিত্তিক আবেদন</b>${bars(HS,22)}</div>`],
+ ['দেখতে দিন','<code>Share</code> থেকে যাঁদের দরকার, শুধু তাঁদের ইমেইল দিন।',()=>`<div class="tb"><span class="x">উপজেলা: পলাশপুর ▾</span><span class="sp">${T('Share')}</span></div><div class="pn"><b>কর্মসূচিভিত্তিক আবেদন</b>${bars(HS,22)}</div>`],
+ ['হয়ে গেল','এখন শিটে নতুন সারি যোগ করুন, কিছুক্ষণ পর রিপোর্টেও দেখবেন।',()=>`<div class="pn"><b>কর্মসূচিভিত্তিক আবেদন</b>${bars(HS.map((x,i)=>i?x:[x[0],26]),26)}</div>`]],
+ 'ড্যাশবোর্ডে মানুষের নাম নয়, শুধু সংখ্যা রাখুন।',
+ [['Data Studio খুলুন','https://datastudio.google.com/'],['নমুনা তালিকা নামান','bhata-nomuna.csv',1]],
+ [['সংখ্যা বদলাচ্ছে না','রিপোর্ট কিছুক্ষণ পরপর শিট পড়ে। তাড়া থাকলে <code>Refresh data</code> নির্বাচন করুন।'],['কলাম যোগ না হয়ে গুনে ফেলছে','শিটে সংখ্যার কলামে "টি" বা "টাকা" লেখা আছে কি না দেখুন। শুধু সংখ্যা রাখুন।']]],
+forms:['Forms ও Sheets','মাঠের তথ্য এক শিটে','২০ জন ২০টা এক্সেল পাঠালে মেলাতেই দিন শেষ। একটা ফরম দিন, সব উত্তর এক শিটে এসে বসবে।','forms.google.com',[
+ ['ফাঁকা ফরম নিন','<code>Blank form</code> নির্বাচন করুন।',()=>`<div class="tb"><b>Forms</b></div>${T('+ Blank form')}`],
+ ['প্রশ্ন লিখুন','যেখানে পারেন, লেখার ঘর না দিয়ে তালিকা দিন। তাহলে একেকজন একেক বানানে লিখবে না।',()=>`<div class="pn"><b>কোন উপজেলা?</b><p>Dropdown: পলাশপুর, কদমগঞ্জ, শিমুলতলী</p>${T('+ আরেকটা প্রশ্ন')}</div>`],
+ ['ফরম প্রকাশ করুন','<code>Publish</code> না করলে কেউ ফরম খুলতে পারবে না। তারপর লিংকটা পাঠিয়ে দিন।',()=>`<div class="tb"><b>মাসিক শান্তি নিবাস পরিদর্শন</b><span class="sp">${T('Publish')}</span></div><div class="pn"><b>কোন উপজেলা?</b>${LN(50)}</div><div class="pn" style="margin-top:10px"><b>আজ কতজন নিবাসী আছেন?</b>${LN(35)}</div>`],
+ ['উত্তর শিটে নিন','<code>Responses</code>-এ গিয়ে শিটের সঙ্গে জুড়ে দিন। এরপর প্রতিটা উত্তর নিজেই সারি হয়ে বসবে।',()=>`<div class="tb">${G('Questions')}<u>Responses</u></div>${T('Link to Sheets')}`],
+ ['এক লাইনে গুনুন','ফাঁকা ঘরে সূত্রটা লিখুন, পলাশপুর থেকে কয়টা উত্তর এসেছে বলে দেবে।',()=>`${tab([['A','B'],['পলাশপুর','৪২'],['কদমগঞ্জ','৩৮'],['পলাশপুর','৪৫']])}<div class="ask"><code>=COUNTIF(A:A,"পলাশপুর")</code></div><p class="big">২</p>`]],
+ 'ফরমে যত কম প্রশ্ন, তত বেশি উত্তর। যে তথ্য কাজে লাগবে না, সেটা চাইবেন না।',
+ [['Google Forms খুলুন','https://docs.google.com/forms/'],['Google Sheets খুলুন','https://docs.google.com/spreadsheets/']],
+ [['লিংক খুলছে না বলছে','<code>Publish</code> করা আছে কি না, আর কারা উত্তর দিতে পারবেন, সেটা দেখুন।'],['ভুল করে সবাই সব উত্তর দেখে ফেলছে','শিটটা কাউকে শেয়ার করবেন না, শুধু ফরমের লিংক দিন।']]],
+dataset:['Dataset Search','গুগলে শুধু ডেটা খোঁজা','সাধারণ গুগলে খবর আর ব্লগ আসে। এখানে আসে শুধু ডেটাসেট, কে বানিয়েছে আর কবে হালনাগাদ হয়েছে সেসহ।','datasetsearch.research.google.com',[
+ ['ইংরেজিতে খুঁজুন','বাংলার চেয়ে ইংরেজিতে অনেক বেশি পাওয়া যায়।',()=>`<div class="tb"><b>Dataset Search</b></div><div class="ask">bangladesh population</div>${T('Search')}`],
+ ['ছেঁকে নিন','ওপরের <code>Free</code> রাখুন। <code>Download format</code>-এ টেবিল চাইলে CSV বা এক্সেল পাবেন।',()=>`<div class="tb">${X('Last updated ▾')}${X('Download format ▾')}${T('Free')}</div>${LN(80,60,74,52)}`],
+ ['উৎস দেখে বাছুন','সরকারি দপ্তর বা চেনা প্রতিষ্ঠানেরটা আগে নিন। কবে হালনাগাদ হয়েছে, সেটাও দেখুন।',()=>`<div class="pn"><b>Bangladesh - Subnational Population</b><p>data.humdata.org</p>${T('এটা খুলুন')}</div><div class="pn" style="margin-top:10px"><b>Bangladesh Population</b><p style="margin:0">উৎস লেখা নেই</p></div>`],
+ ['নামিয়ে কোল্যাবে তুলুন','ফাইলটা নামান, তারপর কোল্যাবের ধাপ ৫-এর মতো তুলে দিন। বাকিটা আপনি জানেন।',()=>`<div class="pn"><b>population.csv</b><p style="margin:0">নামানো হয়েছে</p></div><p class="big"><a href="#colab">কোল্যাবের ধাপে যান</a></p>`]],
+ 'ডেটা ব্যবহার করলে নিচে উৎস আর তারিখ লিখে দিন।',
+ [['Dataset Search খুলুন','https://datasetsearch.research.google.com/']],
+ [['বাংলাদেশের ডেটা আর কোথায় পাব?','<a href="https://data.humdata.org/group/bgd">HDX</a> আর <a href="https://bbs.gov.bd/">পরিসংখ্যান ব্যুরো</a>। এই সাইটের <a href="../../#data">ডেটার তালিকাতেও</a> আছে।']]]};
+const K=Object.keys(TL),at={};let k='colab';
+$('tabs').innerHTML=K.map(x=>`<a href="#${x}">${TL[x][0]}</a>`).join('');
+const cur=()=>{const t=$('sc').querySelector('[data-t]'),c=$('cu');c.style.visibility=t?'':'hidden';if(!t)return;const a=t.getBoundingClientRect(),b=c.parentNode.getBoundingClientRect();c.style.transform=`translate(${a.left-b.left+Math.min(a.width*.72,a.width-10)}px,${a.top-b.top+a.height*.62}px)`};
+const step=f=>{const S=TL[k][4],i=at[k]||=0,s=S[i];$('n').textContent=`ধাপ ${bn(i+1)}/${bn(S.length)}`;$('pg').style.transform=`scaleX(${(i+1)/S.length})`;$('t').textContent=s[0];$('d').innerHTML=s[1];$('sc').innerHTML=s[2]();$('pv').disabled=!i;$('nx').textContent=i==S.length-1?'আবার শুরু থেকে':'পরের ধাপ';cur();if(f)($('sc').querySelector('[data-t]')||$('nx')).focus({preventScroll:true})};
+const move=(d,f)=>{at[k]=(at[k]+d+TL[k][4].length)%TL[k][4].length;step(f)};
+$('nx').onclick=()=>move(1);$('pv').onclick=()=>move(-1);$('sc').onclick=e=>{if(e.target.closest('[data-t]')){if(at[k]<TL[k][4].length-1)move(1,1)}};
+const open=()=>{const h=location.hash.slice(1),was=k;if(TL[h])k=h;const t=TL[k];[...$('tabs').children].forEach((a,i)=>{const on=K[i]==k;on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');if(on){const p=$('tabs');p.scrollLeft=a.offsetLeft-p.offsetLeft-(p.clientWidth-a.offsetWidth)/2}});
+ $('h').textContent=t[1];$('l').textContent=t[2];$('u').textContent=t[3];$('w').textContent=t[5];$('go').innerHTML=t[6].map((l,i)=>`<a class="btn${i?'':' main'}" href="${l[1]}"${l[2]?' download':' target="_blank" rel="noopener"'}>${l[0]}</a>`).join('');$('q').innerHTML=t[7].map(x=>`<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('');step();if(TL[h])document.querySelector('.tabs').scrollIntoView()};
+addEventListener('hashchange',open);addEventListener('resize',cur);document.fonts?.ready.then(cur);open();
+}
+</script></body></html>
