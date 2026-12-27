@@ -6,7 +6,7 @@
 <meta name="claude:search" content="A Bangla beginner's cyber security course in 12 steps for office staff who oversee government web systems. The reader breaks and fixes small simulated systems, sorts risks, reads logs, orders incident steps, writes findings, takes quizzes and ticks off a 26-week plan. Blue pages with animated characters: a masked thief, a guard and office staff act out each weakness and its fix. Also: cyber security training pack, security awareness handbook.">
 <style>
 @font-face{font-family:KalpurushWeb;src:url(../fonts/kalpurush.woff2) format("woff2");font-display:block}
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1522);--ink:light-dark(#10203a,#e8eef7);--soft:light-dark(#4a5a70,#aebdd2);--teal:light-dark(#174a94,#1d4f98);--link:light-dark(#14458c,#9cc3fb);--lemon:light-dark(#fde3d8,#43261d);--mist:light-dark(#e6eef9,#16253a);--red:light-dark(#c8301c,#ff8c78);--line:light-dark(#bccbe0,#334866);--ok:light-dark(#0b6b3a,#7fdca6)}
+:root{color-scheme:light dark;--bg:light-dark(#f8fafc,#0b1120);--card:light-dark(#fff,#141d30);--ink:light-dark(#0f172a,#e8eef7);--soft:light-dark(#475569,#a9b6c9);--teal:light-dark(#1d4ed8,#2f5fe0);--link:light-dark(#1d4ed8,#93c5fd);--lemon:light-dark(#fef3c0,#3a3110);--mist:light-dark(#e6edf9,#1a2540);--red:light-dark(#b91c1c,#fca5a5);--line:light-dark(#cbd5e1,#33415a);--ok:light-dark(#166534,#86efac);--sky:light-dark(#bfe0f2,#16264a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px}
@@ -95,8 +95,33 @@ body.still *{animation:none!important;transition:none!important}
 .key{margin:20px 0;font-size:19px}
 main details>summary{font-size:19px;padding:8px 0}main details{max-width:none}.ht{min-height:84px}
 .nx{margin-top:10px}.q[hidden]{display:none}.play .cap{min-height:1.6em}
+/* রুট ম্যাপ নকশা: outputs/portfolio-site/DESIGN.md */
+button{border-color:var(--ink);color:var(--ink);background:transparent;border-radius:8px;min-height:46px;padding:7px 18px;transition:background-color .2s,color .2s,transform .12s}
+button:hover:not(:disabled){background:color-mix(in srgb,var(--ink) 10%,transparent)}button:active:not(:disabled){transform:scale(.97)}
+button.main,button[aria-pressed=true]{background:var(--ink);color:var(--bg)}button.main:hover:not(:disabled),button[aria-pressed=true]:hover:not(:disabled){background:color-mix(in srgb,var(--ink) 85%,var(--bg))}
+select,input[type=text],input[type=search],textarea{border-width:2px;border-radius:8px;background:var(--card)}
+:focus-visible{outline-color:var(--link)}
+header{background:var(--card);color:var(--ink);border-bottom:1px solid var(--line);min-height:72px;gap:18px}
+header a{color:var(--ink)}header a.home{font-weight:700;font-size:22px;padding:8px 0}header a.t{color:var(--soft);font-size:18px;padding:8px 0 8px 18px;border-left:2px solid var(--line)}
+header .bar{height:6px;background:var(--line);border-radius:3px;margin:22px 14px 0}header .bar i{background:var(--teal);border-radius:3px}
+header .bar b{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--card);border:3px solid var(--soft)}header .bar b.d{background:var(--teal);border-color:var(--teal)}#wk{z-index:1}
+#mv,#mv[aria-pressed=true]{color:var(--ink);background:transparent;border-color:transparent;text-decoration:underline;min-height:44px}
+.hero{background:var(--sky);color:var(--ink);padding-block:clamp(26px,3.6vw,52px)}.hero h1{font-size:clamp(44px,6.6vw,92px);line-height:1.1;margin-bottom:.2em}.hero p{font-size:22px}.hero .row button.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.office{background:#0f172a;color:#fff;border:3px solid #0f172a;border-radius:14px}.hs.on{outline-color:#c2410c}.hb button{background:transparent;border-color:#94a3b8;color:#fff}.hb button:hover:not(:disabled){background:#ffffff24}.hb button[aria-pressed=true],.hb button[aria-pressed=true]:hover:not(:disabled){background:#facc15;border-color:#facc15;color:#0f172a}.office :focus-visible{outline-color:#facc15}
+nav ol{padding-left:4px;top:92px}nav li{position:relative;margin:0}nav li::before{content:"";position:absolute;left:15px;top:0;bottom:0;width:6px;background:var(--teal)}nav li:first-child::before{top:50%}nav li:last-child::before{bottom:50%}
+nav a{align-items:center;gap:14px;padding:8px 10px 8px 7px;border-radius:8px}nav a::before{position:relative;width:22px;height:22px;margin:0;border:5px solid var(--teal);background:var(--bg)}nav a:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+nav a[aria-current]{background:none;color:var(--ink);font-weight:700}nav a[aria-current]::before{background:#facc15}nav a.done::before{background:var(--teal)}nav a.done[aria-current]::before{background:#facc15}
+main h2{font-size:clamp(32px,4.4vw,52px)}
+.goal,.note,.two>div,.card,.url,.prompt{border-radius:14px}.two>div,.card,.note{background:var(--mist)}
+.play{border:0;border-radius:14px;background:#0f172a;color:#fff}.play .row{padding-top:4px}.play button{border-color:#94a3b8;color:#fff}.play button:hover:not(:disabled){background:#ffffff24}.play button[aria-pressed=true],.play button[aria-pressed=true]:hover:not(:disabled){background:#facc15;border-color:#facc15;color:#0f172a}.play .cap.bad{color:#fdba74}.play .cap.ok{color:#86efac}.play :focus-visible{outline-color:#facc15}
+.lab{border:1px solid var(--line);border-top:6px solid var(--teal);border-radius:14px;background:var(--card);padding:20px 24px}
+.quiz{border-top:6px solid var(--teal)}.q button{border-width:2px;background:var(--card)}.q button:hover:not(:disabled){border-color:var(--ink)}.sent button{background:var(--card)}
+.code{background:#0f172a}.code button{background:transparent;border-color:#94a3b8;color:#fff}
+.bub{color:#0f172a;border-color:#0f172a}
+@media(max-width:900px){header a.t{display:none}}
+@media(max-width:600px){header{min-height:64px}header>a.home{display:block;font-size:18px}header .bar{margin-inline:6px}header .bar b{display:none}#mv{font-size:14px;padding:2px 0}.lab{padding:16px}.hero p{font-size:19px}}
 </style></head><body>
-<header><a href="#start">দপ্তরের সাইবার নিরাপত্তা</a><div class="bar" role="progressbar" aria-label="শেখার অগ্রগতি" aria-valuemin="0" aria-valuemax="12"><i></i><svg id="wk" viewBox="-30 -135 60 140" aria-hidden="true"></svg></div><span id="pct"></span><button id="mv" aria-pressed="false">নড়াচড়া থামাও</button></header>
+<header><a class="home" href="https://sohozai.github.io/">মনির হোসেন</a><a class="t" href="#start">হাতেকলমে সাইবার নিরাপত্তা</a><div class="bar" role="progressbar" aria-label="শেখার অগ্রগতি" aria-valuemin="0" aria-valuemax="12"><i></i><svg id="wk" viewBox="-30 -135 60 140" aria-hidden="true"></svg></div><span id="pct"></span><button id="mv" aria-pressed="false">নড়াচড়া থামাও</button></header>
 <div class="hero" id="hero"><div>
 <div><h1>হাতেকলমে সাইবার নিরাপত্তা</h1>
 <p>তোমার অফিসের সফটওয়্যারে চোর ঢুকবে কোন পথে? একটা জায়গা নির্বাচন করো, দেখি সে কী করে।</p>
@@ -387,7 +412,8 @@ const secs=[...document.querySelectorAll("main>section")],ids=secs.map(s=>s.id),
 const name=(s,i)=>i==0?"শুরু":i<13?`${bn(i)}. ${s.dataset.t}`:s.dataset.t;
 $("nav").innerHTML=secs.map((s,i)=>`<li><a href="#${s.id}">${name(s,i)}</a></li>`).join("");
 $("pick").innerHTML=secs.map((s,i)=>`<option value="${s.id}">${name(s,i)}</option>`).join("");
-const progress=()=>{const n=steps.filter(i=>S.done[i]).length;walker(n);document.querySelector("header .bar i").style.width=n/12*100+"%";document.querySelector("header .bar").setAttribute("aria-valuenow",n);$("pct").textContent=`${bn(n)}/১২ ধাপ`;document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("done",!!S.done[a.hash.slice(1)]));document.querySelectorAll(".fin").forEach(b=>{const d=S.done[b.dataset.s];b.textContent=d?"শেষ হয়েছে":"ধাপটি শেষ করেছি";b.setAttribute("aria-pressed",!!d)});$("go").textContent=n==0?"প্রথম ধাপ শুরু করো":n<12?"যেখানে ছিলে, সেখান থেকে শুরু করো":"শেষ পরীক্ষা দাও"};
+document.querySelector("header .bar i").insertAdjacentHTML("afterend",steps.map((_,i)=>`<b style="left:${(i+1)/12*100}%"></b>`).join(""));
+const progress=()=>{const n=steps.filter(i=>S.done[i]).length;walker(n);document.querySelector("header .bar i").style.width=n/12*100+"%";document.querySelector("header .bar").setAttribute("aria-valuenow",n);$("pct").textContent=`${bn(n)}/১২ ধাপ`;document.querySelectorAll("header .bar b").forEach((b,i)=>b.classList.toggle("d",i<n));document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("done",!!S.done[a.hash.slice(1)]));document.querySelectorAll(".fin").forEach(b=>{const d=S.done[b.dataset.s];b.textContent=d?"শেষ হয়েছে":"ধাপটি শেষ করেছি";b.setAttribute("aria-pressed",!!d)});$("go").textContent=n==0?"প্রথম ধাপ শুরু করো":n<12?"যেখানে ছিলে, সেখান থেকে শুরু করো":"শেষ পরীক্ষা দাও"};
 const show=top=>{let h=location.hash.slice(1);if(!ids.includes(h))h="start";secs.forEach(s=>s.classList.toggle("on",s.id==h));$("hero").style.display=h=="start"?"":"none";document.querySelectorAll("#nav a").forEach(a=>a.hash=="#"+h?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));$("pick").value=h;if(top){if(document.body.classList.contains("all")&&h!="start")$(h).scrollIntoView();else scrollTo(0,0)}};
 addEventListener("hashchange",()=>show(1));$("pick").onchange=e=>location.hash=e.target.value;
 $("go").onclick=()=>location.hash=steps.find(i=>!S.done[i])||"test";
