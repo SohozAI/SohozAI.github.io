@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>এআই ল্যাব | সহজ এআই</title>
+<meta name="description" content="Gemma, Qwen, Llama ও SmolLM2 ওপেন-ওয়েট মডেল নিজের ব্রাউজারে চালিয়ে দেখুন এআই কীভাবে লেখা পড়ে, পরের শব্দ বাছে আর মানে মেলায়।">
+<link rel="canonical" href="https://sohozai.github.io/ai-lab/"><meta property="og:title" content="এআই ল্যাব: ওপেন মডেল নিজে চালিয়ে দেখুন"><meta property="og:image" content="https://sohozai.github.io/img/og.jpg"><meta name="theme-color" content="#0f172a">
+<link rel="icon" href="../img/icon-180.png"><link rel="preload" href="../fonts/kalpurush.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Kalpurush;src:url(../fonts/kalpurush.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url(../fonts/source-sans-3.woff2) format("woff2");font-weight:400 700;font-display:swap}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+:root{color-scheme:light dark;--bg:light-dark(#f8fafc,#0b1120);--card:light-dark(#fff,#141d30);--ink:light-dark(#0f172a,#e8eef7);--soft:light-dark(#475569,#a9b6c9);--line:light-dark(#cbd5e1,#33415a);--k:#c2410c;--t:light-dark(#c2410c,#fdba74);--sky:light-dark(#bfe0f2,#16264a);--red:light-dark(#b91c1c,#fca5a5)}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Kalpurush,"Source Sans 3","Noto Sans Bengali",sans-serif;overflow-x:clip;padding-bottom:40px}
+.in{max-width:1280px;margin:auto;padding-inline:max(4vw,16px)}a{color:inherit}p{margin:0 0 12px;max-width:62ch}
+h1,h2,h3{line-height:1.2;margin:0 0 .4em;text-wrap:balance}h1{font-size:clamp(42px,6.4vw,88px);line-height:1.1}h2{font-size:clamp(28px,3.6vw,44px)}
+button,.btn{font:inherit;cursor:pointer;border-radius:8px;min-height:48px;padding:8px 20px;border:2px solid var(--ink);background:transparent;color:var(--ink);transition:background-color .2s,color .2s,transform .12s;touch-action:manipulation}
+button:hover:not(:disabled){background:color-mix(in srgb,var(--ink) 10%,transparent)}button:active:not(:disabled){transform:scale(.97)}button:disabled{opacity:.5;cursor:default}
+button.main,button[aria-pressed=true]{background:var(--ink);color:var(--bg)}button.main:hover:not(:disabled){background:color-mix(in srgb,var(--ink) 85%,var(--bg))}
+:focus-visible{outline:3px solid light-dark(#1d4ed8,#93c5fd);outline-offset:3px}
+input[type=text],textarea,select{font:inherit;width:100%;min-height:48px;padding:9px 14px;border:2px solid var(--soft);border-radius:8px;background:var(--card);color:var(--ink)}textarea{resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:14px 0}.row.s{gap:8px}.row.s button{min-height:44px;padding:5px 14px;font-size:17px}
+header{background:var(--card);border-bottom:1px solid var(--line)}header .in{display:flex;align-items:center;gap:18px;min-height:72px}header a{text-decoration:none;padding:8px 0}header .home{font-weight:700;font-size:22px}header .t{color:var(--soft);padding-left:18px;border-left:2px solid var(--line)}
+.hero{background:var(--sky)}.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center;padding-block:clamp(28px,4vw,56px)}.hero p{font-size:22px;line-height:1.55}
+.hero svg{width:100%;display:block;overflow:visible}.hero svg text{font-family:Kalpurush,sans-serif}
+.leg,.arm{transform-box:view-box}.eye{animation:bl 4s infinite;transform-origin:0 -109px}@keyframes bl{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.wd{animation:in 6s linear infinite;opacity:0}.wd.b{animation-delay:2s}.wd.c{animation-delay:4s}@keyframes in{0%{transform:translateX(0);opacity:0}5%,26%{opacity:1}32%,100%{transform:translateX(200px);opacity:0}}
+.led{animation:ld 1.4s infinite}@keyframes ld{50%{opacity:.2}}.og{animation:out 6s ease-in-out infinite}@keyframes out{0%,30%{opacity:0;transform:translateX(-40px)}45%,92%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+.arm.a{animation:wv 1.2s ease-in-out infinite alternate}@keyframes wv{from{transform:rotate(-60deg)}to{transform:rotate(-80deg)}}
+.pickm{background:#0f172a;color:#fff;padding-block:28px}.pickm h2{font-size:26px;margin-bottom:14px}
+.ms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.ms button{border:0;color:#fff;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0 6px 8px;text-align:center;position:relative;line-height:1.35}.ms button::before{content:"";width:28px;height:28px;border-radius:50%;border:6px solid #fb923c;background:#0f172a;position:relative;z-index:1;margin-bottom:8px;transition:background-color .2s}.ms button::after{content:"";position:absolute;left:0;right:0;top:10px;height:8px;background:#fb923c}.ms button:first-child::after{left:50%}.ms button:last-child::after{right:50%}
+.ms button:hover:not(:disabled){background:#ffffff1f}.ms button[aria-pressed=true]{background:none;color:#fff}.ms button[aria-pressed=true]::before{background:#facc15}.ms b{font-family:"Source Sans 3",sans-serif;font-weight:600;font-size:19px}.ms span{font-size:16px;color:#cbd5e1}.pickm :focus-visible{outline-color:#facc15}
+.load{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-top:16px;min-height:52px}.load button{background:#facc15;border-color:#facc15;color:#0f172a}.load button:hover:not(:disabled){background:#fde047}.load p{margin:0}.barp{flex:1 1 240px;height:10px;background:#ffffff33;border-radius:5px;overflow:hidden}.barp i{display:block;height:100%;width:100%;background:#facc15;transform-origin:left;transform:scaleX(0);transition:transform .3s}
+.ex{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,5vw,72px);padding-block:clamp(44px,5.5vw,80px);border-bottom:1px solid var(--line);position:relative}
+.ex h2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4em}.ex h2::before{content:attr(data-n);display:grid;place-items:center;width:1.35em;height:1.35em;border:5px solid var(--k);border-radius:50%;font-size:.8em;background:var(--card)}
+.out{min-height:120px}.err{color:var(--red)}.note{color:var(--soft)}.why{font-size:20px;border-top:5px solid var(--k);padding-top:12px;margin-top:22px}
+.tk{margin:0 0 20px}.tk h3{font:600 19px "Source Sans 3",Kalpurush,sans-serif;display:flex;justify-content:space-between;margin-bottom:6px}.tk h3 b{color:var(--t)}
+.ch{display:flex;flex-wrap:wrap;gap:4px}.ch span{padding:2px 9px;border-radius:5px;background:var(--c);color:#0f172a;white-space:pre-wrap;overflow-wrap:anywhere}
+.bars{display:grid;gap:8px}.bars button,.bars div{display:grid;grid-template-columns:minmax(90px,170px) minmax(0,1fr) 62px;gap:12px;align-items:center;text-align:left;border:0;padding:4px 8px;min-height:44px;width:100%}.bars i{height:22px;background:var(--k);border-radius:4px;transform-origin:left;transition:transform .35s;display:block}.bars b{font-weight:400;font-size:20px;overflow-wrap:anywhere}.bars em{font-style:normal;text-align:right}
+.bars.m div{grid-template-columns:minmax(0,1fr) 34% 52px}
+.line{font-size:25px;line-height:1.5;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:16px;overflow-wrap:anywhere}.line::after{content:"";display:inline-block;width:2.4em;border-bottom:3px solid var(--t);margin-left:.25em}
+input[type=range]{width:100%;min-height:44px;accent-color:#c2410c}.sc{display:flex;justify-content:space-between;color:var(--soft);font-size:16px}
+.vs{align-items:start;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.vs>div{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--k);border-radius:14px;padding:16px 18px}.vs .a{min-height:7em;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 6px}
+@media(max-width:820px){.hero .in,.ex{grid-template-columns:minmax(0,1fr)}.hero p{font-size:20px}.ms{grid-template-columns:minmax(0,1fr)}.ms button{display:grid;grid-template-columns:28px auto minmax(0,1fr);gap:0 12px;text-align:left;justify-items:start;padding:7px 0;min-height:52px}.ms button::before{margin:0}.ms button::after{left:10px!important;right:auto!important;width:8px;height:auto;top:0;bottom:0}.ms button:first-child::after{top:50%}.ms button:last-child::after{bottom:50%}.ms span{justify-self:end;text-align:right}.ms span+span{display:none}}
+@media(max-width:560px){.vs{grid-template-columns:minmax(0,1fr)}.vs .a{min-height:4em}.bars button,.bars div{grid-template-columns:96px minmax(0,1fr) 50px;gap:8px;padding-inline:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.wd.b{opacity:1;transform:translateX(90px)}}
+</style></head><body>
+<header><div class="in"><a class="home" href="../">সহজ এআই</a><a class="t" href="./">এআই ল্যাব</a></div></header>
+<main>
+<section class="hero"><div class="in"><div><h1>এআই-কে খুলে দেখুন</h1><p>খোলা মডেল নিয়ে চারটি পরীক্ষা। মডেল চলবে আপনার ব্রাউজারেই, তাই অ্যাকাউন্ট লাগবে না, আর আপনার লেখাও বাইরে যাবে না।</p></div>
+<svg id="sv" viewBox="0 0 620 300" role="img" aria-label="শব্দ মডেলে ঢুকছে, আর মডেল পরের শব্দ বলছে"></svg></div></section>
+<section class="pickm"><div class="in"><h2>কোন মডেল চালাবেন?</h2><div class="ms" id="ms"></div><div class="load" id="ld" aria-live="polite"></div></div></section>
+<div class="in">
+<section class="ex"><div><h2 data-n="১">এআই লেখা পড়ে টুকরো টুকরো করে</h2><p>একই বাক্য তিনটি মডেলকে দিন, দেখুন কে কয় টুকরো করে।</p><label for="tx">আপনার বাক্য</label><textarea id="tx" rows="2" maxlength="300">আমি বাংলায় কথা বলি</textarea><div class="row"><button class="main" id="tgo">ভেঙে দেখুন</button></div><p class="why">বাংলা বেশি টুকরো হলে মডেলের খাটুনি বাড়ে, ভুলও বাড়ে।</p></div><div class="out" id="tout" aria-live="polite"></div></section>
+<section class="ex"><div><h2 data-n="২">এআই শুধু পরের শব্দটা আন্দাজ করে</h2><p>একটা অসমাপ্ত বাক্য লিখুন। কোন শব্দের সম্ভাবনা কত, মডেল তা দেখাবে। যেকোনো শব্দ নির্বাচন করে বাক্য এগিয়ে নিন।</p><label for="nx">অসমাপ্ত বাক্য</label><input type="text" id="nx" maxlength="300" value="বাংলাদেশের রাজধানী হলো"><div class="row s" id="nex"></div><div class="row"><button class="main" id="ngo">আন্দাজ দেখুন</button><button id="nlot">লটারিতে একটা নিন</button></div>
+<label for="nt">কতটা এলোমেলো হবে: <b id="ntv"></b></label><input type="range" id="nt" min="0.1" max="2" step="0.1" value="1"><div class="sc"><span>বাঁধা উত্তর</span><span>খেয়ালি উত্তর</span></div><p class="why">চ্যাটবট এভাবেই একটা একটা করে শব্দ বসিয়ে পুরো উত্তর লেখে।</p></div><div class="out"><div class="line" id="nl"></div><div class="bars" id="nb"></div><p class="note" id="nn" role="status"></p></div></section>
+<section class="ex"><div><h2 data-n="৩">একই প্রশ্ন, দুই মডেল</h2><p>কে ঠিক বলে, কে বানিয়ে বলে, নিজেই মিলিয়ে নিন।</p><label for="cq">প্রশ্ন</label><textarea id="cq" rows="2" maxlength="600">বাংলাদেশের রাজধানীর নাম কী?</textarea><div class="row s" id="cex"></div><div class="row"><button class="main" id="cgo">দুজনকেই জিজ্ঞেস করুন</button><button id="cst" hidden>থামান</button></div><p class="why">ছোট মডেলও গুছিয়ে কথা বলে। কিন্তু গুছিয়ে বলা মানেই ঠিক বলা না।</p></div><div class="vs" id="vs"></div></section>
+<section class="ex"><div><h2 data-n="৪">এআই মানে মেলায় সংখ্যা দিয়ে</h2><p>প্রথম বাক্যের সঙ্গে কোনটির মানে সবচেয়ে কাছাকাছি? আগে নিজে ভাবুন, তারপর মিলিয়ে দেখুন।</p><label for="m0">মূল বাক্য</label><input type="text" id="m0" maxlength="200" value="বৃদ্ধ মানুষটি ভাতার জন্য আবেদন করেছেন"><label for="m1" style="display:block;margin-top:12px">যেগুলোর সঙ্গে মেলাবেন, প্রতি লাইনে একটি</label><textarea id="m1" rows="5" maxlength="800">আজ খুব বৃষ্টি হচ্ছে
+একজন প্রবীণ সরকারি সাহায্য চেয়েছেন
+ব্রাজিল ফুটবল ম্যাচ জিতেছে
+An old man applied for an allowance</textarea><div class="row"><button class="main" id="mgo">মিলিয়ে দেখুন</button></div><p class="why">শব্দ আলাদা, তবু মানে কাছাকাছি। এভাবেই এআই ফাইলের ভেতর থেকে ঠিক জায়গাটা খুঁজে আনে।</p></div><div class="out"><div class="bars m" id="mb"></div><p class="note" id="mn" role="status"></p></div></section>
+</div></main>
+<script src="../count.js?v=2" defer></script>
+<script>
+{
+const LOOK={rina:{s:"#0f8a7a",p:"#0b5f55",h:"#241a16",f:1},officer:{s:"#24508f",p:"#2b3340",h:"#241a16",g:1},guard:{s:"#3f5f3a",p:"#2f3b2c",h:"#241a16",cap:"#22351f"},thief:{s:"#2b2b33",p:"#1c1c22",h:"#111",mask:1},citizen:{s:"#f0ead8",p:"#7b6a52",h:"#d9d9d9",beard:1},vendor:{s:"#fff",p:"#3b3f52",h:"#241a16",tie:1},tester:{s:"#d9772b",p:"#2b3340",h:"#241a16",g:1}};
+const person=k=>{const o=LOOK[k],leg=(c,x)=>`<g class="leg ${c}" style="transform-origin:${x}px -46px"><rect x="${x-5.5}" y="-48" width="11" height="44" rx="4" fill="${o.p}"/><path d="M${x-6} -6h13q6 0 6 6h-19z" fill="#17181c"/></g>`,arm=(c,x)=>`<g class="arm ${c}" style="transform-origin:${x}px -82px"><rect x="${x-4.5}" y="-86" width="9" height="36" rx="4.5" fill="${o.s}" stroke="#0003"/><circle cx="${x}" cy="-48" r="5.5" fill="#c58a5c"/></g>`;
+return `<g class="fig"><ellipse rx="20" ry="4" fill="#0003"/>${arm("b",14)}${leg("a",-6)}${leg("b",6)}<path d="M-17-50v-30q0-10 17-10t17 10v30z" fill="${o.s}"/>${o.f?`<path d="M-17-54h34l5 28h-44z" fill="${o.s}"/><path d="M-14-88q14 14 28 0l-4 34h-9z" fill="#f2b84b"/>`:""}${o.tie?`<path d="M-3-88h6l2 26-5 6-5-6z" fill="#c8301c"/>`:""}<rect x="-5" y="-96" width="10" height="10" fill="#b67c50"/>${o.f?`<path d="M-19-108q0-22 19-22t19 22v18h-38z" fill="${o.h}"/>`:""}<circle cy="-109" r="16.5" fill="#c58a5c"/><path d="M-17-109q0-20 17-20t17 20q-6-10-17-10t-17 10z" fill="${o.h}"/>${o.cap?`<path d="M-18-114q2-17 18-17t18 17h8v4h-44z" fill="${o.cap}"/>`:""}${o.mask?`<path d="M-17-114h34v10h-34z" fill="#111"/>`:""}<g class="eye"><circle cx="1" cy="-109" r="${o.mask?3:2.2}" fill="${o.mask?"#fff":"#1b1512"}"/><circle cx="10" cy="-109" r="${o.mask?3:2.2}" fill="${o.mask?"#fff":"#1b1512"}"/></g>${o.g?`<path d="M-4-109a5 5 0 1010 0 5 5 0 10-10 0M6-109h2" fill="none" stroke="#1b1512" stroke-width="1.6"/>`:""}${o.beard?`<path d="M-9-103q8 6 20-1 1 16-9 17-9-2-11-16z" fill="#eee"/>`:`<path class="mouth" d="M1-101q5 4 9 0" fill="none" stroke="#7a3b26" stroke-width="2" stroke-linecap="round"/>`}${arm("a",-14)}</g>`};
+
+const $=i=>document.getElementById(i),bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]),esc=s=>String(s).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
+$('sv').innerHTML=`<path d="M0 262h620v26H0z" fill="#7c9a6c"/><path d="M30 214h230v10H30z" fill="#475569"/><path d="M50 224h12v38H50zM232 224h12v38h-12z" fill="#334155"/>${['বাংলাদেশের','রাজধানী','হলো'].map((w,i)=>`<g class="wd ${'abc'[i]}"><rect x="20" y="172" width="112" height="40" rx="6" fill="#fff" stroke="#0f172a" stroke-width="2"/><text x="76" y="198" text-anchor="middle" font-size="19" fill="#0f172a">${w}</text></g>`).join('')}<rect x="250" y="112" width="150" height="150" rx="10" fill="#0f172a"/><rect x="266" y="130" width="118" height="52" rx="5" fill="#1e293b"/>${[0,1,2,3,4].map(i=>`<circle class="led" style="animation-delay:${i*.27}s" cx="${282+i*21}" cy="156" r="6" fill="#facc15"/>`).join('')}<text x="325" y="226" text-anchor="middle" font-size="26" fill="#fff">মডেল</text><g class="og"><rect x="412" y="186" width="88" height="44" rx="6" fill="#facc15" stroke="#0f172a" stroke-width="2"/><text x="456" y="215" text-anchor="middle" font-size="23" fill="#0f172a">ঢাকা</text></g><g transform="translate(560 274) scale(1.15)">${person('rina')}</g>`;
+const M={
+ gemma:{n:'Gemma 3 270M',by:'Google',id:'onnx-community/gemma-3-270m-it-ONNX',rev:'2dbbfdb1b59bd034eb959428c6a7da9dd7ea27f0',gpuOnly:1,mb:[293,0],d:'ছোট, বাংলা কিছুটা পারে'},
+ smol:{n:'SmolLM2 135M',by:'Hugging Face',id:'HuggingFaceTB/SmolLM2-135M-Instruct',rev:'12fd25f77366fa6b3b4b768ec3050bf629380bac',cpu:'q8',mb:[120,139],d:'সবচেয়ে ছোট, শুধু ইংরেজি'},
+ qwen:{n:'Qwen3 0.6B',by:'Alibaba',id:'onnx-community/Qwen3-0.6B-ONNX',rev:'79346d370dfae34801d26993fda9ae2372900fd0',cpu:'q8',mb:[579,627],d:'ইংরেজিতে ভালো, বাংলায় কাঁচা'},
+ gemma1b:{n:'Gemma 3 1B',by:'Google',id:'onnx-community/gemma-3-1b-it-ONNX',rev:'a58439f40017d3b99c7d378ff525e54e0ba08ebf',gpuOnly:1,mb:[784,0],d:'এখানে বাংলায় সবচেয়ে ভালো'},
+ llama:{n:'Llama 3.2 1B',by:'Meta',id:'onnx-community/Llama-3.2-1B-Instruct-ONNX',rev:'82ac69368916173bad498ad390290faab92d4fb0',gpuOnly:1,mb:[1102,0],d:'সবচেয়ে ভারী'},
+ e5:{id:'Xenova/multilingual-e5-small',rev:'761b726dd34fb83930e26aab4e9ac3899aa1fa78'}};
+const K=['smol','gemma','qwen','gemma1b','llama'];
+const say=e=>/nogpu/.test(e)?'এই যন্ত্রে মডেলটি চলবে না। ছোট একটি নিন।':/fetch|network|load/i.test(e)?'নামানো গেল না। ইন্টারনেট দেখে আবার চেষ্টা করুন।':/memory|alloc|create a session|buffer|device/i.test(e)?'যন্ত্রের মেমোরিতে কুলায়নি। ছোট একটি মডেল নিন।':'চলল না। পাতাটি রিফ্রেশ করে আবার চেষ্টা করুন।';
+let W=null,ready=null,seq=0,gpu=false,key='gemma',on=null,busy=0;const P={};
+const call=(op,o={},h={})=>new Promise((r,j)=>{const id=++seq;P[id]={r,j,...h};W.postMessage({id,op,...o})});
+const start=()=>ready??=new Promise((r,j)=>{W=new Worker('worker.js',{type:'module'});W.onerror=()=>{ready=null;j(Error('load'))};W.onmessage=({data:d})=>{const x=P[d.id];if(!x)return;if(d.type=='progress')x.p?.(d);else if(d.type=='text')x.t?.(d.s);else{delete P[d.id];d.type=='done'?x.r(d.r):x.j(Error(d.e))}};
+ call('init',{models:M,cpu:new URLSearchParams(location.search).has('cpu')}).then(i=>{gpu=i.gpu;r(i)},j)});
+const mb=k=>M[k].mb[gpu?0:1],size=k=>bn(mb(k))+' MB',bar=(p,t)=>{$('ld').innerHTML=`<p>${t}</p><div class="barp"><i style="transform:scaleX(${p})"></i></div>`};
+const lock=b=>{busy=b;document.querySelectorAll('#ms button,.ex .main,#nlot,#nb button,#ld button').forEach(x=>x.disabled=b||x.dataset.off=='1')};
+const drawM=()=>{$('ms').innerHTML=K.map(k=>{const off=M[k].gpuOnly&&!gpu;return`<button data-k="${k}" aria-pressed="${k==key}"${off?' disabled data-off="1"':''}><b>${M[k].n}</b><span>${off?'এই যন্ত্রে চলবে না':size(k)}</span><span>${M[k].d}</span></button>`}).join('')};
+const drawL=()=>{$('ld').innerHTML=on==key?`<p>${M[key].n} চালু আছে। নিচের পরীক্ষাগুলো করুন।</p>`:`<button id="lgo">${M[key].n} চালু করুন</button><p>একবার ${size(key)} নামবে, পরের বার আর লাগবে না। ওয়াই-ফাই থাকলে ভালো।</p>`;if($('lgo'))$('lgo').onclick=()=>run(()=>ensure(key))};
+const prog=t=>d=>bar(d.loaded/d.total,`${t} নামছে: ${bn(Math.round(d.loaded/1e6))} / ${bn(Math.round(d.total/1e6))} MB`);
+const ensure=async k=>{await start();if(on==k)return;on=null;bar(0,M[k].n+' চালু হচ্ছে...');await call('load',{key:k},{p:d=>d.loaded<d.total?prog(M[k].n)(d):bar(1,M[k].n+' চালু হচ্ছে...')});on=k};
+const run=async(f,el)=>{if(busy)return;lock(true);if(el)el.textContent='';try{await f()}catch(e){console.warn(e);if(el){el.textContent=say(e.message);el.classList.add('err')}else $('ld').dataset.e=say(e.message)}lock(false);drawM();drawL();lock(false);if($('ld').dataset.e){$('ld').insertAdjacentHTML('beforeend',`<p>${$('ld').dataset.e}</p>`);delete $('ld').dataset.e}};
+$('ms').onclick=e=>{const b=e.target.closest('button');if(b&&!busy){key=b.dataset.k;drawM();drawL()}};
+
+/* ১ */
+const C=['#fde68a','#99f6e4','#bfdbfe','#fed7aa','#d9f99d'],show=(k,r)=>`<div class="tk"><h3>${M[k].n}<b>${bn(r.count)} টুকরো</b></h3><div class="ch">${r.parts.map((p,i)=>`<span style="--c:${C[i%5]}"${p.n>1?` title="${bn(p.n)} টুকরো"`:''}>${esc(p.text.replace(/^ /,'␣').replace(/^(?=\p{M})/u,'◌'))}${p.n>1?`<sub>×${bn(p.n)}</sub>`:''}</span>`).join('')}</div></div>`;
+const pr=(s,n)=>s.split('|').map((t,i)=>({text:t,n:+(n?.[i]||1)}));
+const first={gemma:{count:4,parts:pr('আমি| বাংলায়| কথা| বলি')},qwen:{count:20,parts:pr('আ|ম|ি| ব|াং|ল|ায|়| ক|থ|া| ব|ল|ি','11122122211211')},smol:{count:35,parts:pr('আ|ম|ি| |ব|া|ং|ল|া|য|়| |ক|থ|া| |ব|ল|ি','2221222222212221222')}};
+$('tout').innerHTML=['gemma','qwen','smol'].map(k=>show(k,first[k])).join('')+'<p class="note">␣ মানে ফাঁকা জায়গা। ×২ মানে একটি চিহ্ন ভাঙতেই দুই টুকরো লেগেছে।</p>';
+$('tgo').onclick=()=>run(async()=>{const s=$('tx').value.trim();if(!s)return;const note=$('tout').querySelector('.note').outerHTML;await start();const o=[];for(const k of['gemma','qwen','smol']){o.push(show(k,await call('tokens',{key:k,text:s},{p:prog(M[k].n+'-এর শব্দভাণ্ডার')})));$('tout').innerHTML=o.join('')+note}},(()=>{let e=$('te');if(!e){$('tgo').insertAdjacentHTML('afterend','<span id="te" role="status"></span>');e=$('te')}return e})());
+
+/* ২ */
+let list=[{text:' ঢাকা',p:.38},{text:',',p:.11},{text:'ived',p:.08},{text:' ঢাকায়',p:.04}],used=null;
+const pct=p=>p>=.01?bn(Math.round(p*100))+'%':'<'+bn(1)+'%',vis=s=>esc(s.replace(/\n/g,'↵').replace(/\ufffd/g,'▯'))||'␣';
+const drawN=()=>{$('nl').textContent=$('nx').value;$('ntv').textContent=bn((+$('nt').value).toFixed(1));$('nb').innerHTML=list.map((x,i)=>`<button data-i="${i}"><b>${vis(x.text.trim()||x.text.replace(/ /g,'␣'))}</b><i style="transform:scaleX(${Math.max(.004,x.p)})"></i><em>${pct(x.p)}</em></button>`).join('')};
+const next=async()=>{await ensure(key);$('nn').classList.remove('err');$('nn').textContent='মডেল ভাবছে...';const r=await call('next',{key,text:$('nx').value.trimEnd(),T:+$('nt').value});list=r.list;used=$('nx').value;drawN();$('nn').textContent=`${M[key].n} এক মুহূর্তে ${bn(r.vocab.toLocaleString('en-IN'))}টি টুকরোর প্রতিটির সম্ভাবনা হিসাব করেছে।`};
+const add=t=>{$('nx').value=$('nx').value.trimEnd()+t;run(next,$('nn'))};
+$('ngo').onclick=()=>run(next,$('nn'));$('nb').onclick=e=>{const b=e.target.closest('button');if(b&&!busy)add(list[b.dataset.i].text)};
+$('nlot').onclick=()=>{if(busy)return;const go=()=>{let r=Math.random()*list.reduce((a,x)=>a+x.p,0);add((list.find(x=>(r-=x.p)<=0)||list[0]).text)};used==$('nx').value?go():run(next,$('nn')).then(()=>used==$('nx').value&&go())};
+$('nx').oninput=()=>{$('nl').textContent=$('nx').value;if(used!=$('nx').value){list=[];$('nb').innerHTML='';$('nn').textContent=''}};
+$('nt').oninput=()=>{$('ntv').textContent=bn((+$('nt').value).toFixed(1));if(used==$('nx').value&&!busy)call('heat',{T:+$('nt').value}).then(r=>{list=r.list;drawN()},()=>{})};
+const exs=(id,a,to,after)=>{$(id).innerHTML=a.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(b&&!busy){$(to).value=a[b.dataset.i];after?.()}}};
+exs('nex',['এক, দুই, তিন, চার,','The sun rises in the','Once upon a'],'nx',()=>$('nx').oninput());drawN();$('nn').textContent='এই সংখ্যাগুলো Gemma 3 270M-এর। নিজের বাক্য দিয়ে দেখুন।';
+
+/* ৩ */
+const sel=(i,k)=>`<div><label for="v${i}">মডেল ${bn(i+1)}</label><select id="v${i}">${K.map(x=>`<option value="${x}"${x==k?' selected':''}>${M[x].n}</option>`).join('')}</select><p class="a" id="a${i}"></p><p class="note" id="s${i}" role="status"></p></div>`;
+$('vs').innerHTML=sel(0,'smol')+sel(1,'gemma');exs('cex',['What is the capital of Bangladesh?','১৭ আর ২৬ যোগ করলে কত?','বৃষ্টি নিয়ে দুই লাইন লেখো।'],'cq');
+let halt=false;$('cst').onclick=()=>{halt=true;W.postMessage({op:'stop'})};
+$('cgo').onclick=()=>run(async()=>{halt=false;$('cst').hidden=false;try{for(const i of[0,1]){$('a'+i).textContent='';$('s'+i).textContent='';$('s'+i).classList.remove('err')}
+ for(const i of[0,1]){if(halt)break;const k=$('v'+i).value,s=$('s'+i);try{s.textContent='চালু হচ্ছে...';await ensure(k);s.textContent='লিখছে...';const r=await call('chat',{key:k,text:$('cq').value.trim(),T:.3},{t:x=>$('a'+i).textContent+=x});s.textContent=`${bn(r.n)} টুকরো, সেকেন্ডে ${bn(Math.round(r.n/r.sec))}টি`}catch(e){console.warn(e);s.textContent=say(e.message);s.classList.add('err')}}}finally{$('cst').hidden=true;if(on)key=on}});
+
+/* ৪ */
+const drawS=a=>$('mb').innerHTML=a.sort((x,y)=>y[1]-x[1]).map(([t,s])=>`<div><b>${esc(t)}</b><i style="transform:scaleX(${Math.max(.02,Math.min(1,(s-.75)/.25))})"></i><em>${bn(s.toFixed(2))}</em></div>`).join('');
+drawS([['একজন প্রবীণ সরকারি সাহায্য চেয়েছেন',.926],['An old man applied for an allowance',.835],['ব্রাজিল ফুটবল ম্যাচ জিতেছে',.815],['আজ খুব বৃষ্টি হচ্ছে',.811]]);$('mn').textContent='সংখ্যা যত ১-এর কাছে, মানে তত কাছাকাছি।';
+$('mgo').onclick=()=>run(async()=>{const a=$('m1').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,8),b=$('m0').value.trim();if(!a.length||!b)return;await start();$('mn').classList.remove('err');$('mn').textContent='হিসাব চলছে...';const r=await call('meaning',{texts:[b,...a]},{p:d=>$('mn').textContent=`multilingual-e5-small নামছে: ${bn(Math.round(d.loaded/1e6))} / ${bn(Math.round(d.total/1e6))} MB`});drawS(a.map((t,i)=>[t,r.sim[i]]));$('mn').textContent='সংখ্যা যত ১-এর কাছে, মানে তত কাছাকাছি।'},$('mn'));
+
+gpu=!!navigator.gpu&&!new URLSearchParams(location.search).has('cpu');
+(async()=>{if(gpu)try{gpu=!!await navigator.gpu.requestAdapter()}catch(e){gpu=false}if(!gpu){key='smol';$('nx').value='The capital of Bangladesh is';$('nx').oninput();$('cq').value='What is the capital of Bangladesh?';$('v1').value='qwen'}drawM();drawL()})();drawM();drawL();
+}
+</script></body></html>

@@ -121,7 +121,7 @@ main h2{font-size:clamp(32px,4.4vw,52px)}
 @media(max-width:900px){header a.t{display:none}}
 @media(max-width:600px){header{min-height:64px}header>a.home{display:block;font-size:18px}header .bar{margin-inline:6px}header .bar b{display:none}#mv{font-size:14px;padding:2px 0}.lab{padding:16px}.hero p{font-size:19px}}
 </style></head><body>
-<header><a class="home" href="https://sohozai.github.io/">মনির হোসেন</a><a class="t" href="#start">হাতেকলমে সাইবার নিরাপত্তা</a><div class="bar" role="progressbar" aria-label="শেখার অগ্রগতি" aria-valuemin="0" aria-valuemax="12"><i></i><svg id="wk" viewBox="-30 -135 60 140" aria-hidden="true"></svg></div><span id="pct"></span><button id="mv" aria-pressed="false">নড়াচড়া থামাও</button></header>
+<header><a class="home" href="https://sohozai.github.io/">সহজ এআই</a><a class="t" href="#start">হাতেকলমে সাইবার নিরাপত্তা</a><div class="bar" role="progressbar" aria-label="শেখার অগ্রগতি" aria-valuemin="0" aria-valuemax="12"><i></i><svg id="wk" viewBox="-30 -135 60 140" aria-hidden="true"></svg></div><span id="pct"></span><button id="mv" aria-pressed="false"></button></header>
 <div class="hero" id="hero"><div>
 <div><h1>হাতেকলমে সাইবার নিরাপত্তা</h1>
 <p>তোমার অফিসের সফটওয়্যারে চোর ঢুকবে কোন পথে? একটা জায়গা নির্বাচন করো, দেখি সে কী করে।</p>
@@ -414,7 +414,7 @@ $("nav").innerHTML=secs.map((s,i)=>`<li><a href="#${s.id}">${name(s,i)}</a></li>
 $("pick").innerHTML=secs.map((s,i)=>`<option value="${s.id}">${name(s,i)}</option>`).join("");
 document.querySelector("header .bar i").insertAdjacentHTML("afterend",steps.map((_,i)=>`<b style="left:${(i+1)/12*100}%"></b>`).join(""));
 const progress=()=>{const n=steps.filter(i=>S.done[i]).length;walker(n);document.querySelector("header .bar i").style.width=n/12*100+"%";document.querySelector("header .bar").setAttribute("aria-valuenow",n);$("pct").textContent=`${bn(n)}/১২ ধাপ`;document.querySelectorAll("header .bar b").forEach((b,i)=>b.classList.toggle("d",i<n));document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("done",!!S.done[a.hash.slice(1)]));document.querySelectorAll(".fin").forEach(b=>{const d=S.done[b.dataset.s];b.textContent=d?"শেষ হয়েছে":"ধাপটি শেষ করেছি";b.setAttribute("aria-pressed",!!d)});$("go").textContent=n==0?"প্রথম ধাপ শুরু করো":n<12?"যেখানে ছিলে, সেখান থেকে শুরু করো":"শেষ পরীক্ষা দাও"};
-const show=top=>{let h=location.hash.slice(1);if(!ids.includes(h))h="start";secs.forEach(s=>s.classList.toggle("on",s.id==h));$("hero").style.display=h=="start"?"":"none";document.querySelectorAll("#nav a").forEach(a=>a.hash=="#"+h?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));$("pick").value=h;if(top){if(document.body.classList.contains("all")&&h!="start")$(h).scrollIntoView();else scrollTo(0,0)}};
+const show=top=>{let h=location.hash.slice(1);if(!ids.includes(h))h="start";if(h=="start"&&location.hash)history.replaceState(null,"",location.pathname+location.search);secs.forEach(s=>s.classList.toggle("on",s.id==h));$("hero").style.display=h=="start"?"":"none";document.querySelectorAll("#nav a").forEach(a=>a.hash=="#"+h?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));$("pick").value=h;if(top){if(document.body.classList.contains("all")&&h!="start")$(h).scrollIntoView();else scrollTo(0,0)}};
 addEventListener("hashchange",()=>show(1));$("pick").onchange=e=>location.hash=e.target.value;
 $("go").onclick=()=>location.hash=steps.find(i=>!S.done[i])||"test";
 $("all").onclick=e=>{const on=document.body.classList.toggle("all");e.target.setAttribute("aria-pressed",on);e.target.textContent=on?"এক ধাপ করে দেখাও":"সব ধাপ একসঙ্গে দেখাও"};
@@ -458,9 +458,9 @@ let cur=null;const act=()=>{const h=ids.includes(location.hash.slice(1))?locatio
 steps.forEach(id=>{const q=document.querySelector(`#${id} .quiz h3`);if(q)q.insertAdjacentHTML("afterend",`<div class="pal"><svg viewBox="-36 -140 72 146" aria-hidden="true"><g>${person("rina")}</g></svg><p aria-live="polite">পারবে, আগে নিজে ভেবে উত্তর দাও।</p></div>`)});
 const cheer=(box,ok)=>{const p=box.parentNode.querySelector(".pal");if(!p)return;const g=p.querySelector("svg>g");p.querySelector("p").textContent=ok?"হ্যাঁ, এটাই।":"উঁহু, এটা না। নিচে লিখেছি কেন।";if(ok)hop(g);else{g.classList.add("no");setTimeout(()=>g.classList.remove("no"),800)}};
 $("wk").innerHTML=person("officer");let wn=null;const walker=n=>{const w=$("wk");w.style.left=n/12*100+"%";if(wn!=null&&wn!=n){w.classList.add("walk");setTimeout(()=>w.classList.remove("walk"),950)}wn=n};
-const motion=on=>{document.body.classList.toggle("still",on);$("mv").setAttribute("aria-pressed",on);$("mv").textContent=on?"নড়াচড়া চালাও":"নড়াচড়া থামাও";try{localStorage.setItem("cyber-pack-still",on?1:"")}catch(e){}};
+const motion=on=>{document.body.classList.toggle("still",on);$("mv").setAttribute("aria-pressed",on);$("mv").innerHTML=`<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="${on?"M5 3l12 7-12 7z":"M4 3h4v14H4zM12 3h4v14h-4z"}"/></svg>`;$("mv").setAttribute("aria-label",on?"চালাও":"থামাও");try{localStorage.setItem("cyber-pack-still",on?1:"")}catch(e){}};
 $("mv").onclick=()=>{const on=!document.body.classList.contains("still");motion(on);if(on){if(stages[cur])stages[cur].stop();else if(cur=="start")hot1(hi,0)}else if(stages[cur])stages[cur].go(0);else if(cur=="start")hot1(hi)};
-let st0="";try{st0=localStorage.getItem("cyber-pack-still")}catch(e){}if(st0)motion(true);
+let st0="";try{st0=localStorage.getItem("cyber-pack-still")}catch(e){}motion(!!st0);
 const res=(id,ok,t)=>{$(id).className="res "+(ok?"ok":"bad");$(id).textContent=t};
 
 // requests
