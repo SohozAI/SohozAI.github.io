@@ -103,8 +103,8 @@ select,input[type=text],input[type=search],textarea{border-width:2px;border-radi
 :focus-visible{outline-color:var(--link)}
 header{background:var(--card);color:var(--ink);border-bottom:1px solid var(--line);min-height:72px;gap:18px}
 header a{color:var(--ink)}header a.home{font-weight:700;font-size:22px;padding:8px 0}header a.t{color:var(--soft);font-size:18px;padding:8px 0 8px 18px;border-left:2px solid var(--line)}
-header .bar{height:6px;background:var(--line);border-radius:3px;margin:22px 14px 0}header .bar i{background:var(--teal);border-radius:3px}
-header .bar b{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--card);border:3px solid var(--soft)}header .bar b.d{background:var(--teal);border-color:var(--teal)}#wk{z-index:1}
+header .bar{height:8px;background:var(--line);border-radius:3px;margin:22px 14px 0}header .bar i{background:var(--teal);border-radius:3px}
+#wk{z-index:1}
 #mv,#mv[aria-pressed=true]{color:var(--ink);background:transparent;border-color:transparent;text-decoration:underline;min-height:44px}
 .hero{background:var(--sky);color:var(--ink);padding-block:clamp(26px,3.6vw,52px)}.hero h1{font-size:clamp(44px,6.6vw,92px);line-height:1.1;margin-bottom:.2em}.hero p{font-size:22px}.hero .row button.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .office{background:#0f172a;color:#fff;border:3px solid #0f172a;border-radius:14px}.hs.on{outline-color:#c2410c}.hb button{background:transparent;border-color:#94a3b8;color:#fff}.hb button:hover:not(:disabled){background:#ffffff24}.hb button[aria-pressed=true],.hb button[aria-pressed=true]:hover:not(:disabled){background:#facc15;border-color:#facc15;color:#0f172a}.office :focus-visible{outline-color:#facc15}
@@ -119,7 +119,7 @@ main h2{font-size:clamp(32px,4.4vw,52px)}
 .code{background:#0f172a}.code button{background:transparent;border-color:#94a3b8;color:#fff}
 .bub{color:#0f172a;border-color:#0f172a}
 @media(max-width:900px){header a.t{display:none}}
-@media(max-width:600px){header{min-height:64px}header>a.home{display:block;font-size:18px}header .bar{margin-inline:6px}header .bar b{display:none}#mv{font-size:14px;padding:2px 0}.lab{padding:16px}.hero p{font-size:19px}}
+@media(max-width:600px){header{min-height:64px}header>a.home{display:block;font-size:18px}header .bar{margin-inline:6px}#mv{font-size:14px;padding:2px 0}.lab{padding:16px}.hero p{font-size:19px}}
 
 nav li{margin:0}.hero h1{font-size:clamp(40px,5vw,70px)}
 h4{font-size:19px;margin:20px 0 4px}
@@ -437,8 +437,7 @@ const name=(s,i)=>i==0?"শুরু":i<13?`${bn(i)}. ${s.dataset.t}`:s.dataset.
 $("nav").innerHTML=secs.map((s,i)=>`<li><a href="#${s.id}">${name(s,i)}</a></li>`).join("");
 $("pick").innerHTML=secs.map((s,i)=>`<option value="${s.id}">${name(s,i)}</option>`).join("");
 $("p12").innerHTML=ST.map(s=>`<li><a href="#${s.id}"><span>${s.w}</span><b>${s.t}</b></a></li>`).join("");
-document.querySelector("header .bar i").insertAdjacentHTML("afterend",steps.map((_,i)=>`<b style="left:${(i+1)/12*100}%"></b>`).join(""));
-const progress=()=>{const n=steps.filter(i=>S.done[i]).length,b=document.querySelector("header .bar");walker(n);b.querySelector("i").style.width=n/12*100+"%";b.setAttribute("aria-valuenow",n);$("pct").textContent=`${bn(n)}/১২ ধাপ`;b.querySelectorAll("b").forEach((x,i)=>x.classList.toggle("d",i<n));document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("done",!!S.done[a.hash.slice(1)]));document.querySelectorAll(".fin").forEach(x=>{const d=S.done[x.dataset.s];x.textContent=d?"শেষ হয়েছে":"ধাপটি শেষ করেছি";x.setAttribute("aria-pressed",!!d)});$("go").textContent=n==0?"প্রথম ধাপ শুরু করো":n<12?"যেখানে ছিলে, সেখান থেকে শুরু করো":"শেষ পরীক্ষা দাও"};
+const progress=()=>{const n=steps.filter(i=>S.done[i]).length,b=document.querySelector("header .bar");walker(n);b.querySelector("i").style.width=n/12*100+"%";b.setAttribute("aria-valuenow",n);$("pct").textContent=`${bn(n)}/১২ ধাপ`;document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("done",!!S.done[a.hash.slice(1)]));document.querySelectorAll(".fin").forEach(x=>{const d=S.done[x.dataset.s];x.textContent=d?"শেষ হয়েছে":"ধাপটি শেষ করেছি";x.setAttribute("aria-pressed",!!d)});$("go").textContent=n==0?"প্রথম ধাপ শুরু করো":n<12?"যেখানে ছিলে, সেখান থেকে শুরু করো":"শেষ পরীক্ষা দাও"};
 const tools={};
 const show=top=>{let h=location.hash.slice(1);if(!ids.includes(h))h="start";if(h=="start"&&location.hash)history.replaceState(null,"",location.pathname+location.search);secs.forEach(s=>s.classList.toggle("on",s.id==h));$("hero").style.display=h=="start"?"":"none";document.querySelectorAll("#nav a").forEach(a=>a.hash=="#"+h?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));$("pick").value=h;if(TOOL[h]){if(tools[h])tools[h].calc();else tools[h]=mount(h,S,save,keep)}if(h=="book")book();if(top)scrollTo(0,0)};
 addEventListener("hashchange",()=>show(1));$("pick").onchange=e=>location.hash=e.target.value;
