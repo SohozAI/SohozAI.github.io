@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>এক্সেলে অফিসের কাজ</title><link rel="preload" href="../fonts/kalpurush.woff2" as="font" type="font/woff2" crossorigin><link rel="canonical" href="https://sohozai.github.io/excel/">
+<meta name="description" content="তালিকা পরিষ্কার করা, দুই তালিকা মেলানো, একই নাম দুবার আছে কি না ধরা আর মাসিক প্রতিবেদন বানানো। ১২টি ছোট লেসন, পাতার ভেতরেই সূত্র লিখে অনুশীলন, সঙ্গে এক্সেল ফাইল।">
+<style>
+@font-face{font-family:KalpurushWeb;src:url(../fonts/kalpurush.woff2) format("woff2");font-display:block}
+
+:root{color-scheme:light dark;--bg:light-dark(#f8fafc,#0b1120);--card:light-dark(#fff,#141d30);--ink:light-dark(#0f172a,#e8eef7);--soft:light-dark(#475569,#a9b6c9);--teal:light-dark(#166534,#1f7a43);--link:light-dark(#166534,#86efac);--lemon:light-dark(#fef3c0,#3a3110);--mist:light-dark(#ebf5ee,#142a1d);--red:light-dark(#b91c1c,#fca5a5);--line:light-dark(#cbd5e1,#33415a);--ok:light-dark(#166534,#86efac);--sky:light-dark(#cfe8d8,#17301f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 KalpurushWeb,Kalpurush,"Noto Sans Bengali",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.25;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(29px,4vw,40px)}h3{font-size:23px;margin:38px 0 8px}
+p{margin:10px 0;max-width:68ch}ul,ol{padding-left:26px;max-width:68ch}li{margin:5px 0}a{color:var(--link)}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:2px solid var(--teal);background:var(--bg);color:var(--link);border-radius:4px;padding:6px 16px}
+button.main{background:var(--teal);color:#fff}button:disabled{opacity:.55;cursor:default}
+select,input[type=text],input[type=search],textarea{width:100%;border:1.5px solid var(--soft);border-radius:4px;background:var(--bg);padding:9px 12px;min-height:44px}
+textarea{resize:vertical;line-height:1.6}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:var(--teal);color:#fff;padding:8px max(4vw,16px);display:flex;gap:16px;align-items:center}
+header a{color:#fff;text-decoration:none;font-size:20px;flex:none}
+header .bar{flex:1;height:10px;background:#ffffff40;border-radius:5px;overflow:hidden}header .bar i{display:block;height:100%;background:#fff;width:0}
+header span{flex:none;font-size:16px}
+#pick{display:none}
+.hero{background:var(--teal);color:#fff;padding:clamp(26px,4vw,56px) max(4vw,16px)}
+.hero>div{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{font-size:20px}.hero .row button.main{background:#fff;color:#10203a;border-color:#fff}
+.office{background:#0b2650;border-radius:6px;overflow:hidden}.office svg{display:block;width:100%}
+.hs{cursor:pointer}.hs.on{outline:4px solid #e2331d;outline-offset:3px}
+.hb{display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px 0}.hb button{background:#1b4483;border-color:#8fb4e6;color:#fff;padding:4px 12px}.hb button[aria-pressed=true]{background:#fff;color:#10203a}
+.ht{padding:10px 16px 16px;min-height:142px}.ht p{margin:4px 0;font-size:17px;line-height:1.55}
+.wrap{max-width:1240px;margin:auto;padding:0 max(4vw,16px);display:grid;grid-template-columns:250px minmax(0,1fr);gap:48px}
+nav{padding:30px 0}nav ol{list-style:none;padding:0;margin:0;position:sticky;top:86px;max-height:calc(100vh - 100px);overflow:auto}
+nav a{display:flex;gap:9px;padding:6px 10px;color:var(--ink);text-decoration:none;font-size:17px;line-height:1.45;border-radius:4px}
+nav a[aria-current]{background:var(--teal);color:#fff}nav a::before{content:"";flex:none;width:15px;height:15px;border:2px solid currentColor;border-radius:50%;margin-top:5px}nav a.done::before{background:currentColor}
+main{padding:34px 0 70px}
+main>section{display:none}main>section.on,body.all main>section{display:block}body.all main>section{margin-bottom:80px}
+.lead{font-size:21px;line-height:1.65}
+.goal{background:var(--lemon);padding:12px 18px;border-radius:4px;max-width:none}
+.note{background:var(--mist);padding:14px 20px;border-radius:4px;margin:20px 0}.note p{margin:4px 0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:18px 0}
+.two>div{background:var(--mist);padding:16px 20px;border-radius:4px}.two h3{margin:0 0 6px}
+table{border-collapse:collapse;width:100%;font-size:17px;margin:16px 0}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--mist)}tr.hit td{background:var(--lemon)}
+.scroll{overflow-x:auto}
+svg text{font-family:KalpurushWeb,Kalpurush,sans-serif}
+.lab{border:2px solid var(--teal);border-radius:6px;padding:18px 20px;margin:24px 0}.lab>h3{margin:0 0 6px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;align-items:center}
+button[aria-pressed=true]{background:var(--teal);color:#fff}
+input[type=range]{width:100%;accent-color:var(--link);min-height:44px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--link);flex:none;margin-top:5px}
+label.c{display:flex;gap:12px;padding:7px 0;cursor:pointer}
+.f{display:grid;gap:4px;margin:12px 0}.f small{color:var(--soft);font-size:15px;line-height:1.5}
+.prompt{background:var(--lemon);border-radius:4px;padding:14px 18px;margin:12px 0}.prompt pre{margin:0 0 10px;white-space:pre-wrap;font:inherit;overflow-wrap:anywhere}
+details{border-bottom:1px solid var(--line);padding:4px 0}summary{cursor:pointer;padding:10px 0;font-size:21px;line-height:1.4}summary small{display:block;font-size:16px;color:var(--soft)}
+.q{margin:22px 0;border:0;padding:0}.q legend{font-size:20px;padding:0;line-height:1.5}.q button{display:block;width:100%;text-align:left;margin:8px 0;color:var(--ink);border-color:var(--line)}
+.q button.good{border-color:var(--ok);background:var(--mist)}.q button.bad{border-color:var(--red)}
+.q button.good::after{content:"  (সঠিক)";color:var(--ok)}.q button.bad::after{content:"  (ঠিক হয়নি)";color:var(--red)}
+.quiz{border-top:4px solid var(--teal);margin-top:46px;padding-top:18px}.quiz h3{margin:0}
+.end{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.sent button{display:block;width:100%;text-align:left;margin:8px 0;color:var(--ink)}.sent button[aria-pressed=true]{background:var(--lemon);color:var(--ink);border-color:var(--red)}
+dl{margin:16px 0}dt{font-size:20px;color:var(--link);margin-top:14px}dd{margin:2px 0 0;max-width:68ch}
+@media(max-width:900px){.wrap{display:block}nav{display:none}#pick{display:block;margin:0 0 24px}.hero>div{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}header a{font-size:17px}table{font-size:15px}th,td{padding:7px 5px}}
+@media print{header,nav,#pick,.end,button{display:none!important}main>section{display:block!important}.wrap{display:block}details>*{display:block}}
+.code{background:#0e1b2e;color:#e6eefb}.code pre,.mono,.cd{font-family:Consolas,"Courier New",KalpurushWeb,monospace;font-size:16px}.code pre{white-space:pre;overflow-x:auto}.code pre b{color:#ffb19f}.code button{background:#1b4483;color:#fff;border-color:#8fb4e6}
+#sqq,#xsq,#rqb{white-space:pre-wrap}.cd{white-space:pre-wrap;margin:8px 0}
+.lab>h3:not(:first-child){margin-top:26px}.lab .pr+button,#po+button{margin-top:16px}
+.big{font-size:26px;line-height:1.4}.res{font-size:20px}.res.bad{color:var(--red)}.res.ok{color:var(--ok)}
+.url{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--mist);padding:10px;border-radius:4px}.url span{overflow-wrap:anywhere}.url input{width:90px}
+.card{background:var(--mist);padding:12px 18px;border-radius:4px;margin:12px 0}.card.bad{background:var(--lemon)}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) 170px 170px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.pr.p2{grid-template-columns:minmax(0,1fr) 250px}
+.mono{overflow-wrap:anywhere}#phq{font-size:20px}
+@media(max-width:700px){.pr,.pr.p2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pr>:first-child{grid-column:1/-1}.pr.p2>select{grid-column:1/-1}.code pre{font-size:14px}}
+.stage{position:relative;overflow:hidden}.stage svg{display:block;width:100%}.bub{position:absolute;transform:translateX(-50%);background:#fff;color:#10203a;border:2px solid #10203a;border-radius:10px;padding:5px 12px;font-size:17px;line-height:1.4;width:max-content;max-width:min(56%,300px);pointer-events:none}
+.play{border:2px solid var(--teal);border-radius:6px;overflow:hidden;margin:22px 0}.play .row{padding:0 16px}.play .cap{margin:4px 16px 14px;min-height:2.9em;font-size:18px}.cap.bad{color:var(--red)}.cap.ok{color:var(--ok)}
+.fig{cursor:pointer}.leg,.arm{transform-box:view-box}.walk .leg.a,.walk .arm.b{animation:sw .28s ease-in-out infinite alternate}.walk .leg.b,.walk .arm.a{animation:sw .28s ease-in-out infinite alternate-reverse}
+@keyframes sw{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+.talk .arm.a{animation:wv .3s ease-in-out infinite alternate}@keyframes wv{from{transform:rotate(-50deg)}to{transform:rotate(-85deg)}}
+.eye{animation:bl 4s infinite;transform-origin:0 -109px}@keyframes bl{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.hop .fig{animation:hp .35s ease-out 2 alternate}@keyframes hp{to{transform:translateY(-26px)}}.no .fig{animation:nn .12s linear 6 alternate}@keyframes nn{from{transform:translateX(-5px)}to{transform:translateX(5px)}}
+.walk .bug,.walk .bot{animation:jg .14s linear infinite alternate}@keyframes jg{to{transform:translateY(-5px)}}
+.led{animation:ld 1.4s infinite}@keyframes ld{50%{opacity:.3}}
+.leaf{transform-origin:-32px 0;transition:transform .35s}.open .leaf{transform:scaleX(.14)}
+.show,.flame,.beam{opacity:0;transition:opacity .3s}[data-a].on .show,[data-a].on .beam,.flame.on,.burn .flame{opacity:1}.burn .flame{animation:fl .3s infinite alternate}.flame{transform-origin:0 0}.flame.on{animation:fl .35s infinite alternate}@keyframes fl{to{transform:scale(1.07,1.13)}}
+[data-a]>.flip>.kid{transition:opacity .35s}.gone>.flip>.kid{opacity:0}.big>.flip{transform:scale(1.5);transition:transform .8s}
+header .bar{overflow:visible;position:relative}header .bar i{border-radius:5px;transition:width .9s}#wk{position:absolute;bottom:4px;left:0;width:13px;height:30px;margin-left:-6px;transition:left .9s linear;overflow:visible}
+header{padding-top:12px}#mv{background:transparent;color:#fff;border-color:#8fb4e6;font-size:15px;padding:2px 12px}#mv[aria-pressed=true]{background:#fff;color:#10203a}
+label.hsw{padding:12px 16px 0;color:#fff}.pal{display:flex;gap:14px;align-items:flex-end;margin:12px 0}.pal svg{width:74px;height:140px;flex:none;overflow:visible}.pal p{background:var(--mist);border-radius:10px;padding:10px 16px;margin:0 0 40px}
+body.still *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:600px){.bub{font-size:14px;padding:3px 8px;max-width:66%}header{gap:12px}header>a{display:none}#mv{font-size:13px;padding:2px 7px}.hero p{font-size:18px}}
+.key{margin:20px 0;font-size:19px}
+main details>summary{font-size:19px;padding:8px 0}main details{max-width:none}.ht{min-height:84px}
+.nx{margin-top:10px}.q[hidden]{display:none}.play .cap{min-height:1.6em}
+/* রুট ম্যাপ নকশা: outputs/portfolio-site/DESIGN.md */
+button{border-color:var(--ink);color:var(--ink);background:transparent;border-radius:8px;min-height:46px;padding:7px 18px;transition:background-color .2s,color .2s,transform .12s}
+button:hover:not(:disabled){background:color-mix(in srgb,var(--ink) 10%,transparent)}button:active:not(:disabled){transform:scale(.97)}
+button.main,button[aria-pressed=true]{background:var(--ink);color:var(--bg)}button.main:hover:not(:disabled),button[aria-pressed=true]:hover:not(:disabled){background:color-mix(in srgb,var(--ink) 85%,var(--bg))}
+select,input[type=text],input[type=search],textarea{border-width:2px;border-radius:8px;background:var(--card)}
+:focus-visible{outline-color:var(--link)}
+header{background:var(--card);color:var(--ink);border-bottom:1px solid var(--line);min-height:72px;gap:18px}
+header a{color:var(--ink)}header a.home{font-weight:700;font-size:22px;padding:8px 0}header a.t{color:var(--soft);font-size:18px;padding:8px 0 8px 18px;border-left:2px solid var(--line)}
+header .bar{height:8px;background:var(--line);border-radius:3px;margin:22px 14px 0}header .bar i{background:var(--teal);border-radius:3px}
+#wk{z-index:1}
+#mv,#mv[aria-pressed=true]{color:var(--ink);background:transparent;border-color:transparent;text-decoration:underline;min-height:44px}
+.hero{background:var(--sky);color:var(--ink);padding-block:clamp(26px,3.6vw,52px)}.hero h1{font-size:clamp(44px,6.6vw,92px);line-height:1.1;margin-bottom:.2em}.hero p{font-size:22px}.hero .row button.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.office{background:#0f172a;color:#fff;border:3px solid #0f172a;border-radius:14px}.hs.on{outline-color:#c2410c}.hb button{background:transparent;border-color:#94a3b8;color:#fff}.hb button:hover:not(:disabled){background:#ffffff24}.hb button[aria-pressed=true],.hb button[aria-pressed=true]:hover:not(:disabled){background:#facc15;border-color:#facc15;color:#0f172a}.office :focus-visible{outline-color:#facc15}
+nav ol{padding-left:4px;top:92px}nav li{position:relative;margin:0}nav li::before{content:"";position:absolute;left:15px;top:0;bottom:0;width:6px;background:var(--teal)}nav li:first-child::before{top:50%}nav li:last-child::before{bottom:50%}
+nav a{align-items:center;gap:14px;padding:8px 10px 8px 7px;border-radius:8px}nav a::before{position:relative;width:22px;height:22px;margin:0;border:5px solid var(--teal);background:var(--bg)}nav a:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+nav a[aria-current]{background:none;color:var(--ink);font-weight:700}nav a[aria-current]::before{background:#facc15}nav a.done::before{background:var(--teal)}nav a.done[aria-current]::before{background:#facc15}
+main h2{font-size:clamp(32px,4.4vw,52px)}
+.goal,.note,.two>div,.card,.url,.prompt{border-radius:14px}.two>div,.card,.note{background:var(--mist)}
+.play{border:0;border-radius:14px;background:#0f172a;color:#fff}.play .row{padding-top:4px}.play button{border-color:#94a3b8;color:#fff}.play button:hover:not(:disabled){background:#ffffff24}.play button[aria-pressed=true],.play button[aria-pressed=true]:hover:not(:disabled){background:#facc15;border-color:#facc15;color:#0f172a}.play .cap.bad{color:#fdba74}.play .cap.ok{color:#86efac}.play :focus-visible{outline-color:#facc15}
+.lab{border:1px solid var(--line);border-top:6px solid var(--teal);border-radius:14px;background:var(--card);padding:20px 24px}
+.quiz{border-top:6px solid var(--teal)}.q button{border-width:2px;background:var(--card)}.q button:hover:not(:disabled){border-color:var(--ink)}.sent button{background:var(--card)}
+.code{background:#0f172a}.code button{background:transparent;border-color:#94a3b8;color:#fff}
+.bub{color:#0f172a;border-color:#0f172a}
+@media(max-width:900px){header a.t{display:none}}
+@media(max-width:600px){header{min-height:64px}header>a.home{display:block;font-size:18px}header .bar{margin-inline:6px}#mv{font-size:14px;padding:2px 0}.lab{padding:16px}.hero p{font-size:19px}}
+/* শান্ত সমান কার্ড, ২৯-১২-২০২৬: রং শুধু দাগে, নির্বাচিত জিনিসে আর প্রধান বোতামে */
+:root{--mist:light-dark(#f1f5f9,#1b2740);--lemon:light-dark(#fef9e3,#2e2a17);--ring:var(--link)}
+button[aria-pressed=true]:not(#mv),button[aria-pressed=true]:not(#mv):hover:not(:disabled){background:var(--card);color:var(--ink);border-color:var(--ring);box-shadow:inset 0 0 0 1px var(--ring)}
+button{border-width:1px}select,input[type=text],input[type=search],textarea{border-width:1px}
+.hero{background:var(--card);border-bottom:1px solid var(--line)}.hero h1{font-size:clamp(38px,4.8vw,64px);line-height:1.18}
+.office,.play{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:12px}.office .stage,.play .stage{border-bottom:1px solid var(--line)}.play{margin:26px 0}
+.office .hb button,.play button{color:var(--ink);border-color:var(--soft);background:transparent}.office .hb button:hover:not(:disabled),.play button:hover:not(:disabled){background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.office .hb button[aria-pressed=true],.office .hb button[aria-pressed=true]:hover:not(:disabled),.play button[aria-pressed=true],.play button[aria-pressed=true]:hover:not(:disabled){background:var(--card);color:var(--ink);border-color:var(--ring)}
+.office :focus-visible,.play :focus-visible{outline-color:var(--link)}label.hsw{color:var(--ink)}.play .cap.bad{color:var(--red)}.play .cap.ok{color:var(--ok)}.play .row{padding-top:6px}
+nav li::before{width:2px;left:17px;background:var(--line)}nav a::before{width:16px;height:16px;border-width:3px;margin:0 3px;background:var(--bg)}
+nav a[aria-current]{background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}nav a[aria-current]::before,nav a.done[aria-current]::before{background:var(--teal);box-shadow:inset 0 0 0 2px var(--card)}
+main h2{font-size:clamp(30px,3.6vw,44px)}
+.lab,.quiz{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:12px;padding:24px 26px 26px}.lab{margin:28px 0}.quiz{margin-top:28px}
+.quiz .q:last-child{margin-bottom:0}.q button{border-width:1px;border-color:var(--soft);background:var(--bg)}.q button.good{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok);background:var(--bg)}.q button.bad{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.sent button{border-color:var(--soft);background:var(--bg)}.sent button[aria-pressed=true]{background:var(--bg)}
+.goal,.note,.two>div,.card,.url,.prompt,.code{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px}.lab .note,.lab .two>div,.lab .card,.lab .url,.lab .prompt,.lab .code{background:var(--bg)}.card.bad{border-color:var(--red)}
+.code pre b{color:var(--red)}.code button{border-color:var(--ink);color:var(--ink)}
+main section>details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 20px;margin:12px 0}main section>details[open]{padding-bottom:14px}
+.end{border-top:1px solid var(--line);padding-top:24px}
+.pal p{background:var(--mist)}
+@media(max-width:600px){.lab,.quiz{padding:18px 16px 20px}main section>details{padding-inline:14px}}
+
+:root{--due:light-dark(#8090a7,#64748b)}
+nav li{margin:0}.hero h1{font-size:clamp(40px,5vw,66px)}h4{font-size:19px;margin:18px 0 4px}[hidden]{display:none!important}
+.sm{font-size:16px;color:var(--soft)}
+.les{list-style:none;padding:0;max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.les li{margin:0}.les a{display:flex;flex-direction:column;gap:8px;height:100%;border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:12px;background:var(--card);padding:18px 20px;text-decoration:none;color:var(--ink)}.les a:hover{border-color:var(--teal)}.les b{font-size:23px;line-height:1.35}.les small{font-size:16px;color:var(--soft)}.les em{font-style:normal;margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:16px}
+.src{font-size:16px;color:var(--soft)}.rule h3{margin:0 0 4px}.rule ul{margin:4px 0}
+.out{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 20px;margin:16px 0}.out .big{font-size:clamp(23px,2.5vw,29px);font-weight:700;margin:2px 0 8px}.out p{max-width:none}
+.mapx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.mt{margin:4px 0}.mt td{padding:7px 8px}.mt small,.dr small{display:block;color:var(--soft);font-size:15px}.mt td:last-child{text-align:right}.mt b{display:block;color:var(--link);font-size:16px}.mt .mk td:first-child{box-shadow:inset 4px 0 0 var(--teal)}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 14px}.g4 .f{align-content:end}input[type=number],input[type=date],input[type=time]{width:100%;border:1px solid var(--soft);border-radius:8px;background:var(--card);padding:7px 10px;min-height:46px}
+.db{display:grid;grid-template-columns:60px minmax(60px,1fr) auto;gap:12px;align-items:center;margin:6px 0;font-size:17px}.db i{height:12px;border-radius:4px;background:var(--line);overflow:hidden}.db b{display:block;height:100%;background:var(--teal)}.db b.ov{background:var(--red)}
+.dr{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.rd{display:block;width:100%}.rd path{fill:none;stroke:var(--line);stroke-width:7;stroke-linejoin:round}.rd rect{fill:var(--card);stroke:var(--ink)}.rd circle{fill:var(--teal);stroke:var(--card);stroke-width:2}.rd text{fill:var(--ink);font-size:17px;text-anchor:middle}.rd .n{fill:#fff;font-size:15px}.rd .s{text-anchor:start}.rd .e{text-anchor:end}.rd .d{fill:var(--link);font-size:15px}
+.ch{display:block;width:100%}.ch .gl{stroke:var(--line)}.ch .ax{fill:var(--soft);font-size:15px;text-anchor:middle}.ch .ax.e{text-anchor:end}.ch .du{fill:var(--due)}.ch .go{fill:var(--teal)}.ch .ht2{fill:transparent;cursor:pointer}.ch g.on .ht2{fill:color-mix(in srgb,var(--ink) 7%,transparent)}
+.lg{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:16px;margin:2px 0 6px}.lg span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:3px;background:var(--c);margin-right:8px;vertical-align:-1px}
+.lt{list-style:none;padding:0!important;max-width:560px}.lt li{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);padding:4px 0;margin:0}
+.hw{max-width:68ch}.hw li{margin:8px 0}.lab details{margin-top:12px}.gm button{display:block;width:100%;text-align:left;margin:6px 0}.gm{padding:6px 18px 16px}.gm ul{list-style:none;padding:0;margin:0}.gm li{padding:9px 2px;border-bottom:1px solid var(--line);margin:0;min-height:46px}.gm .mapx{gap:18px}.gm p{font-size:18px;margin:8px 0}
+.g4 .f:has(select){grid-column:span 2}nav a{padding-top:3px;padding-bottom:3px}.scroll{position:relative}.hb2{display:grid;grid-template-columns:minmax(120px,220px) minmax(60px,1fr) minmax(56px,auto);gap:12px;align-items:center;margin:7px 0;font-size:17px;line-height:1.4}.hb2 i{height:12px;border-radius:4px;background:var(--line);overflow:hidden}.hb2 b{display:block;height:100%;background:var(--teal);border-radius:0 4px 4px 0}
+.gt b{color:var(--link);font-size:16px}.gt .mk td:first-child{box-shadow:inset 4px 0 0 var(--teal)}.gt td button{padding:4px 12px}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.gt th{font-weight:700;line-height:1.35}
+.rd .off{fill:var(--due)}.rd .q{font-size:16px}.rd .n.o{fill:#fff}#t-reach .rd{max-width:640px;margin:auto}
+.db2>div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center;margin:4px 0;font-size:17px}.db2 i{position:relative;height:26px;border-bottom:1px solid var(--line)}.db2 u{position:absolute;top:12px;height:2px;background:var(--soft)}.db2 b{position:absolute;top:6px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 2px var(--card)}.db2 b.gy{background:var(--due)}
+.cl{list-style:none;padding:0!important;max-width:none}.cl li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:4px 18px;padding:9px 0;border-bottom:1px solid var(--line);margin:0}.cl small{display:block;color:var(--soft);font-size:15px}.cl .dim{color:var(--soft)}.cl .dim b{font-weight:400}.rd2{color:var(--red)}.hw .cut{border-top:2px dashed var(--teal);padding-top:8px}
+.nb{padding:10px 0;border-bottom:1px solid var(--line)}.nb>div{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:640px;margin-top:4px}.nb button{padding:4px 0;line-height:1.3;font-size:16px}.nb small{display:block;font-size:13px;color:var(--soft)}.nb button[aria-pressed=false]{border-style:dashed;border-color:var(--soft)}
+@media(max-width:760px){.hb2{grid-template-columns:minmax(0,1fr) auto}.hb2 i{grid-row:2;grid-column:1/-1}.cl li{grid-template-columns:minmax(0,1fr)}.db2>div{grid-template-columns:84px minmax(0,1fr)}.nb>div{gap:4px}.nb small{font-size:12px}.gt{min-width:640px}#t-reach .rd .q{font-size:18px}}
+@media(max-width:760px){.les,.mapx{grid-template-columns:minmax(0,1fr)}.gm .mapx{grid-template-columns:1fr 1fr;gap:12px}.g4{grid-template-columns:1fr 1fr}.db{grid-template-columns:52px minmax(0,1fr)}.db span:last-child{grid-column:1/-1;margin-top:-4px}.rd text{font-size:20px}.rd .n,.rd .d{font-size:18px}.ch{min-width:560px}#l-c{overflow-x:auto}}
+.cf{padding:0 0 0 1.4em}.cf>li{padding:10px 0;border-bottom:1px solid var(--line);margin:0}.cf p{margin:4px 0}.why:empty{display:none}.why{font-size:17px;color:var(--soft)}.cf .row,.pool{margin:6px 0;gap:8px}
+button.good{border-color:var(--ok,#15803d);box-shadow:inset 4px 0 0 light-dark(#15803d,#4ade80)}button.bad{box-shadow:inset 4px 0 0 var(--red)}
+.paper{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;font-size:18px}.paper button{display:block;width:100%;text-align:left;border:0;border-radius:6px;background:none;padding:8px 12px;line-height:1.55;min-height:44px;font-weight:400}.paper button:hover{background:var(--mist)}.paper.ok p{max-width:none;margin:8px 0}.paper .r{text-align:right}.paper .c{text-align:center}
+.cnt{font-weight:700}.fnd li{margin:8px 0}.fnd:empty{display:none}.pool{display:flex;flex-wrap:wrap}.ord li{margin:6px 0}
+.ss{border-collapse:collapse;font-size:17px;min-width:100%}.ss th,.ss td{border:1px solid var(--line);padding:6px 10px;text-align:left;white-space:nowrap}.ss thead th,.ss tbody th{background:var(--mist);text-align:center;font-weight:400;color:var(--soft)}.ss .hd td{font-weight:700}.ss .n{text-align:right;font-variant-numeric:tabular-nums}.ss .tg{outline:3px solid var(--teal);outline-offset:-3px}.ss .fl{background:var(--mist)}.ss td[data-a]{cursor:cell}
+.fx{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;margin:12px 0}.fx input{width:100%;box-sizing:border-box;border:1px solid var(--soft);border-radius:8px;background:var(--card);color:var(--ink);padding:7px 12px;min-height:46px;font:18px Consolas,"Courier New",monospace}.tsk{font-weight:700;margin:14px 0 4px}
+code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:var(--mist);border-radius:4px;padding:1px 6px}
+.f input[type=text]{width:100%;box-sizing:border-box;border:1px solid var(--soft);border-radius:8px;background:var(--card);color:var(--ink);padding:7px 10px;min-height:46px;font:inherit}
+.bx{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.bx div{border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:8px;background:var(--card);padding:8px 12px;min-width:104px}.bx b{display:block;font-size:22px}.bx small{color:var(--soft);font-size:15px}.bx .no{border-top-color:var(--red)}
+.mth{list-style:none;padding:0!important;max-width:none}.mth li{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:8px;padding:10px 16px;margin:8px 0;background:var(--card)}.mth li.y{border-left-color:var(--teal)}.mth b{font-size:20px}.mth p{margin:2px 0;font-size:17px;max-width:none}
+.tl2{list-style:none;padding:0!important;max-width:none}.tl2 li{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:4px 18px;padding:8px 0;border-bottom:1px solid var(--line);margin:0}
+.chk label{display:flex;gap:12px;align-items:flex-start;padding:8px 0;min-height:44px;border-bottom:1px solid var(--line);box-sizing:border-box}.chk input{width:22px;height:22px;margin:3px 0 0;flex:none;accent-color:var(--teal)}
+mark{background:light-dark(#fde68a,#6b4e00);color:inherit;border-radius:3px;padding:0 2px}.pv td,.pv th{padding:7px 10px}
+@media(max-width:760px){.tl2 li{grid-template-columns:minmax(0,1fr)}.fx{grid-template-columns:minmax(0,1fr) auto}.fx span{grid-column:1/-1}}
+fieldset:not(.q){border:1px solid var(--line);border-radius:8px;padding:8px 16px 14px;margin:14px 0;min-width:0}fieldset:not(.q) legend{font-weight:700;padding:0 6px}
+.ct{border-collapse:collapse;min-width:100%}.ct td{padding:4px}.ct th{padding:6px 8px;text-align:left;font-size:16px}.ct input{width:100%;min-width:120px;box-sizing:border-box;border:1px solid var(--soft);border-radius:8px;background:var(--card);color:var(--ink);padding:7px 10px;min-height:44px;font:inherit}.tl2 small{color:var(--soft)}
+textarea{field-sizing:content}.ct input{min-width:84px}
+
+</style><style data-terms>.tm{border-bottom:2px dotted var(--link,var(--teal,currentColor));cursor:help;border-radius:3px}.tm:hover,.tm[aria-expanded=true]{background:color-mix(in srgb,var(--link,var(--teal,#777)) 14%,transparent)}.tm:focus-visible{outline:3px solid var(--link,var(--teal,currentColor));outline-offset:2px}
+#tmb{position:absolute;z-index:60;box-sizing:border-box;width:min(360px,calc(100vw - 24px));background:light-dark(#fff,#182033);color:light-dark(#17202e,#eef2f8);border:1px solid light-dark(#c9d1dc,#46536b);border-radius:12px;padding:14px 18px;box-shadow:0 10px 30px rgb(0 0 0/.18);font-size:18px;line-height:1.6;text-align:left;font-weight:400}#tmb[hidden]{display:none}#tmb b{display:block;font-size:20px;margin-bottom:2px}
+.tml dt{font-weight:700;margin-top:12px}.tml dd{margin:0}
+@media print{.tm{border:0}#tmb{display:none}}
+</style><!--og--><meta property="og:type" content="website"><meta property="og:site_name" content="সহজ এআই"><meta property="og:locale" content="bn_BD"><meta property="og:url" content="https://sohozai.github.io/excel/"><meta property="og:title" content="এক্সেলে অফিসের কাজ"><meta property="og:description" content="তালিকা পরিষ্কার করা, দুই তালিকা মেলানো, একই নাম দুবার আছে কি না ধরা আর মাসিক প্রতিবেদন বানানো। ১২টি ছোট লেসন, পাতার ভেতরেই সূত্র লিখে অনুশীলন, সঙ্গে এক্সেল ফাইল।"><meta property="og:image" content="https://sohozai.github.io/img/og-excel.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="এক্সেলে অফিসের কাজ"><meta name="twitter:card" content="summary_large_image"><!--/og--><style data-sb>.sbd{box-sizing:border-box;width:min(560px,92vw);border:1px solid light-dark(#cbd5e1,#33415a);border-radius:12px;padding:24px;background:light-dark(#fff,#141d30);color:light-dark(#0f172a,#e8eef7);font-size:18px;line-height:1.6}.sbd::backdrop{background:#0009}.sbd h2,.sbc h2{font-size:25px;line-height:1.3;margin:0 0 12px}.sbd p,.sbc p{margin:12px 0;max-width:none}.sbd label,.sbc label{display:block;margin:0}.sbd textarea,.sbc input{box-sizing:border-box;display:block;width:100%;margin-top:6px;font:inherit;color:inherit;background:light-dark(#fff,#0b1120);border:1px solid light-dark(#475569,#a9b6c9);border-radius:8px;padding:9px 12px;min-height:46px}.sbr{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.sbr label{flex:1 1 220px}.sbr button{font:inherit;min-height:46px;padding:6px 16px;border-radius:8px;border:1px solid light-dark(#0f172a,#e8eef7);background:none;color:inherit;cursor:pointer}.sbr .p{background:light-dark(#0f172a,#e8eef7);color:light-dark(#fff,#0b1120)}.sbr button:hover{background:light-dark(#0f172a14,#e8eef71f)}.sbr button.p:hover{background:light-dark(#334155,#cbd5e1)}.sb{background:light-dark(#fff,#141d30);color:light-dark(#0f172a,#e8eef7);border-bottom:1px solid light-dark(#cbd5e1,#33415a)}.sb>div{box-sizing:border-box;max-width:1280px;margin:auto;padding:0 max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:0 28px}.sb a{color:light-dark(#475569,#a9b6c9);text-decoration:none;font-size:18px;line-height:1.3;min-height:48px;display:inline-flex;align-items:center;border-bottom:3px solid transparent;border-top:3px solid transparent}.sb a:hover{color:light-dark(#0f172a,#e8eef7);text-decoration:underline;text-underline-offset:5px}.sb a.sbh{font-size:22px;font-weight:700;color:light-dark(#0f172a,#e8eef7);margin-right:auto}.sb a[aria-current]{color:light-dark(#0f172a,#e8eef7);font-weight:700;border-bottom-color:currentColor}.sb [role=navigation]{display:flex;flex-wrap:wrap;gap:0 24px}header a.home{display:none!important}header a.home+a.t{border:0;padding-left:0;margin-left:0}
+.sf{border-top:1px solid light-dark(#cbd5e1,#33415a);margin-top:48px;background:light-dark(#fff,#141d30);color:light-dark(#475569,#a9b6c9);font-size:17px}.sf>div{box-sizing:border-box;max-width:1280px;margin:auto;padding:14px max(4vw,16px);display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center}.sf p{margin:0;max-width:none}.sf button{font:inherit;min-height:46px;padding:6px 16px;border-radius:8px;border:1px solid light-dark(#475569,#a9b6c9);background:none;color:light-dark(#0f172a,#e8eef7);cursor:pointer}
+.sbc{box-sizing:border-box;max-width:720px;width:92vw;margin:40px auto 0;padding:24px;border:1px solid light-dark(#cbd5e1,#33415a);border-top:4px solid light-dark(#0f172a,#e8eef7);border-radius:12px;background:light-dark(#fff,#141d30);color:light-dark(#0f172a,#e8eef7);font-size:18px}.sbc[hidden],#cert{display:none}
+@media(max-width:700px){.sb>div{padding:4px 12px 0}.sb a.sbh{flex:1 1 100%;min-height:36px;border:0}.sb [role=navigation]{flex:1;justify-content:space-between;gap:0 8px}.sb a{font-size:17px;min-height:44px}}
+@media print{.sb,.sf,.sbc{display:none!important}body.certp{background:#fff!important}body.certp>*:not(#cert){display:none!important}body.certp #cert{display:flex!important;box-sizing:border-box;width:100%;height:100vh;padding:14mm;background:#fff;color:#0f172a;text-align:center;font-size:22px}#cert>div{flex:1;border:3px solid #0f172a;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px}#cert h1{font-size:54px;margin:0 0 18px;color:#0f172a}#cert b{font-size:40px;border-bottom:2px solid #cbd5e1;padding:0 40px 6px}#cert p{margin:6px 0;max-width:none}#cert .d{margin-top:22px}#cert small{font-size:19px;color:#475569}}</style></head><body>
+<!--sb--><div class="sb"><div><a class="sbh" href="/">সহজ এআই</a><div role="navigation" aria-label="সাইটের মেনু"><a href="/#learn" aria-current=true>শিখুন</a><a href="/ai-lab/">ল্যাব</a><a href="/#work">কাজ</a><a href="/data/">ডেটা</a><a href="/#about">পরিচিতি</a><a href="/#contact">যোগাযোগ</a></div></div></div><!--/sb--><header><a class="home" href="https://sohozai.github.io/">সহজ এআই</a><a class="t" href="#start">এক্সেলে অফিসের কাজ</a><div class="bar" role="progressbar" aria-label="শেখার অগ্রগতি" aria-valuemin="0" aria-valuemax="12"><i></i><svg id="wk" viewBox="-30 -135 60 140" aria-hidden="true"></svg></div><span id="pct"></span></header>
+<div class="hero" id="hero"><div>
+<div><h1>এক্সেলে অফিসের কাজ</h1>
+<p>তালিকা মেলাতে তিন দিন, গুনতে আরও এক দিন? এক্সেলে কাজটা মিনিটের।</p><p>বানানো তালিকায় এই পাতার ভেতরেই সূত্র লিখে শেখো। ভুল হলে পাতাটাই বলে দেবে কোথায়।</p>
+<div class="row"><button class="main" id="go"></button></div></div>
+<div class="office"><div class="gm" id="gm"></div></div>
+</div></div>
+<div class="wrap"><nav aria-label="লেসনের তালিকা"><ol id="nav"></ol></nav>
+<main><select id="pick" aria-label="লেসন নির্বাচন করো"></select>
+<section id="start"><h2>কোন কাজটা আটকে আছে?</h2><p>নতুন হলে প্রথমটা থেকে শুরু করো। কাজের তাড়া থাকলে সোজা দরকারি লেসনে যাও। সব নাম আর নম্বর বানানো।</p><div id="les"></div><div class="row"><button id="reset">অগ্রগতি মুছে নতুন করে শুরু</button></div></section>
+</main></div>
+<!--sb--><div class="sbc" id="sbc" role="region" aria-label="সমাপনী পত্র" hidden></div><div class="sf" role="contentinfo"><div><p>শেষ হালনাগাদ: ৩০ ডিসেম্বর ২০২৬</p><button type="button" data-err>ভুল জানান</button></div></div><!--/sb--><script>
+const C0={key:"excel-course-v1",rule:"আগে এটুকু জেনে নাও"};
+const GR=[["শুরুর কাজ",["sum","tidy","num"]],["তালিকা পরিষ্কার আর মেলানো",["clean","dup","match"]],["হিসাব আর শর্ত",["cond","date"]],["প্রতিবেদন",["report","pivot","chart","guard"]]];
+const ST=[
+{id:"sum",t:"প্রথম সূত্র",h:"ক্যালকুলেটর নয়, সূত্র দিয়ে যোগ",w:"একটা সংখ্যা বদলাল, আবার সব যোগ করতে হবে?",out:"নিজে থেকে বদলায় এমন খরচের হিসাব",
+ev:"রিনা প্রশিক্ষণের খরচ ক্যালকুলেটরে যোগ করে এক্সেলে বসিয়েছিলেন। শেষ মুহূর্তে খাবারের দর বদলাল। মোট টাকাটা বদলাতে ভুলে গেলেন, আর ওই কাগজেই স্বাক্ষর হয়ে গেল।",
+say:"যোগফলটা যদি নিজে থেকেই বদলাত!",
+rule:["সূত্র শুরু হয় <code>=</code> দিয়ে। <code>=B2*C2</code> মানে B2 আর C2 ঘরের সংখ্যা গুণ করো।","কলামের নাম অক্ষর, সারির নাম সংখ্যা। B কলামের ২ নম্বর সারির ঘরটার নাম B2।","<code>=SUM(D2:D7)</code> মানে D2 থেকে D7 পর্যন্ত সব যোগ করো।"],
+tt:"নিজে সূত্র লেখো",k:"হিসাব করা সংখ্যা হাতে লিখবে না, সূত্র লিখবে। দর বা পরিমাণ বদলালে মোট টাকা নিজেই বদলাবে।",
+more:[["একই সূত্র নিচের সব ঘরে বসাব কীভাবে?","<p>প্রথম ঘরে সূত্র লেখো। ঘরের নিচের ডান কোণে ছোট একটা চৌকো দাগ আছে, সেটা ধরে নিচে টানো। অথবা দাগটায় দুবার ক্লিক করো। এক্সেল নিজেই D2-কে D3, D4 করে নেয়।</p>"]],
+hw:["নিজের অফিসে করো",["পুরোনো একটা খরচের হিসাব খোলো। মোট টাকার ঘরে ক্লিক করে ওপরের লম্বা ঘরটা দেখো। সেখানে শুধু সংখ্যা থাকলে সূত্র বসাও।","পরিমাণ আর একক দর আলাদা দুই কলামে রাখো।","একটা দর বদলে দেখো, মোট টাকা নিজে বদলায় কি না।"]],
+ai:"আমার এক্সেলে A কলামে খাত, B কলামে পরিমাণ, C কলামে একক দর। ২ থেকে ৭ নম্বর সারিতে হিসাব আছে।\n১. D কলামে প্রতি খাতের টাকার সূত্র দাও।\n২. D8 ঘরে মোট টাকার সূত্র দাও।\n৩. কোন ঘরে কী লিখব আর নিচে কীভাবে টানব, ধাপে ধাপে বলো।",
+q:[["মোট টাকার ঘরে শুধু “১২,৫০০” লেখা। একটা দর বদলালে কী হবে?",["মোট টাকা নিজে বদলাবে","মোট টাকা আগেরটাই থাকবে","এক্সেল সতর্ক করবে"],1,"হাতে লেখা সংখ্যা বদলায় না। সূত্র থাকলে বদলাত।"],["D2 থেকে D7 যোগ করার সূত্র কোনটা?",["=SUM(D2:D7)","SUM D2 D7","=D2-D7"],0,"সামনে = চিহ্ন, আর দুই ঘরের মাঝে কোলন মানে “থেকে পর্যন্ত”।"],["D2 ঘরে =B2*C2 লিখে এক ঘর নিচে টানলে D3 ঘরে কী বসবে?",["=B2*C2","=B3*C3","=B2*C3"],1,"নিচে টানলে সারির নম্বরও এক করে বাড়ে।"]]},
+{id:"tidy",who:"officer",t:"তালিকা সাজানোর নিয়ম",h:"এক সারিতে একজন, এক ঘরে একটা তথ্য",w:"দেখতে সুন্দর তালিকা, অথচ কোনো হিসাবই করা যায় না",out:"হিসাবের উপযোগী তালিকা চেনা",
+ev:"উপজেলা থেকে তালিকা এল। ওপরে বড় করে শিরোনাম, মাঝে মাঝে ফাঁকা সারি, এক ঘরে নাম আর বাবার নাম একসঙ্গে। দেখতে ভালোই। কিন্তু ইউনিয়ন ধরে গুনতে গিয়ে দেখা গেল, গোনার উপায় নেই।",
+say:"তালিকা তো আছে, গুনব কোনটা ধরে?",
+rule:["প্রথম সারিতে কলামের নাম, তার নিচে প্রতি সারিতে একজন।","এক ঘরে একটা তথ্য। নাম, বাবার নাম, ইউনিয়ন, মোবাইল আলাদা আলাদা কলামে।","তালিকার মাঝখানে ফাঁকা সারি, জোড়া লাগানো ঘর (Merge) বা “মোট” লেখা সারি নয়।"],
+tt:"কোনটা ঠিক আছে, কোনটা বদলাবে?",k:"সুন্দর করে সাজাবে ছাপানোর পাতায়। হিসাবের পাতায় থাকবে সোজা তালিকা।",
+more:[["তালিকাটা “টেবিল” বানিয়ে রাখো","<p>তালিকার যেকোনো ঘরে ক্লিক করে <b>Ctrl + T</b> চাপো। এরপর নতুন সারি লিখলে সূত্র নিজে থেকেই বসে, আর ওপরে বাছাই করার তির চিহ্ন আসে।</p>"],["এক ঘরের লেখা দুই কলামে ভাগ করব কীভাবে?","<p>কলামটা নির্বাচন করে <b>Data ▸ Text to Columns</b> খোলো। কমা বা হাইফেন, যেটা দিয়ে আলাদা করা আছে, সেটা দেখিয়ে দাও। আগে ডান পাশে ফাঁকা কলাম রেখো, নইলে পাশের লেখা মুছে যাবে।</p>"]],
+hw:["নিজের অফিসে করো",["ইউনিয়ন থেকে তালিকা চাওয়ার আগে কলামের নাম বসানো একটা খালি ছক পাঠাও। সবাই একই ছকে পাঠাবে।","হাতে থাকা তালিকার জোড়া ঘর খুলে দাও: পুরো তালিকা নির্বাচন করে Merge & Center-এ আবার চাপ।","কলামের নামের সারিটা আটকে রাখো: <b>View ▸ Freeze Top Row</b>।"]],
+ai:"মাঠ থেকে তালিকা আনার জন্য এক্সেলের একটা ছক বানাতে চাই। কাজ: [যেমন প্রতিবন্ধী ভাতার নতুন আবেদন]।\n১. কোন কোন কলাম লাগবে, কোনটায় লেখা আর কোনটায় সংখ্যা থাকবে, টেবিলে দাও।\n২. কোন কলামে নির্দিষ্ট তালিকা থেকে নির্বাচন করতে দেওয়া ভালো, বলো।\n৩. যাঁরা পূরণ করবেন, তাঁদের জন্য পাঁচ লাইনের নির্দেশনা লেখো।",
+q:[["এক ঘরে লেখা “রহিমা খাতুন, স্বামী কাশেম আলী”। কী করবে?",["থাকুক, পড়া তো যায়","দুই কলামে ভাগ করব","রঙ করে রাখব"],1,"এক ঘরে একটা তথ্য থাকলে তবেই খোঁজা, সাজানো বা মেলানো যায়।"],["প্রতি ইউনিয়নের শেষে “মোট” লেখা একটা সারি আছে। সমস্যা কী?",["মোটও একজন মানুষ হিসেবে গোনা হতে পারে","কোনো সমস্যা নেই","ফাইল বড় হয়"],0,"মোট রাখো আলাদা পাতায়। তালিকার ভেতরে থাকলে গোনা আর যোগ দুটোই ভুল হয়।"],["ইউনিয়নের নাম শুধু প্রথম সারিতে লেখা, নিচের ১২ সারি ফাঁকা। এতে কী হয়?",["নিচের ১২ জন কোন ইউনিয়নের, এক্সেল বোঝে না","ফাঁকা ঘর এক্সেল নিজে পূরণ করে","কিছুই হয় না"],0,"মানুষ চোখে দেখে বোঝে। এক্সেল প্রতিটা সারি আলাদা করে পড়ে।"]]},
+{id:"num",who:"citizen",t:"নম্বর ভেঙে যায় কেন?",h:"১৭ সংখ্যার নম্বরের শেষটা শূন্য হয়ে গেল",w:"সামনের শূন্য নেই, শেষের সংখ্যা বদলে গেছে",out:"নম্বর ঠিক রাখার উপায়",
+ev:"কাশেম আলীর জাতীয় পরিচয়পত্রের নম্বর ১৭ সংখ্যার। এক্সেলে লেখার পর দেখা গেল 1.98612E+16। ঘর চওড়া করার পর শেষের দুই সংখ্যা হয়ে গেছে শূন্য। টাকা গেল না।",
+say:"আমার নম্বর তো ঠিকই দিয়েছিলাম।",
+rule:["এক্সেল একটা সংখ্যার প্রথম ১৫টা অঙ্ক মনে রাখে। তার পরের অঙ্কগুলো শূন্য হয়ে যায়।","সংখ্যার সামনের শূন্য এক্সেল ফেলে দেয়। তাই 01712... হয়ে যায় 1712...।","যে নম্বর দিয়ে যোগ-বিয়োগ করবে না, সেটা সংখ্যা নয়, লেখা। ঘরটা আগে Text করে নাও।"],
+tt:"একই নম্বর দুভাবে লিখে দেখো",k:"পরিচয়পত্র, মোবাইল, হিসাব নম্বর আর স্মারক নম্বরের কলাম আগে Text, তারপর লেখা।",
+more:[["নম্বর ভেঙে গেছে, এখন?","<p>হারানো অঙ্ক এক্সেল থেকে আর ফেরে না। আসল কাগজ বা আগের ফাইল থেকে আবার আনতে হবে। তাই ফাইল পেয়েই আগে নম্বরের কলাম দেখো।</p>"],["CSV ফাইল খুললেই নম্বর ভাঙে","<p>CSV ফাইলে দুবার ক্লিক করবে না। খালি এক্সেল খুলে <b>Data ▸ From Text/CSV</b> দিয়ে আনো, নম্বরের কলামের ধরন <b>Text</b> করে দাও।</p>"]],
+hw:["নিজের অফিসে করো",["কলামটা নির্বাচন করো। <b>Home</b>-এর General লেখা ঘর থেকে <b>Text</b> নির্বাচন করো। এরপর নম্বর লেখো বা বসাও।","অন্য জায়গা থেকে কপি করলে <b>Paste Special ▸ Values</b> দিয়ে বসাও।","পাশের কলামে <code>=LEN(B2)</code> লিখে দেখো কত অঙ্ক আছে। পরিচয়পত্রে ১০, ১৩ বা ১৭ ছাড়া অন্য কিছু এলে আলাদা করো।"]],
+ai:"আমার এক্সেলে B কলামে জাতীয় পরিচয়পত্রের নম্বর, Text হিসেবে রাখা। ১০, ১৩ বা ১৭ অঙ্ক হওয়ার কথা।\nC কলামে এমন একটা সূত্র দাও, যাতে অঙ্ক ঠিক থাকলে “ঠিক”, না থাকলে “দেখতে হবে” লেখা আসে। সামনে-পেছনে ফাঁকা থাকলেও যেন কাজ করে।",
+q:[["১৭ অঙ্কের নম্বর সাধারণ ঘরে লিখলে কী হয়?",["ঠিকই থাকে","শেষের দুই অঙ্ক শূন্য হয়ে যায়","লাল হয়ে যায়"],1,"এক্সেল ১৫ অঙ্কের বেশি মনে রাখে না।"],["কোন কলামটা Text করতে হবে?",["ভাতার টাকা","মোবাইল নম্বর","বয়স"],1,"মোবাইল নম্বর যোগ-বিয়োগ হয় না, আর সামনের শূন্যটা থাকতেই হবে।"],["নম্বর ভেঙে যাওয়ার পর কলামটা Text করলে কি পুরোনো অঙ্ক ফিরবে?",["ফিরবে","ফিরবে না"],1,"অঙ্ক একবার হারালে ফাইলে আর থাকে না। আসল কাগজ দেখে লিখতে হয়।"]]},
+{id:"clean",t:"লেখা পরিষ্কার করা",h:"দেখতে এক, অথচ এক্সেল বলে আলাদা",w:"“রহিমা খাতুন” আর “ রহিমা  খাতুন” কি একজন?",out:"বাড়তি ফাঁকা ছাড়া নামের তালিকা",
+ev:"দুই তালিকায় রহিমা খাতুন আছেন। এক্সেল বলছে, মিল নেই। অনেক খুঁজে দেখা গেল, একটা নামের সামনে একটা ফাঁকা ঘর পড়ে আছে। চোখে দেখা যায় না।",
+say:"নামটা তো একই লিখেছি!",
+rule:["<code>=TRIM(A2)</code> সামনে, পেছনে আর মাঝখানের বাড়তি ফাঁকা মুছে দেয়।","<code>=SUBSTITUTE(A2,\"মোঃ\",\"মো.\")</code> এক লেখার বদলে আরেক লেখা বসায়।","পরিষ্কার লেখাটা নতুন কলামে আসে। আসল কলামটা যেমন ছিল তেমনই থাকে।"],
+tt:"নামগুলো পরিষ্কার করো",k:"মেলানোর আগে পরিষ্কার। পাঁচ মিনিটের এই কাজটা বাদ দিলে পরের সব হিসাব ভুল হয়।",
+more:[["TRIM দিয়েও ফাঁকা যাচ্ছে না?","<p>ওয়েবসাইট থেকে কপি করা লেখায় আরেক ধরনের ফাঁকা থাকে। তখন <code>=TRIM(SUBSTITUTE(A2,CHAR(160),\" \"))</code> লেখো।</p>"],["সূত্রের ফল আসল লেখা বানাব কীভাবে?","<p>নতুন কলাম কপি করে সেখানেই <b>Paste Special ▸ Values</b> দাও। এবার সূত্রের জায়গায় লেখাটা বসে যাবে।</p>"]],
+hw:["নিজের অফিসে করো",["ফাইলের একটা কপি রাখো। কাজ করবে কপিতে।","নামের পাশে নতুন কলাম নিয়ে TRIM বসাও, নিচ পর্যন্ত টানো।","ইউনিয়নের নামের বানান এক করো। <b>Ctrl + H</b> চেপে এক বানানের বদলে আরেক বানান বসানো যায়।"]],
+ai:"আমার এক্সেলের A কলামে নাম আছে। কারও নামের আগে “মোছাঃ”, কারও “মোছা:”, কারও “মোসাম্মৎ”। কোথাও বাড়তি ফাঁকা আছে।\nB কলামে একটা সূত্র দাও, যাতে নামের আগের এই অংশগুলো বাদ যায় আর বাড়তি ফাঁকা মুছে যায়। আসল কলামে হাত দেবে না।",
+q:[["TRIM কী করে?",["বানান ঠিক করে","বাড়তি ফাঁকা মোছে","বড় হাতের অক্ষর করে"],1,"TRIM শুধু বাড়তি ফাঁকা সরায়, বানান বোঝে না।"],["পরিষ্কার করা লেখা কোথায় রাখবে?",["আসল কলামের ওপরেই","পাশের নতুন কলামে","আলাদা কাগজে"],1,"আসলটা থাকলে ভুল হলে ফিরে যাওয়া যায়।"],["“পলাশপুর” আর “পলাশ পুর” দুটোই আছে। কী করবে?",["TRIM দেব","Ctrl + H দিয়ে এক বানান করব","দুটোই থাকুক"],1,"মাঝখানে একটা ফাঁকা থাকলে TRIM সেটা রেখে দেয়। বানান এক করতে হয় খুঁজে বদলে।"]]},
+{id:"dup",who:"officer",t:"একই মানুষ দুবার",h:"একই নম্বর দুবার আছে কি না",w:"১০ হাজার নামের মধ্যে কোনটা দুবার?",out:"দুবার থাকা নম্বরের পাশে দাগ",
+ev:"শীতের কম্বলের তালিকায় ৪০০ নাম। বিতরণের দিন কম পড়ল চারটা। পরে জানা গেল, চারজনের নাম দুই ওয়ার্ড থেকে দুবার এসেছে।",
+say:"আগে জানলে চারটা পরিবার খালি হাতে ফিরত না।",
+rule:["<code>=COUNTIF(B$2:B$9,B2)</code> গোনে, B2 ঘরের নম্বরটা পুরো তালিকায় কতবার আছে।","<code>$</code> চিহ্ন মানে নিচে টানলেও এই অংশ নড়বে না।","COUNTIF ১৫ অঙ্কের বেশি দেখে না। ১৭ অঙ্কের দুটো আলাদা নম্বরকেও এক ধরে নিতে পারে।"],
+tt:"দুবার থাকা নম্বর ধরো",k:"দাগ দেখলেই মুছবে না। আগে দেখো, সত্যিই একজন, নাকি নম্বর লিখতে ভুল হয়েছে।",
+more:[["রঙ দিয়ে দেখতে চাইলে","<p>কলামটা নির্বাচন করে <b>Home ▸ Conditional Formatting ▸ Highlight Cells Rules ▸ Duplicate Values</b>। এটাও ১৭ অঙ্কের নম্বরে ভুল করতে পারে, তখন নিচের সূত্রটাই ভরসা: <code>=SUMPRODUCT(--(B$2:B$9=B2))</code></p>"],["Remove Duplicates বোতামটা চাপব?","<p>ওটা প্রথমটা রেখে বাকিগুলো একবারে মুছে দেয়, কোনগুলো মুছল তা আলাদা করে দেখায় না। আগে সূত্র দিয়ে দেখো, তারপর ফাইলের কপিতে চাপো।</p>"]],
+hw:["নিজের অফিসে করো",["তালিকায় নম্বরের পাশে একটা কলাম নাও, নাম দাও “কতবার”।","সূত্র বসাও, নিচে টানো। তারপর ওই কলামে ২ বা তার বেশি বাছাই করো।","দুবার থাকা প্রতিটা নাম কাগজের সঙ্গে মেলাও।"]],
+ai:"আমার এক্সেলে B কলামে ১৭ অঙ্কের পরিচয়পত্র নম্বর, Text হিসেবে রাখা, ২ থেকে ৪০১ নম্বর সারি।\n১. C কলামে নম্বরটা কতবার আছে গোনার সূত্র দাও। COUNTIF ১৫ অঙ্কের পর ভুল করে, সেটা মাথায় রেখে লেখো।\n২. প্রথমবার আসা আর পরে আবার আসা, এ দুটো আলাদা করে দেখানোর উপায় বলো।",
+q:[["COUNTIF-এর ফল ১ এলে মানে কী?",["নম্বরটা একবারই আছে","একবার বেশি আছে","ভুল আছে"],0,"নিজেকেসহ গোনে। তাই ১ মানে আর কোথাও নেই।"],["সূত্রে $ না দিয়ে নিচে টানলে কী হয়?",["কিছুই হয় না","খোঁজার জায়গাটাও নিচে সরে যায়","ফল দ্রুত আসে"],1,"তখন ওপরের নামগুলো আর গোনায় আসে না।"],["দুই সারিতে একই নম্বর, নাম আলাদা। কী করবে?",["একটা মুছে দেব","কাগজ মিলিয়ে দেখব নম্বরটা কার","দুজনকেই বাদ দেব"],1,"নম্বর লেখার ভুলও হতে পারে। না দেখে কাউকে বাদ দেওয়া যায় না।"]]},
+{id:"match",t:"দুই তালিকা মেলানো",h:"এই তালিকার মানুষ ওই তালিকায় আছেন কি?",w:"কার হিসাব নম্বর এসেছে, কার আসেনি",out:"এক তালিকার তথ্য আরেক তালিকায়",
+ev:"একটা ফাইলে ভাতাভোগীর নাম আর নম্বর। আরেকটা ফাইলে নম্বর আর ব্যাংক হিসাব। রিনা দুটো পাশাপাশি খুলে একজন একজন করে মেলাচ্ছেন। তিন দিনে হয়েছে দুইশ জন।",
+say:"এভাবে চললে মাস ফুরিয়ে যাবে।",
+rule:["<code>=VLOOKUP(B2,F$2:G$7,2,FALSE)</code> মানে: B2-এর নম্বরটা ডান দিকের তালিকার প্রথম কলামে খোঁজো, পেলে ২ নম্বর কলামের লেখাটা আনো।","শেষের <code>FALSE</code> মানে হুবহু মিল চাই। এটা বাদ দিলে ভুল মানুষের তথ্য চলে আসতে পারে।","না পেলে আসে <code>#N/A</code>। <code>IFERROR</code> দিয়ে সেখানে নিজের কথা বসানো যায়।"],
+tt:"হিসাব নম্বর এনে বসাও",k:"মেলাবে নম্বর ধরে, নাম ধরে নয়। আর দুই তালিকার নম্বরই Text হতে হবে।",
+more:[["নতুন এক্সেলে আরও সহজ","<p>Microsoft 365 আর Excel 2021 থেকে <code>=XLOOKUP(B2,F$2:F$7,G$2:G$7,\"পাওয়া যায়নি\")</code> চলে। কী খুঁজব, কোথায় খুঁজব, কী আনব, না পেলে কী লিখব, পরপর চারটা কথা।</p>"],["সূত্র ছাড়াই মেলাতে চাইলে","<p><a href=\"https://github.com/SohozAI/auto-vlookup\">অটো ভি-লুকআপ</a> নামে একটা ফ্রি টুল আছে। দুই থেকে আটটা ফাইল দাও, কার নাম সব ফাইলে আছে আর কার নেই, আলাদা করে দেয়। ইন্টারনেট ছাড়াই চলে, তালিকা কম্পিউটারের বাইরে যায় না।</p>"]],
+hw:["নিজের অফিসে করো",["দুই ফাইলের তালিকা একই ফাইলের দুই পাতায় আনো।","নম্বরের কলাম দুটোই Text কি না দেখো, TRIM করো।","সূত্র বসাও। “পাওয়া যায়নি” লেখা সারিগুলো আলাদা করে সংশ্লিষ্ট ইউনিয়নে পাঠাও।"]],
+ai:"আমার এক্সেল ফাইলে দুটো পাতা। “ভাতাভোগী” পাতায় A কলামে নাম, B কলামে নম্বর। “ব্যাংক” পাতায় A কলামে নম্বর, B কলামে হিসাব নম্বর। নম্বরগুলো Text।\n“ভাতাভোগী” পাতার C কলামে হিসাব নম্বর আনার সূত্র দাও। না পেলে যেন “পাওয়া যায়নি” লেখা আসে। VLOOKUP আর XLOOKUP, দুভাবেই দাও।",
+q:[["VLOOKUP-এর শেষে FALSE দিতে হয় কেন?",["হুবহু মিল চাই বলে","তাড়াতাড়ি হয় বলে","না দিলেও চলে"],0,"না দিলে কাছাকাছি নম্বর পেয়েও একটা ফল বসিয়ে দিতে পারে।"],["#N/A মানে কী?",["সূত্র ভুল","ওই তালিকায় পাওয়া যায়নি","ফাইল নষ্ট"],1,"তালিকায় না থাকলে এটাই আসে। এই মানুষগুলোকেই আলাদা করে দেখতে হয়।"],["নম্বর চোখে একই, তবু মেলে না। আগে কী দেখবে?",["দুই দিকেই Text কি না, বাড়তি ফাঁকা আছে কি না","কম্পিউটার বন্ধ করে খুলব","নাম ধরে মেলাব"],0,"এক দিকে সংখ্যা আর আরেক দিকে লেখা থাকলে এক্সেল দুটোকে আলাদা ধরে।"]]},
+{id:"cond",who:"officer",t:"শর্ত দিয়ে লেখা",h:"কার বাড়ি আগে যেতে হবে?",w:"কিস্তি বাকি আছে অনেকের, আগে যাব কার কাছে",out:"“আগে যাও” লেখা তালিকা",
+ev:"ক্ষুদ্রঋণের কর্মদলে আটজন। কারও এক কিস্তি বাকি, কারও চার। মাঠকর্মীর হাতে সময় আছে দুই দিন। তালিকা দেখে প্রতিবার মাথায় হিসাব করতে হচ্ছে।",
+say:"কার কাছে আগে যাব, তালিকাটাই যদি বলে দিত!",
+rule:["<code>=IF(শর্ত,\"ঠিক হলে এই লেখা\",\"না হলে এই লেখা\")</code>","দুটো শর্ত একসঙ্গে লাগলে <code>AND</code>, যেকোনো একটা হলেই চললে <code>OR</code>।","সূত্রের ভেতরের লেখা সব সময় <code>\" \"</code> চিহ্নের মধ্যে থাকে, সংখ্যা থাকে না।"],
+tt:"শর্ত লিখে তালিকা ভাগ করো",k:"শর্তটা আগে মুখে বলো: “দুই বা তার বেশি কিস্তি বাকি থাকলে”। তারপর সেটাই সূত্রে লেখো।",
+more:[["শুধু “আগে যাও” লেখাগুলো দেখব কীভাবে?","<p>কলামের নামের সারিতে ক্লিক করে <b>Ctrl + Shift + L</b> চাপো। তির চিহ্ন এলে সেখান থেকে “আগে যাও” নির্বাচন করো। বাকি সারি মোছে না, শুধু লুকিয়ে থাকে।</p>"]],
+hw:["নিজের অফিসে করো",["নিজের তালিকার একটা শর্ত কাগজে এক লাইনে লেখো।","সীমার সংখ্যাটা (যেমন ২) আলাদা একটা ঘরে রাখো। সীমা বদলালে সূত্রে হাত দিতে হবে না।","ফল দেখে দু-তিনটা সারি হাতে মিলিয়ে নাও।"]],
+ai:"এক্সেলে C কলামে কত কিস্তি বাকি, D কলামে শেষ কবে কিস্তি দিয়েছেন তার পর কত দিন গেছে।\nE কলামে এমন সূত্র দাও: ২ বা তার বেশি কিস্তি বাকি আর ৬০ দিনের বেশি হলে “আগে যাও”, শুধু ২ বা তার বেশি কিস্তি বাকি হলে “ফোন করো”, বাকিদের জন্য “ঠিক আছে”।",
+q:[["“দুই বা তার বেশি” সূত্রে কীভাবে লেখে?",[">2",">=2","=2"],1,">2 লিখলে ঠিক ২ কিস্তি বাকি যাঁর, তিনি বাদ পড়ে যান।"],["দুটো শর্তই মিলতে হবে। কোনটা লাগবে?",["AND","OR"],0,"AND মানে দুটোই, OR মানে যেকোনো একটা।"],["=IF(C2>=2,আগে যাও,ঠিক আছে) লিখলে ভুল আসে কেন?",["C2 ভুল","লেখার দুপাশে \" \" নেই","কমা বেশি"],1,"সূত্রের ভেতরের লেখা উদ্ধৃতি চিহ্নের মধ্যে রাখতে হয়।"]]},
+{id:"date",t:"তারিখের হিসাব",h:"আবেদনটা কত দিন পড়ে আছে?",w:"কোন আবেদন ৩০ দিন পেরিয়েছে",out:"দেরি হওয়া আবেদনের তালিকা",
+ev:"সেবা নিতে আসা একজন জানতে চাইলেন, তাঁর আবেদনের কী হলো। খাতায় জমার তারিখ আছে। কিন্তু কোনটা কত দিন ধরে পড়ে আছে, কেউ বলতে পারলেন না।",
+say:"কত দিন হলো, সেটাও কি জানা যাবে না?",
+rule:["এক্সেল তারিখকে সংখ্যা হিসেবে রাখে। তাই এক তারিখ থেকে আরেক তারিখ বিয়োগ করলে দিন পাওয়া যায়।","<code>=TODAY()</code> লিখলে সব সময় আজকের তারিখ আসে।","<code>=DATEDIF(B2,TODAY(),\"Y\")</code> জন্মতারিখ থেকে পূর্ণ বছরে বয়স বের করে।"],
+tt:"কত দিন হলো, বের করো",k:"“২০২৬” বা “ডিসেম্বরের শেষ” তারিখ নয়, লেখা। পুরো তারিখ এক ধরনে লিখলে তবেই হিসাব হয়।",
+more:[["তারিখটা তারিখ, নাকি লেখা?","<p>ঘর চওড়া করে দেখো। তারিখ ডান দিকে ঘেঁষে থাকে, লেখা থাকে বাঁ দিকে। সন্দেহ হলে পাশে <code>=ISNUMBER(B2)</code> লেখো। TRUE এলে ওটা সত্যিই তারিখ।</p>"],["শুধু কর্মদিবস গুনতে চাইলে","<p><code>=NETWORKDAYS.INTL(B2,C2,7)</code> শুক্র ও শনিবার বাদ দিয়ে গোনে। ৭ মানে শুক্র-শনি ছুটি। প্রথম আর শেষ দিন দুটোই ধরা হয়।</p>"],["দিন আর মাস উল্টে যায়","<p>০৫/১২ কোনো কম্পিউটারে ৫ ডিসেম্বর, কোনোটায় ১২ মে। মাস অক্ষরে লেখো, যেমন 05-Dec-2026।</p>"]],
+hw:["নিজের অফিসে করো",["আবেদনের রেজিস্টারে জমার তারিখ আর নিষ্পত্তির তারিখ, দুটো কলাম রাখো।","যেটার নিষ্পত্তির তারিখ ফাঁকা, তার পাশে কত দিন হলো বের করো।","সোমবার সকালে সবচেয়ে পুরোনো পাঁচটা আবেদন নিয়ে বসো।"]],
+ai:"আমার এক্সেলে B কলামে আবেদন জমার তারিখ, C কলামে নিষ্পত্তির তারিখ। নিষ্পত্তি না হলে C ফাঁকা।\nD কলামে সূত্র দাও: নিষ্পত্তি হয়ে থাকলে কত দিন লেগেছে, না হয়ে থাকলে আজ পর্যন্ত কত দিন হলো। E কলামে ৩০ দিন পেরোলে “দেরি” লেখা আসবে।",
+q:[["জমার তারিখ B2, আজকের তারিখ F2। কত দিন হলো?",["=F2-B2","=B2+F2","=F2/B2"],0,"পরের তারিখ থেকে আগের তারিখ বিয়োগ।"],["কোনটা দিয়ে হিসাব হবে না?",["05-Dec-2026","ডিসেম্বরের শুরুতে","2026-12-05"],1,"এক্সেল এটাকে তারিখ বলে চেনে না।"],["F$2 লেখা হলো কেন?",["দেখতে ভালো লাগে","নিচে টানলেও যেন F2-ই থাকে","তারিখ বলে"],1,"আজকের তারিখ একটাই ঘরে আছে, সেটা নড়লে চলবে না।"]]},
+{id:"report",who:"officer",t:"মাসিক প্রতিবেদন",h:"ইউনিয়ন ধরে কত আবেদন, কত টাকা",w:"মাস শেষে আবার গুনতে বসা",out:"নিজে গোনে এমন মাসিক প্রতিবেদন",
+ev:"মাসের শেষ দিন। প্রতিবেদন চাই কোন ইউনিয়নে কতজন, কত টাকা। রিনা ছাপানো তালিকায় টালি দাগ দিয়ে গুনছেন। দুবার গুনে দুরকম ফল এসেছে।",
+say:"তৃতীয়বার গুনলে কি আরেক রকম আসবে?",
+rule:["<code>=COUNTIF(A$2:A$11,E2)</code> গোনে, E2-এর ইউনিয়নটা কতবার আছে।","<code>=SUMIF(A$2:A$11,E2,C$2:C$11)</code> ওই ইউনিয়নের টাকা যোগ করে।","দুটো শর্ত লাগলে <code>COUNTIFS</code> আর <code>SUMIFS</code>।"],
+tt:"প্রতিবেদনটা নিজে বানাও",k:"তালিকা এক পাতায়, প্রতিবেদন আরেক পাতায়। পরের মাসে শুধু তালিকা বদলাও, প্রতিবেদন নিজেই বদলাবে।",
+more:[["গোনা ঠিক হলো কি না, বুঝব কীভাবে?","<p>প্রতিবেদনের মোট আর তালিকার মোট পাশাপাশি রাখো। না মিললে বুঝবে কোথাও ইউনিয়নের বানান আলাদা, তাই কেউ গোনার বাইরে পড়ে গেছেন।</p>"]],
+hw:["নিজের অফিসে করো",["প্রতি মাসে যে প্রতিবেদন দাও, তার ছকটা একটা পাতায় বসাও।","সূত্রগুলো তালিকার পাতার সঙ্গে জুড়ে দাও।","নিচে একটা ঘরে মিলিয়ে দেখার হিসাব রাখো: তালিকার মোট থেকে প্রতিবেদনের মোট বিয়োগ, ফল ০ হতে হবে।"]],
+ai:"আমার এক্সেলের “তালিকা” পাতায় A কলামে ইউনিয়ন, B কলামে ভাতার ধরন, C কলামে টাকা, D কলামে মাস।\n“প্রতিবেদন” পাতায় বাঁ দিকে ইউনিয়নের নাম, ওপরে ভাতার ধরন। মাঝের ঘরগুলোতে নির্দিষ্ট মাসের সংখ্যা আর টাকা আনার সূত্র দাও। মাসটা B1 ঘরে লেখা থাকবে। শেষে মোট মেলানোর সূত্রও দাও।",
+q:[["ইউনিয়ন আর ভাতার ধরন, দুটো শর্ত ধরে গুনতে কোনটা লাগবে?",["COUNTIF","COUNTIFS","SUM"],1,"শেষের S মানে একাধিক শর্ত।"],["তালিকায় ১০ জন, প্রতিবেদনের যোগফল ৯। কী হয়েছে?",["এক্সেল ভুল করেছে","একজনের ইউনিয়নের বানান আলাদা হতে পারে","ঠিকই আছে"],1,"বানান না মিললে সেই সারি কোনো ঘরেই গোনা হয় না।"],["পরের মাসে কী করতে হবে?",["সব সূত্র আবার লেখা","তালিকাটা বদলানো","হাতে গোনা"],1,"সূত্র একবার ঠিক হলে প্রতি মাসে শুধু তালিকা বদলালেই চলে।"]]},
+{id:"pivot",t:"পিভট টেবিল",h:"সূত্র ছাড়াই পুরো প্রতিবেদন",w:"একবার ইউনিয়ন ধরে, একবার মাস ধরে দেখাতে হবে",out:"মিনিটে মিনিটে নতুন প্রতিবেদন",
+ev:"প্রতিবেদন ইউনিয়ন ধরে বানানো হলো। সভায় একজন বললেন, “ভাতার ধরন ধরে দেখান।” আরেকজন বললেন, “মাস ধরে।” প্রতিবার নতুন করে বানাতে গেলে সভা শেষ হয়ে যাবে।",
+say:"একই তালিকা, কতভাবে যে দেখতে চান!",
+rule:["পিভট টেবিল একটা তালিকাকে যেভাবে চাও সেভাবে গুনে বা যোগ করে দেখায়।","<b>Rows</b> মানে বাঁ দিকে কী থাকবে, <b>Columns</b> মানে ওপরে কী থাকবে, <b>Values</b> মানে কী গুনব বা যোগ করব।","তালিকা বদলালে পিভট নিজে বদলায় না। ডান ক্লিক করে <b>Refresh</b> দিতে হয়।"],
+tt:"ঘরগুলো বদলে দেখো",k:"আগে প্রশ্নটা ঠিক করো: “কোন ইউনিয়নে কোন ভাতা কতজন?” বাঁ দিকে ইউনিয়ন, ওপরে ভাতা, মাঝখানে সংখ্যা।",
+more:[["এক্সেলে কোথায় পাব?","<p>তালিকার যেকোনো ঘরে ক্লিক করে <b>Insert ▸ PivotTable ▸ OK</b>। ডান দিকে কলামের নামগুলো আসবে। নাম ধরে টেনে Rows, Columns আর Values ঘরে ছেড়ে দাও।</p>"],["সংখ্যার ওপর দুবার ক্লিক করলে","<p>ওই সংখ্যার পেছনের মানুষগুলোর তালিকা নতুন পাতায় খুলে যায়। সভায় “এই তিনজন কারা?” প্রশ্নের উত্তর এভাবেই দেওয়া যায়। তবে পিভটসহ ফাইল বাইরে পাঠালে পুরো তালিকাও সঙ্গে যায়, সেটা মনে রেখো।</p>"]],
+hw:["নিজের অফিসে করো",["এই মাসের তালিকাটা খোলো, প্রতিটা কলামের নাম আছে কি না দেখো।","Insert ▸ PivotTable দিয়ে ইউনিয়ন আর ভাতার ধরন ধরে একটা টেবিল বানাও।","বাইরে পাঠাতে হলে টেবিলটা কপি করে Paste Special ▸ Values দিয়ে নতুন ফাইলে নাও।"]],
+ai:"আমার তালিকায় কলাম: ইউনিয়ন, ভাতার ধরন, মাস, টাকা। সভায় তিনটা প্রশ্নের উত্তর লাগবে: [প্রশ্ন ১], [প্রশ্ন ২], [প্রশ্ন ৩]।\nপ্রতিটা প্রশ্নের জন্য বলো, পিভট টেবিলের Rows, Columns আর Values-এ কোন কলাম বসবে, আর Values-এ Count না Sum।",
+q:[["“কোন ইউনিয়নে কত টাকা গেছে?” Values-এ কী থাকবে?",["টাকা, Sum","নাম, Count","ইউনিয়ন, Count"],0,"টাকা যোগ করতে হবে, তাই Sum।"],["তালিকায় নতুন পাঁচজন যোগ হলো, পিভটে আসছে না। কী করবে?",["নতুন করে বানাব","Refresh দেব","ফাইল বন্ধ করব"],1,"পিভট নিজে থেকে নতুন তথ্য নেয় না। Refresh দিতে হয়। তালিকাটা টেবিল (Ctrl + T) করা না থাকলে নতুন সারি বাইরে থেকে যেতে পারে।"],["পিভটসহ ফাইল বাইরের দপ্তরে পাঠাবে?",["হ্যাঁ, টেবিলটাই তো দেখা যায়","না, পেছনের তালিকাও চলে যায়"],1,"শুধু ফলটুকু Values হিসেবে নতুন ফাইলে নিয়ে পাঠাও।"]]},
+{id:"chart",who:"officer",t:"চার্ট আর ছাপা",h:"কোন কথায় কোন ছবি",w:"আট রঙের গোল ছবি, কেউ কিছু বুঝল না",out:"এক নজরে বোঝা যায় এমন চার্ট",
+ev:"মাসিক সভার স্লাইডে ১২ ইউনিয়নের একটা গোল চার্ট। ১২টা রঙ, ছোট ছোট টুকরা। পরিচালক জিজ্ঞেস করলেন, “সবচেয়ে কম কোন ইউনিয়নে?” কেউ বলতে পারলেন না।",
+say:"ছবিটা সুন্দর। কিন্তু কথাটা কী?",
+rule:["কোনটা বেশি, কোনটা কম দেখাতে বার চার্ট। বেশি থেকে কম সাজিয়ে নাও।","সময়ের সঙ্গে বাড়ল না কমল দেখাতে লাইন চার্ট।","কাউকে সঠিক সংখ্যা জানাতে হলে চার্ট নয়, ছোট টেবিল।"],
+tt:"কোন কথার জন্য কী নেবে?",k:"চার্টের শিরোনামে মূল কথাটা লেখো। “ইউনিয়নভিত্তিক আবেদন” নয়, “সবচেয়ে কম আবেদন চরপাড়ায়”।",
+more:[["চার্ট বানাতে তিন ক্লিক","<p>নাম আর সংখ্যার দুটো কলাম নির্বাচন করো। <b>Insert ▸ Recommended Charts</b> থেকে Clustered Bar নাও। শিরোনামে ক্লিক করে মূল কথাটা লেখো।</p>"],["এক পাতায় ছাপা","<p><b>Page Layout ▸ Orientation ▸ Landscape</b>, তারপর <b>Width: 1 page</b>। তালিকা কয়েক পাতার হলে <b>Print Titles ▸ Rows to repeat at top</b> ঘরে <code>$1:$1</code> দাও, সব পাতায় কলামের নাম আসবে। ছাপার আগে <b>Ctrl + P</b> চেপে দেখে নাও।</p>"]],
+hw:["নিজের অফিসে করো",["গত মাসের একটা চার্ট খোলো। পাশের জনকে পাঁচ সেকেন্ড দেখিয়ে জিজ্ঞেস করো, কী বুঝলেন।","না বুঝলে বার চার্ট করো, বেশি থেকে কম সাজাও, বাড়তি রঙ বাদ দাও।","ছাপার আগে পাতার নিচে তারিখ আর পৃষ্ঠা নম্বর দাও: Insert ▸ Header & Footer।"]],
+ai:"আমার কাছে এই তথ্য আছে: [ইউনিয়ন আর আবেদনের সংখ্যা এখানে বসাও]।\n১. সভায় একটাই চার্ট দেখাতে পারব। কোন ধরনের চার্ট নেব, কেন?\n২. চার্টের শিরোনামে মূল কথাটা এক লাইনে লেখো। তথ্যে যা নেই, তা লিখবে না।",
+q:[["১২ ইউনিয়নের মধ্যে কোথায় সবচেয়ে কম আবেদন, কোন চার্ট?",["গোল চার্ট","বার চার্ট, সাজানো","লাইন চার্ট"],1,"পাশাপাশি লম্বা দাগ তুলনা করা সবচেয়ে সহজ।"],["কয়েক পাতার তালিকায় প্রতি পাতায় কলামের নাম চাও। কী করবে?",["প্রতি পাতায় হাতে লিখব","Print Titles-এ প্রথম সারি দেব","ছোট করে ছাপব"],1,"একবার ঠিক করে দিলে সব পাতায় আসে।"],["কোন শিরোনামটা ভালো?",["ইউনিয়নভিত্তিক তথ্য","চরপাড়ায় আবেদন সবচেয়ে কম, ১৪টা"],1,"শিরোনাম পড়েই যেন মূল কথা বোঝা যায়।"]]},
+{id:"guard",t:"ভুল ধরা, ফাইল বাঁচানো",h:"#REF! এল কেন, আর ফাইলটা বাঁচবে কীভাবে",w:"সূত্রের ঘরে কেউ ভুল করে সংখ্যা লিখে ফেলেছে",out:"সুরক্ষিত, ভুল কম হয় এমন ফাইল",
+ev:"পাঁচজন একই ফাইলে কাজ করেন। কেউ একটা কলাম মুছে দিয়েছেন। এখন প্রতিবেদনের সব ঘরে লেখা #REF!। আগের ফাইলটার কপিও কারও কাছে নেই।",
+say:"গতকালও তো ঠিক ছিল!",
+rule:["ভুলের লেখাটা একটা খবর। কোথায় সমস্যা, সেটাই বলে দেয়।","নির্দিষ্ট তালিকা থেকে নির্বাচন করতে দিলে বানান ভুল হয় না: <b>Data ▸ Data Validation ▸ List</b>।","<b>Review ▸ Protect Sheet</b> দিলে সূত্রের ঘরে কেউ ভুল করে লিখতে পারে না।"],
+tt:"কোন লেখা মানে কী?",k:"কাজ শুরুর আগে তারিখ দিয়ে একটা কপি রাখো। ফাইল নষ্ট হলে এক দিনের কাজ যাবে, এক বছরের নয়।",
+more:[["শুধু কিছু ঘরে লিখতে দেব, বাকিটা বন্ধ","<p>যেসব ঘরে লেখা যাবে, সেগুলো নির্বাচন করে <b>Ctrl + 1 ▸ Protection</b> থেকে <b>Locked</b>-এর টিক তুলে দাও। এরপর Protect Sheet দাও।</p>"],["তালিকায় মানুষের নাম-নম্বর আছে","<p>Protect Sheet ভুল ঠেকায়, চোর ঠেকায় না। ফাইল খোলার পাসওয়ার্ড দিতে <b>File ▸ Info ▸ Protect Workbook ▸ Encrypt with Password</b>। পাসওয়ার্ড ভুলে গেলে ফাইল আর খোলা যায় না, আর পাসওয়ার্ড কখনো একই মেইলে পাঠাবে না।</p>"]],
+hw:["নিজের অফিসে করো",["ফাইলের নাম দাও এভাবে: <code>bhata-talika-2026-12-30.xlsx</code>। “final”, “final2” নয়।","ইউনিয়ন আর ভাতার ধরনের কলামে নির্বাচন করার তালিকা বসাও।","সপ্তাহে একবার ফাইলের কপি আলাদা পেনড্রাইভ বা অফিসের সার্ভারে রাখো।"]],
+ai:"আমার এক্সেলের সূত্রে ভুল আসছে।\nসূত্র: [সূত্রটা এখানে বসাও]\nভুলের লেখা: [যেমন #REF!]\nকোন কলামে কী আছে: [কলামের নামগুলো লেখো, কারও তথ্য দেবে না]\nভুলটা কেন আসছে, সহজ করে বলো। ঠিক করা সূত্রটা দাও। আবার যেন না হয়, কী করব বলো।",
+q:[["ঘরে ###### দেখা যাচ্ছে। কী হয়েছে?",["ফাইল নষ্ট","ঘরটা সরু, সংখ্যা ধরছে না","ভাইরাস"],1,"কলামটা চওড়া করলেই লেখা দেখা যায়।"],["ইউনিয়নের নাম সবাই এক বানানে লিখবে, কীভাবে?",["সবাইকে বলে দেব","নির্বাচন করার তালিকা দেব","পরে ঠিক করব"],1,"লিখতে না দিয়ে নির্বাচন করতে দিলে বানান আলাদা হওয়ার সুযোগ থাকে না।"],["Protect Sheet দিলে কি ফাইলটা চুরি থেকে নিরাপদ?",["হ্যাঁ","না, ওটা শুধু ভুল করে বদলানো ঠেকায়"],1,"গোপন তালিকার জন্য ফাইল খোলার পাসওয়ার্ড লাগে।"]]}
+];
+
+{
+const LOOK={rina:{s:"#0f8a7a",p:"#0b5f55",h:"#241a16",f:1},officer:{s:"#24508f",p:"#2b3340",h:"#241a16",g:1},guard:{s:"#3f5f3a",p:"#2f3b2c",h:"#241a16",cap:"#22351f"},thief:{s:"#2b2b33",p:"#1c1c22",h:"#111",mask:1},citizen:{s:"#f0ead8",p:"#7b6a52",h:"#d9d9d9",beard:1},vendor:{s:"#fff",p:"#3b3f52",h:"#241a16",tie:1},tester:{s:"#d9772b",p:"#2b3340",h:"#241a16",g:1}};
+const person=k=>{const o=LOOK[k],leg=(c,x)=>`<g class="leg ${c}" style="transform-origin:${x}px -46px"><rect x="${x-5.5}" y="-48" width="11" height="44" rx="4" fill="${o.p}"/><path d="M${x-6} -6h13q6 0 6 6h-19z" fill="#17181c"/></g>`,arm=(c,x)=>`<g class="arm ${c}" style="transform-origin:${x}px -82px"><rect x="${x-4.5}" y="-86" width="9" height="36" rx="4.5" fill="${o.s}" stroke="#0003"/><circle cx="${x}" cy="-48" r="5.5" fill="#c58a5c"/></g>`;
+return `<g class="fig"><ellipse rx="20" ry="4" fill="#0003"/>${arm("b",14)}${leg("a",-6)}${leg("b",6)}<path d="M-17-50v-30q0-10 17-10t17 10v30z" fill="${o.s}"/>${o.f?`<path d="M-17-54h34l5 28h-44z" fill="${o.s}"/><path d="M-14-88q14 14 28 0l-4 34h-9z" fill="#f2b84b"/>`:""}${o.tie?`<path d="M-3-88h6l2 26-5 6-5-6z" fill="#c8301c"/>`:""}<rect x="-5" y="-96" width="10" height="10" fill="#b67c50"/>${o.f?`<path d="M-19-108q0-22 19-22t19 22v18h-38z" fill="${o.h}"/>`:""}<circle cy="-109" r="16.5" fill="#c58a5c"/><path d="M-17-109q0-20 17-20t17 20q-6-10-17-10t-17 10z" fill="${o.h}"/>${o.cap?`<path d="M-18-114q2-17 18-17t18 17h8v4h-44z" fill="${o.cap}"/>`:""}${o.mask?`<path d="M-17-114h34v10h-34z" fill="#111"/>`:""}<g class="eye"><circle cx="1" cy="-109" r="${o.mask?3:2.2}" fill="${o.mask?"#fff":"#1b1512"}"/><circle cx="10" cy="-109" r="${o.mask?3:2.2}" fill="${o.mask?"#fff":"#1b1512"}"/></g>${o.g?`<path d="M-4-109a5 5 0 1010 0 5 5 0 10-10 0M6-109h2" fill="none" stroke="#1b1512" stroke-width="1.6"/>`:""}${o.beard?`<path d="M-9-103q8 6 20-1 1 16-9 17-9-2-11-16z" fill="#eee"/>`:`<path class="mouth" d="M1-101q5 4 9 0" fill="none" stroke="#7a3b26" stroke-width="2" stroke-linecap="round"/>`}${arm("a",-14)}</g>`};
+
+const $=i=>document.getElementById(i),bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]),en=s=>String(s).replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)),big=n=>bn(Math.round(n).toLocaleString("en-IN")),esc=s=>String(s).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
+const dl=(name,blob)=>{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+const cols=l=>(l.includes("\t")?l.split("\t"):l.split(/[,;]/)).map(x=>x.trim());
+const lines=t=>t.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+/* ---------- ছোট এক্সেল লেখক: ঘর = লেখা | সংখ্যা | {f:সূত্র,v:মান} | {b:শিরোনাম} ---------- */
+const CRC=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^n>>>1:n>>>1;return n>>>0}),crc=b=>{let c=-1;for(const x of b)c=CRC[(c^x)&255]^c>>>8;return(c^-1)>>>0};
+const zip=files=>{const e=new TextEncoder,P=[],C=[];let at=0;const W=(a)=>{const u=new Uint8Array(a.reduce((s,x)=>s+x[1],0)),d=new DataView(u.buffer);let o=0;for(const[v,n]of a){n==2?d.setUint16(o,v,1):d.setUint32(o,v,1);o+=n}return u};
+for(const[n,t]of files){const N=e.encode(n),D=e.encode(t),c=crc(D),h=[[20,2],[2048,2],[0,2],[0,2],[0x5C21,2],[c,4],[D.length,4],[D.length,4],[N.length,2],[0,2]];P.push(W([[0x04034b50,4],...h]),N,D);C.push(W([[0x02014b50,4],[20,2],...h,[0,2],[0,2],[0,2],[0,4],[at,4]]),N);at+=30+N.length+D.length}
+const s=C.reduce((a,x)=>a+x.length,0);return new Blob([...P,...C,W([[0x06054b50,4],[0,2],[0,2],[files.length,2],[files.length,2],[s,4],[at,4],[0,2]])],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})};
+const CN=i=>(i>25?String.fromCharCode(64+(i/26|0)):"")+String.fromCharCode(65+i%26);
+const xt=s=>String(s).replace(/ড়/g,"\u09dc").replace(/ঢ়/g,"\u09dd").replace(/য়/g,"\u09df").replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const xlsx=(sheets)=>{const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',M="http://schemas.openxmlformats.org/",R=M+"officeDocument/2006/relationships",S=M+"spreadsheetml/2006/main";
+const cell=(c,r,i)=>{const a=CN(i)+(r+1);if(c==null||c==="")return`<c r="${a}" s="1"/>`;if(c.d!=null)return`<c r="${a}" s="5"><v>${c.d}</v></c>`;if(typeof c=="number")return`<c r="${a}" s="1"><v>${c}</v></c>`;if(c.f)return`<c r="${a}" s="${c.p?3:1}"${typeof c.v=="string"?' t="str"':""}><f>${xt(c.f)}</f><v>${xt(c.v)}</v></c>`;const b=typeof c=="object";return`<c r="${a}" s="${b?(c.t?4:2):1}" t="inlineStr"><is><t xml:space="preserve">${xt(b?c.b:c)}</t></is></c>`};
+const f=[["[Content_Types].xml",H+`<Types xmlns="${M}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}</Types>`],
+["_rels/.rels",H+`<Relationships xmlns="${M}package/2006/relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+["xl/workbook.xml",H+`<workbook xmlns="${S}" xmlns:r="${R}"><sheets>${sheets.map((s,i)=>`<sheet name="${xt(s.n)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join("")}</sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`],
+["xl/_rels/workbook.xml.rels",H+`<Relationships xmlns="${M}package/2006/relationships">${sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="${R}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join("")}<Relationship Id="rId99" Type="${R}/styles" Target="styles.xml"/></Relationships>`],
+["xl/styles.xml",H+`<styleSheet xmlns="${S}"><numFmts count="1"><numFmt numFmtId="164" formatCode="dd\\-mm\\-yyyy"/></numFmts><fonts count="3"><font><sz val="12"/><name val="Kalpurush"/></font><font><b/><sz val="12"/><name val="Kalpurush"/></font><font><b/><sz val="16"/><name val="Kalpurush"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="2"><border/><border><left style="thin"/><right style="thin"/><top style="thin"/><bottom style="thin"/></border></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="6"><xf fontId="0"/><xf fontId="0" borderId="1" applyFont="1" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf fontId="1" borderId="1" applyFont="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf><xf numFmtId="9" fontId="1" borderId="1" applyNumberFormat="1" applyFont="1" applyBorder="1"/><xf fontId="2" applyFont="1"/><xf numFmtId="164" fontId="0" borderId="1" applyNumberFormat="1" applyFont="1" applyBorder="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+...sheets.map((s,k)=>[`xl/worksheets/sheet${k+1}.xml`,H+`<worksheet xmlns="${S}"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><cols>${s.w.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${s.r.map((r,j)=>`<row r="${j+1}">${r.map((c,i)=>cell(c,j,i)).join("")}</row>`).join("")}</sheetData><pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>`])];return zip(f)};
+const h=a=>a.map(b=>({b})),title=b=>[{b,t:1}];
+const DN=["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"],dw=d=>((d+4)%7+7)%7;
+const pd=s=>{const m=en(s||"").trim().match(/^(\d{1,4})[-\/.](\d{1,2})[-\/.](\d{1,4})$/);if(!m)return NaN;let[,a,b,c]=m.map(Number);if(a>31)[a,c]=[c,a];if(c<100)c+=2000;const t=Date.UTC(c,b-1,a),q=new Date(t);return q.getUTCMonth()==b-1&&q.getUTCDate()==a?t/864e5:NaN},
+iso=d=>new Date(d*864e5).toISOString().slice(0,10),fd=d=>d==null||d!==d?"":iso(d).split("-").reverse().join("-"),bd=d=>bn(fd(d)),today=()=>Math.floor((Date.now()+216e5)/864e5);
+const nz=s=>String(s||"").normalize("NFC").trim(),wk=d=>{const w=dw(d);return w==5?d-1:w==6?d-2:d},yes=s=>/^(হ্যাঁ|হ্যা|হাঁ|আছে|yes|y|1|১)$/i.test(nz(s)),no=s=>/^(না|নেই|no|n|0|০|)$/i.test(nz(s));
+const bars=(L,mx)=>L.map(([l,v,t,c])=>`<div class="hb2"><span>${l}</span><i><b style="width:${mx?Math.min(100,v/mx*100):0}%"${c?' class="gy"':""}></b></i><span>${t??bn(v)}</span></div>`).join("");
+const pc2=(a,b)=>b?bn(Math.round(a/b*100))+"%":"–",nms=L=>L.map(esc).join(", ");
+const typed=(tab,rows)=>{const bad=[],o=[];rows.forEach((r,i)=>{const v=tab.cols.map(([n,t],j)=>{const s=nz(r[j]);if(t=="n"){const x=en(s).replace(/[,\s%৳]/g,"");return x===""||isNaN(x)||+x<0?NaN:+x}if(t=="y")return yes(s)?true:no(s)?false:NaN;if(t[0]=="d"){if(t=="d?"&&(!s||s=="-"))return null;return pd(s)}return s||(j?"":NaN)});v.some(x=>typeof x=="number"&&x!==x)?bad.push(i+1):o.push(v)});return{o,bad}};
+const txt=(v,t,s)=>s&&t=="n"&&typeof v=="number"&&v%1==0?big(v):t=="y"?(v===true?"আছে":v===false?"নেই":v):t[0]=="d"?(typeof v=="number"?fd(v):v||""):v;
+const sheet=(n,ti,w,hd,rows)=>({n,w,r:[title(ti),[],h(hd),...rows]});
+/* ---------- তিন কোর্সের সাধারণ অংশ ---------- */
+const LAB={},press=(box,b)=>box.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x==b));
+const addW=(d,n,off=[])=>{while(n>0){d++;if(dw(d)!=5&&dw(d)!=6&&!off.includes(d))n--}return d};
+const inp=(id,l,v,o={})=>`<label class="f">${l}<input type="number" id="${id}" value="${v}" min="${o.min??0}" max="${o.max??999999999}" step="${o.step||"any"}" inputmode="decimal"></label>`;
+const sel=(id,l,o)=>`<label class="f">${l}<select id="${id}">${o.map((x,i)=>`<option value="${i}">${x}</option>`).join("")}</select></label>`;
+const out=(b,h="")=>`<div class="out"><p class="big">${b}</p>${h}</div>`,ul=a=>a.length?`<ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul>`:"";
+const val=i=>{const x=parseFloat(en($(i).value));return isFinite(x)&&x>=0?x:0};
+/* একটা একটা করে বাছাই: items=[লেখা, ঠিক উত্তর, কেন] */
+const classify=(el,{intro,opts,items,end})=>{const A={};el.innerHTML=`<p>${intro}</p><ol class="cf">${items.map((x,i)=>`<li><p>${x[0]}</p><div class="row">${opts.map((o,j)=>`<button data-i="${i}" data-j="${j}">${o}</button>`).join("")}</div><p class="why" aria-live="polite"></p></li>`).join("")}</ol><div data-r aria-live="polite"></div>`;
+el.onclick=e=>{const b=e.target.closest("button[data-j]");if(!b)return;const i=+b.dataset.i,x=items[i],li=b.closest("li"),ok=+b.dataset.j==x[1];if(A[i]==null)A[i]=ok;press(li,b);li.querySelectorAll("button").forEach((y,j)=>y.className=A[i]!=null&&j==x[1]?"good":y==b?"bad":"");li.querySelector(".why").innerHTML=(ok?"":`উত্তর: <b>${opts[x[1]]}</b>। `)+x[2];
+const n=Object.keys(A).length;if(n==items.length){const g=Object.values(A).filter(Boolean).length;el.querySelector("[data-r]").innerHTML=out(`${bn(n)}টার মধ্যে প্রথমবারেই ঠিক ${bn(g)}টা`,`<p>${end}</p>`)}}};
+/* কাগজে ভুল খোঁজা: parts=[লেখা, কেন ভুল|0] */
+const spot=(el,{intro,parts,fixed,cap="ঠিক করা রূপ"})=>{const N=parts.filter(x=>x[1]).length,H=new Set;let miss=0;el.innerHTML=`<p>${intro}</p><p class="cnt" data-c aria-live="polite"></p><div class="paper">${parts.map((x,i)=>`<button data-i="${i}">${x[0]}</button>`).join("")}</div><ol class="fnd" data-f aria-live="polite"></ol><div class="row"><button data-s>সব ভুল আর ঠিক রূপটা দেখাও</button></div><div data-x></div>`;
+const q=s=>el.querySelector(s),cnt=t=>q("[data-c]").textContent=`${bn(N)}টার মধ্যে ${bn(H.size)}টা পেয়েছ।${t||""}`,add=i=>{H.add(i);const b=q(`[data-i="${i}"]`);b.className="bad";b.setAttribute("aria-pressed","true");q("[data-f]").insertAdjacentHTML("beforeend",`<li><b>${parts[i][0].replace(/<br>.*/,"")}</b><br>${parts[i][1]}</li>`)},end=()=>{q("[data-x]").innerHTML=`<h4>${cap}</h4><div class="paper ok">${fixed}</div>`;q("[data-s]").hidden=true};
+cnt(" যে অংশে ভুল আছে, সেটায় চাপ দাও।");el.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.s!=null){parts.forEach((x,i)=>x[1]&&!H.has(i)&&add(i));cnt();return end()}if(b.dataset.i==null)return;const i=+b.dataset.i;if(!parts[i][1]){b.className="good";return cnt(" এই অংশটা ঠিক আছে।")}if(!H.has(i))add(i);cnt();if(H.size==N)end()}};
+/* ধাপ সাজানো */
+const order=(el,{intro,steps,end})=>{let at=0,bad=0;const S=steps.map((s,i)=>i),k=steps.length;S.sort((a,b)=>(a*7+3)%k-(b*7+3)%k||a-b);el.innerHTML=`<p>${intro}</p><ol class="ord" data-o></ol><p data-m aria-live="polite"></p><div class="pool">${S.map(i=>`<button data-i="${i}">${steps[i][0]}</button>`).join("")}</div>`;
+const q=s=>el.querySelector(s);el.onclick=e=>{const b=e.target.closest("button[data-i]");if(!b)return;const i=+b.dataset.i;if(i!=at){bad++;q("[data-m]").textContent=`“${steps[i][0]}” এখনই নয়। তার আগে আরেকটা কাজ আছে।`;return}at++;b.remove();q("[data-o]").insertAdjacentHTML("beforeend",`<li><b>${steps[i][0]}</b><br>${steps[i][1]}</li>`);q("[data-m]").innerHTML=at==k?`<b>পুরো পথ সাজানো হয়েছে।</b> ${end}`:"হ্যাঁ। এরপর কোনটা?"}};
+/* ছোট ওয়ার্ড লেখক: {p,al,b,sz,ind} | {tbl,w} | {gap} */
+const docx=(name,B)=>{const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',M="http://schemas.openxmlformats.org/",W=M+"wordprocessingml/2006/main";
+const run=(t,o={})=>String(t).split("\n").map((l,i)=>`<w:r><w:rPr><w:rFonts w:ascii="NikoshBAN" w:hAnsi="NikoshBAN" w:cs="NikoshBAN"/>${o.b?"<w:b/><w:bCs/>":""}${o.u?'<w:u w:val="single"/>':""}<w:sz w:val="${(o.sz||13)*2}"/><w:szCs w:val="${(o.sz||13)*2}"/><w:lang w:bidi="bn-BD"/></w:rPr>${i?"<w:br/>":""}<w:t xml:space="preserve">${xt(l)}</w:t></w:r>`).join("");
+const par=o=>`<w:p><w:pPr>${o.kn?"<w:keepNext/>":""}${o.al=="right"?"<w:keepLines/>":""}<w:spacing w:before="0" w:after="${o.af??120}" w:line="300" w:lineRule="auto"/>${o.ind?`<w:ind w:left="${o.ind}"/>`:""}<w:jc w:val="${{center:"center",right:"right",both:"both"}[o.al]||"left"}"/></w:pPr>${run(o.p,o)}</w:p>`;
+const tb=o=>`<w:tbl><w:tblPr><w:tblW w:w="${o.w.reduce((a,x)=>a+x,0)}" w:type="dxa"/>${o.nb?"":`<w:tblBorders>${["top","left","bottom","right","insideH","insideV"].map(k=>`<w:${k} w:val="single" w:sz="4" w:space="0" w:color="000000"/>`).join("")}</w:tblBorders>`}<w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>${o.w.map(x=>`<w:gridCol w:w="${x}"/>`).join("")}</w:tblGrid>${o.tbl.map((r,i)=>`<w:tr><w:trPr><w:cantSplit/>${i||o.nb?"":"<w:tblHeader/>"}</w:trPr>${r.map((c,j)=>`<w:tc><w:tcPr><w:tcW w:w="${o.w[j]}" w:type="dxa"/></w:tcPr>${par({p:c,b:!i&&!o.nb,af:40,al:o.nb&&j==r.length-1?"right":""})}</w:tc>`).join("")}</w:tr>`).join("")}</w:tbl>${par({p:"",af:0})}`;
+const L=B.find(x=>x.land)?'<w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/>':'<w:pgSz w:w="11906" w:h="16838"/>';
+const z=zip([["[Content_Types].xml",H+`<Types xmlns="${M}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`],["_rels/.rels",H+`<Relationships xmlns="${M}package/2006/relationships"><Relationship Id="rId1" Type="${M}officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`],["word/document.xml",H+`<w:document xmlns:w="${W}"><w:body>${B.filter(x=>!x.land).map(x=>x.tbl?tb(x):par(x)).join("")}<w:sectPr>${L}<w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1418" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`]]);
+dl(name,new Blob([z],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"}))};
+const cpBtn=(b,t)=>copy(t,b,b.dataset.o||(b.dataset.o=b.textContent));
+/* বাংলা সন: বৈশাখ থেকে আশ্বিন ৩১ দিন, ফাল্গুন ২৯ বা অধিবর্ষে ৩০, বাকি ৩০ */
+const BM="বৈশাখ জ্যৈষ্ঠ আষাঢ় শ্রাবণ ভাদ্র আশ্বিন কার্তিক অগ্রহায়ণ পৌষ মাঘ ফাল্গুন চৈত্র".split(" "),EM="জানুয়ারি ফেব্রুয়ারি মার্চ এপ্রিল মে জুন জুলাই আগস্ট সেপ্টেম্বর অক্টোবর নভেম্বর ডিসেম্বর".split(" ");
+const bdate=d=>{const t=new Date(d*864e5);let y=t.getUTCFullYear(),s=Date.UTC(y,3,14)/864e5;if(d<s){y--;s=Date.UTC(y,3,14)/864e5}const lp=new Date(Date.UTC(y+1,1,29)).getUTCMonth()==1;let n=d-s,m=0;for(const k of[31,31,31,31,31,31,30,30,30,30,lp?30:29,30]){if(n<k)break;n-=k;m++}return`${bn(String(n+1).padStart(2,"0"))} ${BM[m]} ${bn(y-593)}`},edate=d=>{const t=new Date(d*864e5);return`${bn(String(t.getUTCDate()).padStart(2,"0"))} ${EM[t.getUTCMonth()]} ${bn(t.getUTCFullYear())}`};
+const nk=s=>s.normalize("NFC").replace(/ড\u09bc/g,"\u09dc").replace(/ঢ\u09bc/g,"\u09dd").replace(/য\u09bc/g,"\u09df");
+/* ---------- ছোট এক্সেল: সূত্র সত্যিই হিসাব হয় ---------- */
+const XE=(()=>{const Er=c=>({err:c}),isE=v=>v&&v.err,isA=v=>v&&v.arr,NF=s=>String(s).normalize("NFC").toLowerCase();
+const tok=s=>{const T=[],re=/\s*(?:("(?:[^"]|"")*")|(\d+\.?\d*(?:e[+-]?\d+)?)|(\$?[A-Za-z]{1,2}\$?\d+(?![A-Za-z0-9_(]))|([A-Za-z][A-Za-z0-9_.]*)|(<>|>=|<=|[-+*\/^&=<>(),:%]))/giy;let i=0;while(i<s.length){if(/^\s*$/.test(s.slice(i)))break;re.lastIndex=i;const m=re.exec(s);if(!m)throw Er("#ERROR");T.push(m[1]!=null?["s",m[1].slice(1,-1).replace(/""/g,'"')]:m[2]?["n",+m[2]]:m[3]?["r",m[3].replace(/\$/g,"").toUpperCase()]:m[4]?["f",m[4].toUpperCase()]:["o",m[5]]);i=re.lastIndex}return T};
+const rc=a=>{const m=a.match(/^([A-Z]+)(\d+)$/);return[+m[2]-1,[...m[1]].reduce((x,c)=>x*26+c.charCodeAt(0)-64,0)-1]};
+const num=v=>{if(isE(v))throw v;if(v===""||v==null)return 0;if(typeof v=="boolean")return+v;if(typeof v=="number")return v;const x=String(v).trim();if(x===""||isNaN(x))throw Er("#VALUE!");return+x},str=v=>{if(isE(v))throw v;return v==null?"":v===true?"TRUE":v===false?"FALSE":String(v)};
+const flat=v=>isA(v)?v.arr.flat():[v],rnk=v=>typeof v=="number"?0:typeof v=="string"?1:2;
+const cmp=(a,b)=>{if(isE(a))throw a;if(isE(b))throw b;if(a==null)a=typeof b=="number"?0:"";if(b==null)b=typeof a=="number"?0:"";if(rnk(a)!=rnk(b))return rnk(a)-rnk(b);if(typeof a=="string"){a=NF(a);b=NF(b)}return a<b?-1:a>b?1:0};
+const d15=s=>{const m=String(s).trim().match(/^([+-]?)0*(\d+)(\.\d+)?$/);if(!m)return null;return m[2].length>15?m[1]+m[2].slice(0,15)+"0".repeat(m[2].length-15):String(+(m[1]+m[2]+(m[3]||"")))};
+const crit=c=>{if(typeof c=="number")c=String(c);c=str(c);const m=c.match(/^(<>|>=|<=|>|<|=)?([\s\S]*)$/),op=m[1]||"=",x=m[2],n=d15(x),isn=n!=null;if(op=="="||op=="<>"){const wild=/[*?]/.test(x)?new RegExp("^"+NF(x).replace(/[.+^${}()|[\]\\]/g,"\\$&").replace(/\*/g,"[\\s\\S]*").replace(/\?/g,"[\\s\\S]")+"$"):0,t=v=>{if(isE(v))return false;if(wild)return typeof v=="string"&&wild.test(NF(v));if(x==="")return v==null||v==="";if(isn&&v!=null&&v!==""){const k=d15(v);return k!=null&&k===n}return NF(str(v))===NF(x)};return op=="="?t:v=>!t(v)}
+return v=>{if(isn?typeof v!="number":typeof v!="string"||!v)return false;const k=isn?v-(+x):cmp(v,x);return op==">"?k>0:op=="<"?k<0:op==">="?k>=0:k<=0}};
+const many=(a,f)=>{const n=flat(a[0]).length,C=[];for(let i=f;i<a.length;i+=2){const r=flat(a[i]);if(r.length!=n)throw Er("#VALUE!");C.push([r,crit(flat(a[i+1])[0])])}return[...Array(n).keys()].filter(i=>C.every(([r,t])=>t(r[i])))};
+const nums=a=>a.flatMap(v=>isA(v)?flat(v).filter(x=>{if(isE(x))throw x;return typeof x=="number"}):[num(v)]);
+const ymd=d=>{const t=new Date((d-25569)*864e5);return[t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate()]};
+const F={SUM:a=>nums(a).reduce((x,y)=>x+y,0),AVERAGE:a=>{const n=nums(a);if(!n.length)throw Er("#DIV/0!");return n.reduce((x,y)=>x+y,0)/n.length},MAX:a=>Math.max(...nums(a),...(nums(a).length?[]:[0])),MIN:a=>Math.min(...nums(a),...(nums(a).length?[]:[0])),COUNT:a=>a.flatMap(flat).filter(x=>typeof x=="number").length,COUNTA:a=>a.flatMap(flat).filter(x=>x!=null&&x!=="").length,ROUND:a=>{const p=10**num(a[1]??0);return Math.sign(num(a[0]))*Math.round(Math.abs(num(a[0]))*p+1e-9)/p},ABS:a=>Math.abs(num(a[0])),INT:a=>Math.floor(num(a[0])),
+AND:a=>a.flatMap(flat).every(x=>!!num(x)),OR:a=>a.flatMap(flat).some(x=>!!num(x)),NOT:a=>!num(a[0]),
+COUNTIF:a=>flat(a[0]).filter(crit(flat(a[1])[0])).length,COUNTIFS:a=>many(a,0).length,SUMIF:a=>{const t=crit(flat(a[1])[0]),s=flat(a[2]??a[0]);return flat(a[0]).reduce((x,v,i)=>x+(t(v)&&typeof s[i]=="number"?s[i]:0),0)},SUMIFS:a=>{const s=flat(a[0]);return many(a,1).reduce((x,i)=>x+(typeof s[i]=="number"?s[i]:0),0)},
+SUMPRODUCT:a=>{const L=a.map(flat),n=L[0].length;let s=0;for(let i=0;i<n;i++)s+=L.reduce((p,l)=>p*(typeof l[i]=="number"?l[i]:0),1);return s},
+TRIM:a=>str(a[0]).replace(/ +/g," ").replace(/^ | $/g,""),CLEAN:a=>str(a[0]).replace(/[\x00-\x1f]/g,""),LEN:a=>str(a[0]).length,LEFT:a=>str(a[0]).slice(0,num(a[1]??1)),RIGHT:a=>{const n=num(a[1]??1);return n?str(a[0]).slice(-n):""},MID:a=>str(a[0]).substr(num(a[1])-1,num(a[2])),UPPER:a=>str(a[0]).toUpperCase(),SUBSTITUTE:a=>{const o=str(a[1]);return o?str(a[0]).split(o).join(str(a[2])):str(a[0])},CONCATENATE:a=>a.map(str).join(""),CONCAT:a=>a.flatMap(flat).map(str).join(""),EXACT:a=>str(a[0])===str(a[1]),ISNUMBER:a=>typeof a[0]=="number",CHAR:a=>num(a[0])==160?"\u00a0":String.fromCharCode(num(a[0])),VALUE:a=>num(a[0]),
+VLOOKUP:a=>{if(!isA(a[1]))throw Er("#VALUE!");const k=num(a[2]),R=a[1].arr;if(k<1)throw Er("#VALUE!");if(k>R[0].length)throw Er("#REF!");const near=a[3]===undefined||!!num(a[3]);let h=-1;if(near){for(let i=0;i<R.length;i++){if(R[i][0]!=null&&rnk(R[i][0])==rnk(a[0])&&cmp(R[i][0],a[0])<=0)h=i;else break}}else h=R.findIndex(r=>r[0]!=null&&cmp(r[0],a[0])==0);if(h<0)throw Er("#N/A");return R[h][k-1]??0},
+XLOOKUP:a=>{const i=flat(a[1]).findIndex(v=>v!=null&&cmp(v,a[0])==0);if(i<0){if(a[3]!==undefined)return a[3];throw Er("#N/A")}return flat(a[2])[i]??0},MATCH:a=>{const i=flat(a[1]).findIndex(v=>v!=null&&cmp(v,a[0])==0);if(i<0)throw Er("#N/A");return i+1},INDEX:a=>{const r=a[0].arr[num(a[1])-1];if(!r)throw Er("#REF!");return r[(a[2]===undefined?1:num(a[2]))-1]??0},
+TODAY:()=>today()+25569,DATE:a=>Date.UTC(num(a[0]),num(a[1])-1,num(a[2]))/864e5+25569,YEAR:a=>ymd(num(a[0]))[0],MONTH:a=>ymd(num(a[0]))[1]+1,DAY:a=>ymd(num(a[0]))[2],DATEDIF:a=>{const s=num(a[0]),e=num(a[1]),u=str(a[2]).toUpperCase();if(s>e)throw Er("#NUM!");const A=ymd(s),B=ymd(e);if(u=="D")return e-s;const m=(B[0]-A[0])*12+B[1]-A[1]-(B[2]<A[2]);if(u=="M")return m;if(u=="Y")return Math.floor(m/12);if(u=="YM")return m%12;throw Er("#NUM!")}};
+const LZ={IF:1,IFERROR:1,IFNA:1};
+const calc=(src,get)=>{let T,p=0;const pk=()=>T[p],op=(...o)=>pk()&&pk()[0]=="o"&&o.includes(pk()[1])&&T[p++][1];
+const bin=(f,a,b)=>{if(isA(a)||isA(b)){const A=isA(a)?a.arr:0,B=isA(b)?b.arr:0;return{arr:(A||B).map((r,i)=>r.map((_,j)=>{try{return f(A?A[i][j]:a,B?B[i][j]:b)}catch(e){return e}}))}}return f(a,b)};
+const C={"=":x=>x==0,"<>":x=>x!=0,"<":x=>x<0,">":x=>x>0,"<=":x=>x<=0,">=":x=>x>=0};
+const ex=()=>{let a=cat(),o;while(o=op("=","<>","<",">","<=",">=")){const b=cat(),k=o;a=bin((x,y)=>C[k](cmp(x,y)),a,b)}return a},cat=()=>{let a=add();while(op("&"))a=bin((x,y)=>str(x)+str(y),a,add());return a},add=()=>{let a=mul(),o;while(o=op("+","-")){const s=o=="+"?1:-1;a=bin((x,y)=>num(x)+s*num(y),a,mul())}return a},mul=()=>{let a=pow(),o;while(o=op("*","/")){const d=o=="/";a=bin((x,y)=>{if(!d)return num(x)*num(y);if(num(y)==0)throw Er("#DIV/0!");return num(x)/num(y)},a,pow())}return a},pow=()=>{let a=un();while(op("^"))a=bin((x,y)=>num(x)**num(y),a,un());return a},
+un=()=>{if(op("-"))return bin(x=>-num(x),un(),0);if(op("+"))return un();let a=pr();while(op("%"))a=bin(x=>num(x)/100,a,0);return a};
+const skip=()=>{let d=0;while(p<T.length){const t=T[p];if(t[0]=="o"){if(t[1]=="(")d++;if(t[1]==")"){if(!d)return;d--}if(t[1]==","&&!d)return}p++}};
+const pr=()=>{const t=T[p++];if(!t)throw Er("#ERROR");if(t[0]=="n"||t[0]=="s")return t[1];if(t[0]=="r"){if(op(":")){const u=T[p++];if(!u||u[0]!="r")throw Er("#ERROR");let[a,b]=rc(t[1]),[c,d]=rc(u[1]);if(a>c)[a,c]=[c,a];if(b>d)[b,d]=[d,b];const R=[];for(let i=a;i<=c;i++){const r=[];for(let j=b;j<=d;j++)r.push(get(i,j));R.push(r)}return{arr:R}}return get(...rc(t[1]))}
+if(t[0]=="o"&&t[1]=="("){const v=ex();if(!op(")"))throw Er("#ERROR");return v}if(t[0]!="f")throw Er("#ERROR");if(t[1]=="TRUE"||t[1]=="FALSE"){if(op("("))op(")");return t[1]=="TRUE"}if(!op("("))throw Er("#NAME?");
+if(LZ[t[1]]){const st=[];while(1){st.push(p);skip();if(!op(","))break}if(!op(")"))throw Er("#ERROR");const e=p,at=i=>{p=st[i];const v=ex();const x=T[p];if(!x||x[0]!="o"||(x[1]!=","&&x[1]!=")"))throw Er("#ERROR");return v};let v;if(t[1]=="IF"){if(st.length<2||st.length>3)throw Er("#ERROR");v=num(at(0))?at(1):st.length>2?at(2):false}else{if(st.length!=2)throw Er("#ERROR");try{v=at(0);if(isE(v))throw v}catch(x){if(!isE(x)||x.err=="#ERROR")throw x;if(t[1]=="IFNA"&&x.err!="#N/A")throw x;v=at(1)}}p=e;return v}
+const a=[];if(!op(")")){do{a.push(ex())}while(op(","));if(!op(")"))throw Er("#ERROR")}const f=F[t[1]];if(!f)throw Er("#NAME?");if(!a.length&&t[1]!="TODAY")throw Er("#ERROR");return f(a)};
+try{T=tok(src.replace(/^=/,""));if(!T.length)throw Er("#ERROR");let v=ex();if(p<T.length)throw Er("#ERROR");if(isA(v))v=v.arr[0][0];if(typeof v=="number"&&!isFinite(v))throw Er("#NUM!");return v??0}catch(e){if(isE(e))return e;throw e}};
+const shift=(f,n)=>f.replace(/"(?:[^"]|"")*"|(\$?[A-Za-z]{1,2})(\$?)(\d+)(?![A-Za-z0-9_(])/g,(m,c,d,r)=>c==null||d?m:c+(+r+n));
+const show=v=>isE(v)?v.err:v===true?"TRUE":v===false?"FALSE":typeof v=="number"?String(Math.round(v*1e6)/1e6):v??"";
+return{calc,shift,show,isE,d15}})();
+/* পাতা: R=সারি, প্রথম সারি কলামের নাম। তারিখ {d:"2026-12-01"} */
+const xl=(el,S)=>{const nr=S.R.length,nc=Math.max(...S.R.map(r=>r.length)),G=S.R.map(r=>Array.from({length:nc},(_,j)=>{const v=r[j];return v&&v.d?{day:Date.parse(v.d)/864e5+25569}:v??null}));let at=0,fail=0;const FM={};
+const get=(i,j)=>{const k=i+","+j;if(FM[k]){if(FM[k].busy)return{err:"#REF!"};FM[k].busy=1;const v=XE.calc(FM[k].f,get);FM[k].busy=0;return v}const v=G[i]?.[j];return v&&v.day?v.day:v??null},A=(i,j)=>CN(j)+(i+1),P=a=>{const m=a.match(/([A-Z])(\d+)/);return[+m[2]-1,m[1].charCodeAt(0)-65]};
+el.innerHTML=`<p>${S.intro}</p><p class="tsk" data-q></p><div class="fx"><span data-n></span><input type="text" data-f autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="সূত্র"><button class="main" data-b>বসাও</button></div><p data-m aria-live="polite"></p><div class="scroll"><table class="ss" data-g></table></div><div class="row"><button data-h>উত্তরটা দেখাও</button><button data-x>এই ফাইলটা এক্সেলে নামাও</button></div>`;
+const q=s=>el.querySelector(s);const draw=()=>{const t=S.T[at],[r0,c0]=t?P(t.c):[-1,-1],r1=t?.to?t.to-1:r0;
+q("[data-g]").innerHTML=`<thead><tr><th></th>${Array.from({length:nc},(_,j)=>`<th>${CN(j)}</th>`).join("")}</tr></thead><tbody>${G.map((r,i)=>`<tr${i?"":' class="hd"'}><th>${i+1}</th>${r.map((v,j)=>{const f=FM[i+","+j],x=f?get(i,j):v&&v.day?null:v,s=v&&v.day&&!f?fd(v.day-25569):XE.show(x),tg=i==r0&&j==c0,isn=typeof x=="number"||v&&v.day;return`<td data-a="${A(i,j)}" class="${isn?"n":""}${tg?" tg":i>r0&&i<=r1&&j==c0&&t?" fl":""}">${typeof x=="string"&&i?esc(s).replace(/ /g,"&nbsp;"):esc(s)}</td>`}).join("")}</tr>`).join("")}</tbody>`;
+q("[data-q]").innerHTML=t?`${bn(at+1)}/${bn(S.T.length)}. ${t.q}`:"সব কাজ শেষ।";q(".fx").hidden=!t;q("[data-h]").hidden=!t;q("[data-n]").innerHTML=t?`<b>${t.c}</b> ঘরে`:"";if(t)q("[data-f]").placeholder=t.ph||"="};
+const go=()=>{const t=S.T[at];if(!t)return;let f=en(q("[data-f]").value).trim().replace(/[“”„]/g,'"').replace(/[‘’]/g,"'").replace(/×/g,"*").replace(/÷/g,"/").replace(/;/g,",");const M=q("[data-m]");if(!f)return M.textContent="আগে সূত্রটা লেখো।";if(f[0]!="=")return M.textContent="সামনে = চিহ্ন দাও। না দিলে এক্সেল এটাকে সাধারণ লেখা ধরে নেয়।";
+const[r,c]=P(t.c),R=[];for(let i=r;i<(t.to||r+1);i++)R.push(i);const old=R.map(i=>FM[i+","+c]);const ev=(f)=>{R.forEach((i,k)=>FM[i+","+c]={f:XE.shift(f,k)});return R.map(i=>get(i,c))},want=ev(t.a),got=ev(f),eq=(a,b)=>XE.isE(a)||XE.isE(b)?XE.isE(a)&&XE.isE(b)&&a.err==b.err:typeof a=="number"&&typeof b=="number"?Math.abs(a-b)<1e-6:XE.show(a).normalize("NFC")===XE.show(b).normalize("NFC")&&typeof a==typeof b,bad=got.findIndex((v,k)=>!eq(v,want[k]));
+if(bad<0&&(!t.need||t.need.test(f))){fail=0;at++;q("[data-f]").value="";draw();M.innerHTML=`<b>ঠিক হয়েছে।</b> ${t.ok}`;q("[data-f]").focus({preventScroll:true});return}
+draw();fail++;R.forEach((i,k)=>{if(old[k])FM[i+","+c]=old[k];else delete FM[i+","+c]});const g=got[Math.max(0,bad)];M.innerHTML=bad<0?t.nt:XE.isE(g)&&!XE.isE(want[bad])?({"#ERROR":"সূত্রটা শেষ হয়নি বা কোনো চিহ্ন বাদ পড়েছে। বন্ধনী আর কমা দেখো।","#NAME?":"সূত্রের নামের বানান দেখো, আর লেখার দুপাশে \" \" আছে কি না দেখো।","#N/A":`${A(R[bad],c)} ঘরে #N/A এসেছে। মানে পাওয়া যায়নি। সেখানে কী লেখা আসবে, সেটাও সূত্রে বলো।`,"#VALUE!":"লেখা আর সংখ্যা মিশে গেছে। কোন কোন ঘর দিয়েছ, আবার দেখো।","#DIV/0!":"শূন্য দিয়ে ভাগ হয়ে গেছে।","#REF!":"যে কলাম চেয়েছ, সেটা ওই জায়গায় নেই।"}[g.err]||g.err):bad>0?`প্রথম ঘর ঠিক, কিন্তু নিচে টানলে ${A(R[bad],c)} ঘরে ভুল আসে। যে অংশটা নড়বে না, তার সারির নম্বরের আগে <code>$</code> দাও।`:`ফল এসেছে <b>${esc(XE.show(g))||"(ফাঁকা)"}</b>, আসার কথা অন্য কিছু। ${t.h}`;if(fail>1&&bad>=0)M.innerHTML+=` <br>ইঙ্গিত: ${t.h}`};
+q("[data-b]").onclick=go;q("[data-f]").onkeydown=e=>{if(e.key=="Enter"){e.preventDefault();go()}};q("[data-h]").onclick=()=>{q("[data-f]").value=S.T[at].a;q("[data-m]").textContent="দেখে নাও, তারপর “বসাও” চাপো।"};
+q("[data-g]").onclick=e=>{const d=e.target.closest("td[data-a]"),f=q("[data-f]");if(!d||!S.T[at]||f.value[0]!="=")return;const a=f.selectionStart??f.value.length,b=f.selectionEnd??a;f.value=f.value.slice(0,a)+d.dataset.a+f.value.slice(b);f.focus();f.setSelectionRange(a+d.dataset.a.length,a+d.dataset.a.length)};
+q("[data-x]").onclick=()=>{const wk=()=>G.map((r,i)=>r.map(v=>!i?(v==null?"":{b:v}):v&&v.day?{d:v.day}:v)),ans=wk(),sv={...FM};S.T.forEach(t=>{const[r,c]=P(t.c);for(let i=r;i<(t.to||r+1);i++)FM[i+","+c]={f:XE.shift(t.a,i-r)}});S.T.forEach(t=>{const[r,c]=P(t.c);for(let i=r;i<(t.to||r+1);i++){const v=get(i,c);ans[i][c]={f:FM[i+","+c].f.slice(1),v:v===true?"TRUE":v===false?"FALSE":XE.isE(v)?v.err:v}}});Object.keys(FM).forEach(k=>delete FM[k]);Object.assign(FM,sv);const w=S.w||Array(nc).fill(20);
+dl(S.file+".xlsx",xlsx([{n:"অনুশীলন",w,r:wk()},{n:"উত্তর",w,r:ans},{n:"কী করবে",w:[90],r:[[{b:"“অনুশীলন” পাতায় সূত্রগুলো নিজে লেখো, পরে “উত্তর” পাতার সঙ্গে মেলাও।"}],...S.T.map((t,i)=>[`${bn(i+1)}. ${t.c} ঘরে: ${t.q.replace(/<[^>]+>/g,"")}`])]}]))};draw();el.api={go,set:v=>{q("[data-f]").value=v},get:a=>{const[r,c]=P(a);return get(r,c)},at:()=>at,S}};
+const dt=d=>({d});
+Object.assign(LAB,{
+sum(el){xl(el,{file:"proshikkhon-khoroch",intro:"প্রশিক্ষণের খরচের হিসাব। মোবাইলে সূত্রের ঘর ধরতে অসুবিধা হলে টেবিলের ঘরে চাপ দাও, নামটা সূত্রে বসে যাবে।",w:[26,14,14,16],R:[["খাত","পরিমাণ","একক দর","টাকা"],["দুপুরের খাবার",30,250],["নাস্তা",60,60],["খাতা",30,45],["কলম",30,10],["ব্যানার",1,1200],["সম্মানী",4,1500],["মোট",null,null]],T:[{c:"D2",to:7,a:"=B2*C2",q:"পরিমাণ আর একক দর গুণ করো।",h:"B2 আর C2 গুণ হবে, গুণের চিহ্ন *।",ok:"নিচের ঘরগুলোতেও সূত্রটা টেনে বসিয়ে দিলাম। D3 ঘরে হয়েছে =B3*C3।"},{c:"D8",a:"=SUM(D2:D7)",q:"এবার সব টাকা যোগ করো।",h:"SUM-এর ভেতরে প্রথম ঘর, কোলন, শেষ ঘর।",ok:"মোট খরচ ১৯,৯৫০ টাকা। এখন কোনো দর বদলালে এই সংখ্যাও বদলাবে।"}]})},
+tidy(el){classify(el,{intro:"উপজেলা থেকে আসা তালিকার ছয়টা অংশ। এক্সেলে হিসাব করতে গেলে কোনটা ঝামেলা করবে?",opts:["ঠিক আছে","বদলাতে হবে"],items:[["প্রথম সারিতে লেখা: <b>নাম | বাবার নাম | ইউনিয়ন | মোবাইল</b>",0,"কলামের নাম এক সারিতে, প্রতিটা আলাদা ঘরে। এভাবেই চাই।"],["এক ঘরে লেখা: <b>আনোয়ারা বেগম, পলাশপুর, ৫ নম্বর ওয়ার্ড</b>",1,"তিনটা তথ্য তিন কলামে যাবে। নইলে ইউনিয়ন ধরে গোনা যাবে না।"],["<b>পলাশপুর</b> লেখা ঘরটা নিচের ১২ সারির সঙ্গে জোড়া লাগানো",1,"জোড়া ঘরে নামটা থাকে শুধু প্রথম সারিতে। প্রতিটা সারিতে ইউনিয়নের নাম লেখো।"],["প্রতি সারিতে একজন মানুষ, মাঝে কোনো ফাঁকা সারি নেই",0,"এক্সেল পুরো তালিকাটা একসঙ্গে চিনতে পারবে।"],["১০ জনের পর একটা সারিতে লেখা <b>উপমোট: ১০ জন</b>",1,"উপমোট আলাদা পাতায় সূত্র দিয়ে আনো। তালিকার ভেতরে থাকলে সেটাও একজন মানুষ হিসেবে গোনা হয়।"],["যাঁদের কাগজ বাকি, তাঁদের সারি শুধু <b>হলুদ রঙ</b> করা, আর কোথাও লেখা নেই",1,"রঙ দিয়ে গোনার সূত্র হয় না। “কাগজ” নামে একটা কলাম নিয়ে “বাকি” বা “আছে” লেখো।"]],end:"নতুন তালিকা চাওয়ার সময় এই ছকটাই আগে পাঠিয়ে দাও, পরে আর সাজাতে হবে না।"})},
+num(el){const P0=[["জাতীয় পরিচয়পত্র, ১৭ অঙ্ক","19860000000012347"],["মোবাইল নম্বর","01700000000"],["স্মারক নম্বর","00125"],["ভাতার টাকা","650"]];el.innerHTML=`<p>একটা নম্বর নির্বাচন করো বা নিজে লেখো। বাঁয়ে সাধারণ ঘর, ডানে Text করা ঘর।</p><div class="row" data-p>${P0.map((x,i)=>`<button data-i="${i}">${x[0]}</button>`).join("")}</div><label class="f">যে নম্বরটা লিখবে<input type="text" id="n-i" inputmode="numeric" maxlength="20" value="${P0[0][1]}"></label><div class="bx" id="n-o" aria-live="polite"></div><p id="n-m" aria-live="polite"></p>`;
+const run=()=>{const s=en($("n-i").value).replace(/\D/g,""),k=s?s.replace(/^0+(?=\d)/,""):"",kept=k.length>15?k.slice(0,15)+"0".repeat(k.length-15):k,sci=k.length>11?(()=>{const[m,e]=Number(kept).toExponential(5).split("e+");return`${+m}E+${e.padStart(2,"0")}`})():k,lost=k.length>15&&kept!=k,zero=s&&k!=s;
+$("n-o").innerHTML=s?`<div class="${lost||zero||k.length>11?"no":""}"><small>সাধারণ ঘরে দেখাবে</small><b>${sci}</b></div><div class="${lost||zero?"no":""}"><small>ফাইলে আসলে থাকবে</small><b>${kept}</b></div><div><small>Text ঘরে থাকবে</small><b>${s}</b></div>`:"";
+$("n-m").textContent=!s?"একটা নম্বর লেখো।":lost?`শেষের ${bn(k.length-15)}টা অঙ্ক শূন্য হয়ে গেছে। এই নম্বরে আর মানুষটাকে পাওয়া যাবে না।`:zero?"সামনের শূন্য চলে গেছে।":k.length>11?"অঙ্ক ঠিক আছে, শুধু দেখাচ্ছে অন্যভাবে। তবু নম্বরের কলাম Text রাখাই ভালো।":"এটা দুভাবেই ঠিক থাকে। টাকা যোগ করতে হয়, তাই সাধারণ ঘরই ভালো।"};
+el.querySelector("[data-p]").onclick=e=>{const b=e.target.closest("button");if(!b)return;press(b.parentNode,b);$("n-i").value=P0[b.dataset.i][1];run()};$("n-i").oninput=run;run()},
+clean(el){xl(el,{file:"nam-porishkar",intro:"নামগুলোতে বাড়তি ফাঁকা আছে, আর নামের শুরুটা একেক জায়গায় একেক রকম।",w:[32,30,30],R:[["নাম (যেমন এসেছে)","বাড়তি ফাঁকা ছাড়া","এক বানানে"],["  মোছাঃ রহিমা  খাতুন"],["মোছাঃ সখিনা বিবি "],[" মোছা: জমিলা   বেওয়া"],["মোছা: মালতী রানী"],["মোছাঃ  ছালেহা বেগম"]],T:[{c:"B2",to:6,a:"=TRIM(A2)",q:"A2-এর বাড়তি ফাঁকা মোছো।",h:"TRIM-এর ভেতরে ঘরের নাম।",ok:"সামনের, পেছনের আর মাঝের বাড়তি ফাঁকা চলে গেছে।"},{c:"C2",to:6,a:'=SUBSTITUTE(B2,"মোছা:","মোছাঃ")',q:"B2-তে “মোছা:” থাকলে সেখানে “মোছাঃ” বসাও। প্রথমটায় কোলন, পরেরটায় বিসর্গ।",ph:'=SUBSTITUTE(B2,"মোছা:","মোছাঃ")',h:'SUBSTITUTE(কোন ঘর,"যা আছে","যা চাই")',ok:"এবার পাঁচটা নামই এক নিয়মে লেখা।"}]})},
+dup(el){xl(el,{file:"dubar-ache-kina",intro:"কম্বলের তালিকা। শেষের দুজনের নম্বর ১৭ অঙ্কের, আর তাতে শুধু শেষ অঙ্কটা আলাদা।",w:[24,26,14,20,14],R:[["নাম","পরিচয়পত্র নম্বর","কতবার","ফল","ঠিক গোনা"],["রহিমা খাতুন","0000000101"],["কাশেম আলী","0000000104"],["জমিলা বেওয়া","0000000105"],["মোছাঃ রহিমা","0000000101"],["নুরুল ইসলাম","0000000108"],["জমিলা বেওয়া","0000000105"],["হরিপদ দাস","19000000000000011"],["মালতী রানী","19000000000000012"]],T:[{c:"C2",to:9,a:"=COUNTIF(B$2:B$9,B2)",q:"B2-এর নম্বরটা B2 থেকে B9-এর মধ্যে কতবার আছে, গোনো।",h:"COUNTIF(কোথায় খুঁজব,কী খুঁজব)। খোঁজার জায়গায় $ লাগবে।",ok:"রহিমা আর জমিলা দুবার। কিন্তু হরিপদ আর মালতীর পাশেও ২ এসেছে, অথচ তাঁদের নম্বর আলাদা।"},{c:"E2",to:9,a:"=SUMPRODUCT(--(B$2:B$9=B2))",need:/SUMPRODUCT|EXACT|\*"/i,nt:"আরেকটা উপায়ে গোনো, যেটা ১৭ অঙ্কেও ভুল করে না।",q:"১৭ অঙ্কেও ঠিক গোনে, এমন সূত্র বসাও: <code>=SUMPRODUCT(--(B$2:B$9=B2))</code>",ph:"=SUMPRODUCT(--(B$2:B$9=B2))",h:"সূত্রটা হুবহু লেখো। দুটো মাইনাস চিহ্ন “মিলেছে” কথাটাকে ১ বানায়।",ok:"এবার হরিপদ আর মালতীর পাশে ১। তাঁরা দুজন আলাদা মানুষ।"},{c:"D2",to:9,a:'=IF(E2>1,"আবার আছে","একবার")',q:"E2 যদি ১-এর বেশি হয় তাহলে “আবার আছে”, না হলে “একবার” লেখা আনো।",ph:'=IF(E2>1,"আবার আছে","একবার")',h:'IF(E2>1,"আবার আছে","একবার")',ok:"চারটা সারিতে “আবার আছে”। মানে দুজন মানুষ দুবার করে আছেন।"}]})},
+match(el){xl(el,{file:"dui-talika-melano",intro:"বাঁয়ে ভাতাভোগী, ডানে ব্যাংকের পাঠানো তালিকা। মাঝখানের D কলাম ফাঁকা রাখা, দুই তালিকা যেন মিশে না যায়।",w:[22,20,24,6,6,20,24],R:[["নাম","নম্বর","হিসাব নম্বর",null,null,"নম্বর","হিসাব নম্বর"],["রহিমা খাতুন","0000000101",null,null,null,"0000000104","হিসাব-২২০৪"],["কাশেম আলী","0000000104",null,null,null,"0000000109","হিসাব-২২০৯"],["সখিনা বিবি","0000000107",null,null,null,"0000000101","হিসাব-২২০১"],["নুরুল ইসলাম","0000000108",null,null,null,"0000000110","হিসাব-২২১০"],["মালতী রানী","0000000109",null,null,null,"0000000108","হিসাব-২২০৮"]],T:[{c:"C2",a:"=VLOOKUP(B2,F2:G6,2,FALSE)",q:"রহিমার নম্বর ধরে ডান দিকের তালিকা থেকে হিসাব নম্বর আনো।",h:"VLOOKUP(কী খুঁজব,কোন তালিকায়,কত নম্বর কলাম আনব,FALSE)",ok:"রহিমারটা পাওয়া গেছে। এবার সবার জন্য।"},{c:"C2",to:6,a:'=IFERROR(VLOOKUP(B2,F$2:G$6,2,FALSE),"পাওয়া যায়নি")',q:"সূত্রটা এমন করো যেন নিচে টানলেও চলে, আর না পেলে “পাওয়া যায়নি” লেখা আসে।",ph:'=IFERROR(VLOOKUP(...),"পাওয়া যায়নি")',h:'আগের সূত্রটা IFERROR( ... ,"পাওয়া যায়নি") এর ভেতরে দাও, আর F$2:G$6 লেখো।',ok:"সখিনা বিবির হিসাব নম্বর ব্যাংকের তালিকায় নেই। তাঁর কাগজটাই এখন দেখতে হবে।"}]})},
+cond(el){xl(el,{file:"kisti-baki",intro:"কর্মদলের কিস্তির হিসাব। কার কাছে আগে যেতে হবে?",w:[22,16,22,20,20],R:[["নাম","কিস্তি বাকি","শেষ কিস্তির পর দিন","প্রথম ভাগ","কী করব"],["শেফালী বেগম",4,125],["রহিমা খাতুন",0,12],["কাশেম আলী",2,40],["মালতী রানী",1,33],["নুরুল ইসলাম",3,95],["জমিলা বেওয়া",2,64]],T:[{c:"D2",to:7,a:'=IF(B2>=2,"দেখতে হবে","ঠিক আছে")',q:"২ বা তার বেশি কিস্তি বাকি হলে “দেখতে হবে”, না হলে “ঠিক আছে”।",ph:'=IF(B2>=2,"দেখতে হবে","ঠিক আছে")',h:'IF(শর্ত,"হ্যাঁ হলে","না হলে")। “২ বা বেশি” মানে >=2।',ok:"ছয়জনের মধ্যে চারজনকে দেখতে হবে। কিন্তু সময় আছে দুই দিন।"},{c:"E2",to:7,a:'=IF(AND(B2>=2,C2>60),"আগে যাও","পরে")',q:"২ বা তার বেশি বাকি <b>আর</b> ৬০ দিনের বেশি হয়ে গেছে, দুটোই মিললে “আগে যাও”, না হলে “পরে”।",ph:'=IF(AND(...,...),"আগে যাও","পরে")',h:'IF(AND(B2>=2,C2>60),"আগে যাও","পরে")',ok:"আগে যেতে হবে তিনজনের কাছে: শেফালী, নুরুল আর জমিলা।"}]})},
+date(el){xl(el,{file:"abedon-koto-din",intro:"F2 ঘরে আজকের তারিখ ধরা হয়েছে ৩০-১২-২০২৬। নিজের ফাইলে সেখানে <code>=TODAY()</code> লিখবে।",w:[22,16,16,16,6,16],R:[["নাম","জমার তারিখ","কত দিন হলো","অবস্থা",null,"আজ"],["মিতু আক্তার",dt("2026-11-10"),null,null,null,dt("2026-12-30")],["রুবেল মিয়া",dt("2026-12-20")],["সখিনা বিবি",dt("2026-09-15")],["কাশেম আলী",dt("2026-11-30")],["মালতী রানী",dt("2026-12-01")]],T:[{c:"C2",to:6,a:"=F$2-B2",q:"আজকের তারিখ থেকে জমার তারিখ বিয়োগ করো।",h:"পরের তারিখ থেকে আগেরটা বাদ। আজকের তারিখের ঘরটা নড়বে না, তাই F$2।",ok:"সখিনা বিবির আবেদন ১০৬ দিন ধরে পড়ে আছে।"},{c:"D2",to:6,a:'=IF(C2>30,"দেরি","সময় আছে")',q:"৩০ দিনের বেশি হলে “দেরি”, না হলে “সময় আছে”।",ph:'=IF(C2>30,"দেরি","সময় আছে")',h:'IF(C2>30,"দেরি","সময় আছে")',ok:"দুজনের দেরি হয়ে গেছে। কাশেম আলীর ঠিক ৩০ দিন, আজই না করলে তিনিও দেরির দলে যাবেন।"}]})},
+report(el){xl(el,{file:"masik-protibedon",intro:"বাঁয়ে তালিকা, ডানে প্রতিবেদন। তিনটা ইউনিয়নের জন্য সূত্র লেখো।",w:[18,18,12,6,18,14,14,18],R:[["ইউনিয়ন","ভাতা","টাকা",null,"ইউনিয়ন","কতজন","মোট টাকা","বিধবা ভাতা কতজন"],["পলাশপুর","বয়স্ক",650,null,"পলাশপুর"],["চরপাড়া","বিধবা",650,null,"চরপাড়া"],["পলাশপুর","বিধবা",650,null,"শিমুলতলী"],["শিমুলতলী","প্রতিবন্ধী",900],["পলাশপুর","প্রতিবন্ধী",900],["চরপাড়া","বয়স্ক",650],["পলাশপুর","বিধবা",650],["শিমুলতলী","বিধবা",650],["পলাশপুর","বয়স্ক",650],["চরপাড়া","প্রতিবন্ধী",900]],T:[{c:"F2",to:4,a:"=COUNTIF(A$2:A$11,E2)",q:"E2-এর ইউনিয়নে কতজন, গোনো।",h:"COUNTIF(কোথায় খুঁজব,কী খুঁজব)। তালিকার জায়গায় $ দাও।",ok:"পলাশপুরে ৫, চরপাড়ায় ৩, শিমুলতলীতে ২। মোট ১০, তালিকাতেও ১০।"},{c:"G2",to:4,a:"=SUMIF(A$2:A$11,E2,C$2:C$11)",q:"ওই ইউনিয়নের মোট টাকা আনো।",h:"SUMIF(কোথায় খুঁজব,কী খুঁজব,কী যোগ করব)",ok:"এবার দুটো শর্ত একসঙ্গে।"},{c:"H2",to:4,a:'=COUNTIFS(A$2:A$11,E2,B$2:B$11,"বিধবা")',q:"ওই ইউনিয়নে বিধবা ভাতা পান কতজন?",ph:"=COUNTIFS(...)",h:'COUNTIFS(A$2:A$11,E2,B$2:B$11,"বিধবা")। প্রতি শর্তের জন্য জায়গা আর লেখা, জোড়ায় জোড়ায়।',ok:"প্রতিবেদন তৈরি। পরের মাসে শুধু বাঁ দিকের তালিকা বদলাবে।"}]})},
+PV:(()=>{const U=["পলাশপুর","চরপাড়া","শিমুলতলী"],K=[["বয়স্ক",650],["বিধবা",650],["প্রতিবন্ধী",900]],M=["অক্টোবর","নভেম্বর","ডিসেম্বর"],o=[];for(let i=0;i<48;i++){const k=K[(i*5+(i/7|0))%3];o.push([U[(i*7+(i/4|0))%5%3],k[0],M[(i*3+(i/5|0))%3],k[1]])}return o})(),
+pivot(el){const N=["ইউনিয়ন","ভাতা","মাস"],D=LAB.PV;el.innerHTML=`<p>৪৮টা আবেদনের একটা তালিকা। প্রশ্ন বদলালে শুধু ঘর বদলাও।</p><div class="g4">${sel("p-r","বাঁ দিকে (Rows)",N)}${sel("p-c","ওপরে (Columns)",[...N,"কিছু না"])}${sel("p-v","মাঝখানে (Values)",["কতজন (Count)","মোট টাকা (Sum)"])}</div><div id="p-o" aria-live="polite"></div><div class="row"><button class="main" id="p-x">তালিকা আর ফল এক্সেলে নামাও</button></div>`;$("p-c").value=1;let R;
+const run=()=>{const r=+$("p-r").value,c=+$("p-c").value,s=+$("p-v").value;if(r==c){$("p-o").innerHTML=out("দুই জায়গায় একই জিনিস","<p>বাঁ দিকে আর ওপরে আলাদা দুটো নির্বাচন করো।</p>");$("p-x").disabled=true;return R=null}$("p-x").disabled=false;const u=k=>[...new Set(D.map(x=>x[k]))],A=u(r),B=c==3?[]:u(c),f=(a,b)=>D.filter(x=>(a==null||x[r]==a)&&(b==null||x[c]==b)).reduce((t,x)=>t+(s?x[3]:1),0);
+R=[[N[r],...B,"মোট"],...A.map(a=>[a,...B.map(b=>f(a,b)),f(a)]),["মোট",...B.map(b=>f(null,b)),f()]];const mx=A.map(a=>[a,f(a)]).sort((x,y)=>y[1]-x[1])[0];
+$("p-o").innerHTML=`<div class="out"><p class="big">${N[r]} ধরে ${c==3?"":N[c]+" অনুযায়ী "}${s?"মোট টাকা":"আবেদনের সংখ্যা"}</p><p>সবচেয়ে বেশি ${mx[0]}: ${big(mx[1])}${s?" টাকা":"টা"}।</p></div><div class="scroll"><table class="ss pv"><tbody>${R.map((x,i)=>`<tr class="${!i||i==R.length-1?"hd":""}">${x.map((y,j)=>`<td class="${j?"n":""}">${j&&i?big(y):y}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`};
+el.onchange=run;$("p-x").onclick=()=>dl("pivot-onushilon.xlsx",xlsx([{n:"তালিকা",w:[20,20,18,14],r:[h(["ইউনিয়ন","ভাতা","মাস","টাকা"]),...D]},{n:"ফল",w:Array(5).fill(18),r:R.map((x,i)=>i?x:h(x))}]));run()},
+chart(el){classify(el,{intro:"ছয়টা কথা। কোনটা কী দিয়ে দেখালে পাঁচ সেকেন্ডে বোঝা যাবে?",opts:["বার চার্ট","লাইন চার্ট","ছোট টেবিল"],items:[["১২ ইউনিয়নের মধ্যে কোথায় আবেদন সবচেয়ে কম",0,"পাশাপাশি দাগের লম্বা-ছোট এক নজরেই ধরা পড়ে।"],["গত ১২ মাসে কিস্তি আদায় বাড়ছে না কমছে",1,"সময়ের সঙ্গে ওঠানামা লাইনেই সবচেয়ে ভালো বোঝা যায়।"],["দুটো কেন্দ্রে আজ কতজন শিশু আছে, ঠিক সংখ্যা",2,"দুটো সংখ্যার জন্য চার্ট লাগে না। সংখ্যা দুটো বড় করে লিখলেই হয়।"],["কোন কাগজ সবচেয়ে বেশি বাকি থাকে",0,"কাগজের নাম বাঁ দিকে, কতজনের বাকি তার দাগ ডানে। বেশি থেকে কম।"],["প্রতি মাসে নতুন আবেদন কত আসে, জানুয়ারি থেকে ডিসেম্বর",1,"মাসের পর মাস, তাই লাইন।"],["বরাদ্দ, খরচ আর হাতে কত আছে, সই করার কাগজে",2,"হিসাবের কাগজে সঠিক অঙ্ক চাই। চার্টে অঙ্ক পড়া যায় না।"]],end:"দেখানোর আগে নিজেকে জিজ্ঞেস করো: এই ছবি দেখে কোন সিদ্ধান্ত নেওয়া যাবে?"})},
+guard(el){classify(el,{intro:"ঘরে যে লেখাটা এসেছে, সেটা কী বলছে?",opts:["খোঁজা জিনিসটা নেই","ঘর বা কলাম মুছে গেছে","কলামটা সরু","সূত্রের নাম ভুল"],items:[["<code>#N/A</code>",0,"VLOOKUP খুঁজে পায়নি। তালিকায় নেই, নয়তো এক দিকে সংখ্যা আর এক দিকে লেখা।"],["<code>#REF!</code>",1,"সূত্র যে ঘরটা দেখত, কেউ সেটা মুছে দিয়েছে। সঙ্গে সঙ্গে Ctrl + Z চাপো।"],["<code>########</code>",2,"সংখ্যাটা ঠিকই আছে, জায়গা পাচ্ছে না। কলাম চওড়া করো।"],["<code>#NAME?</code>",3,"যেমন COUNTIF-এর জায়গায় COUNTF লেখা। লেখার দুপাশে উদ্ধৃতি চিহ্ন না থাকলেও এটা আসে।"]],end:"আরও দুটো মনে রাখো: <code>#DIV/0!</code> মানে শূন্য দিয়ে ভাগ, <code>#VALUE!</code> মানে সংখ্যার জায়গায় লেখা।"})}
+});
+const HERO=g=>{const o=[["=B2+C2",0],["=SUM(C2:C4)",1],["=C2*C4",0]];g.innerHTML=`<p>তিন দিনের খরচ যোগ করতে হবে। কোন সূত্রটা বসবে?</p><div class="scroll"><table class="ss"><thead><tr><th></th><th>B</th><th>C</th></tr></thead><tbody>${[["দিন","টাকা"],["রবিবার",1200],["সোমবার",950],["মঙ্গলবার",1100],["মোট","?"]].map((r,i)=>`<tr${i?"":' class="hd"'}><th>${i+1}</th><td>${r[0]}</td><td class="n${i==4?" tg":""}">${r[1]}</td></tr>`).join("")}</tbody></table></div>${o.map(x=>`<button><code>${x[0]}</code></button>`).join("")}<p id="gr" aria-live="polite"></p>`;g.onclick=e=>{const b=e.target.closest("button");if(!b)return;press(g,b);const i=[...g.querySelectorAll("button")].indexOf(b);if(o[i][1])g.querySelector(".tg").textContent="3250";$("gr").textContent=o[i][1]?"হ্যাঁ, মোট ৩২৫০। এখন কোনো দিনের খরচ বদলালে মোটও নিজে বদলাবে।":"উঁহু। C2 থেকে C4 পর্যন্ত তিনটা ঘরই যোগ করতে হবে।"}};
+LAB.T={XE};
+
+const KEY=C0.key,N=ST.length;let S={done:{},ans:{}};try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const copy=async(t,btn,old)=>{let ok=1;try{await navigator.clipboard.writeText(t)}catch(e){ok=0}btn.textContent=ok?"কপি হয়েছে":"কপি হয়নি, লেখাটা নিজে নির্বাচন করো";setTimeout(()=>btn.textContent=old,2500)};
+Object.assign(LOOK,{khala:{s:"#c9c2de",p:"#7a7396",h:"#b9b9b9",f:1},girl:{s:"#c2553f",p:"#8d3b2b",h:"#241a16",f:1}});
+$("start").insertAdjacentHTML("afterend",ST.map((s,i)=>`<section id="${s.id}" data-t="${s.t}"><h2>${s.h}</h2><p class="lead">${s.ev}</p><div class="pal"><svg viewBox="-36 -140 72 146" aria-hidden="true"><g${s.who=="girl"?' transform="scale(.7)"':""}>${person(s.who||"rina").replace("M1-101q5 4 9 0","M1-99q5-4 9 0")}</g></svg><p>${s.say}</p></div><div class="card rule"><h3>${C0.rule}</h3><ul>${s.rule.map(x=>`<li>${x}</li>`).join("")}</ul>${s.src?`<p class="src">${s.src}</p>`:""}</div><div class="lab"><h3>${s.tt}</h3><div id="t-${s.id}"></div></div><p class="key">${s.k}</p><h3>${s.hw[0]}</h3><ol class="hw">${s.hw[1].map(x=>`<li>${x}</li>`).join("")}</ol>${(s.more||[]).map(m=>`<details><summary>${m[0]}</summary>${m[1]}</details>`).join("")}<details><summary>এআইকে দিয়ে করাতে চাইলে</summary><p>নিচের লেখাটা কপি করে এআইকে দাও। কারও নাম, নম্বর বা ঠিকানা দেবে না।</p><div class="prompt"><pre>${s.ai}</pre><button data-cp="${i}">কপি করো</button></div></details><div class="quiz"><h3>তিনটা প্রশ্ন করি</h3><div class="pal"><svg viewBox="-36 -140 72 146" aria-hidden="true"><g>${person("officer")}</g></svg><p aria-live="polite">আগে নিজে ভেবে উত্তর দাও।</p></div><div id="q-${s.id}"></div></div><div class="end"><button data-go="${i?ST[i-1].id:"start"}">${i?"আগের লেসন":"শুরুতে ফিরে যাও"}</button><button class="fin" data-s="${s.id}"></button><button class="main" data-go="${ST[i+1]?.id||"start"}">${ST[i+1]?"পরের লেসন":"লেসনের তালিকা"}</button></div></section>`).join(""));
+const secs=[...document.querySelectorAll("main>section")],ids=secs.map(s=>s.id),steps=ST.map(s=>s.id),name=(s,i)=>i==0?"শুরু":i<=N?`${bn(i)}. ${s.dataset.t}`:s.dataset.t;
+$("nav").innerHTML=secs.map((s,i)=>`<li><a href="#${s.id}">${name(s,i)}</a></li>`).join("");$("pick").innerHTML=secs.map((s,i)=>`<option value="${s.id}">${name(s,i)}</option>`).join("");
+$("les").innerHTML=GR.map(([g,I])=>`<h3>${g}</h3><ul class="les">${I.map(k=>ST.find(s=>s.id==k)).map(s=>`<li><a href="#${s.id}"><b>${s.t}</b><span>${s.w}</span><em>হাতে পাবে: ${s.out}</em></a></li>`).join("")}</ul>`).join("");
+const progress=()=>{const n=steps.filter(i=>S.done[i]).length,b=document.querySelector("header .bar");$("wk").style.left=n/N*100+"%";b.querySelector("i").style.width=n/N*100+"%";b.setAttribute("aria-valuenow",n);$("pct").textContent=`${bn(n)}/${bn(N)} লেসন`;document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("done",!!S.done[a.hash.slice(1)]));document.querySelectorAll(".fin").forEach(x=>{const d=S.done[x.dataset.s];x.textContent=d?"শেষ হয়েছে":"লেসনটি শেষ করেছি";x.setAttribute("aria-pressed",!!d)});$("go").textContent=n==0?"প্রথম লেসন শুরু করো":n<N?"পরের লেসন শুরু করো":"লেসনগুলো আবার দেখো"};
+const made={},show=top=>{let h=location.hash.slice(1);if(!ids.includes(h))h="start";if(h=="start"&&location.hash)history.replaceState(null,"",location.pathname+location.search);secs.forEach(s=>s.classList.toggle("on",s.id==h));$("hero").style.display=h=="start"?"":"none";document.querySelectorAll("#nav a").forEach(a=>a.hash=="#"+h?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));$("pick").value=h;{const a=document.querySelector("#nav [aria-current]"),o=a?.closest("ol");if(o&&o.scrollHeight>o.clientHeight)o.scrollTop=a.parentNode.offsetTop-o.clientHeight/2}if(steps.includes(h)&&!made[h]){made[h]=1;LAB[h]($("t-"+h))}if(top)scrollTo(0,0)};
+addEventListener("hashchange",()=>show(1));$("pick").onchange=e=>location.hash=e.target.value;$("go").onclick=()=>location.hash=steps.find(i=>!S.done[i])||steps[0];
+let sure=0;$("reset").onclick=e=>{if(!sure){sure=1;e.target.textContent="অগ্রগতি আর উত্তর মুছবে। আবার নির্বাচন করলে মুছবে";return}try{localStorage.removeItem(KEY)}catch(x){}location.replace(location.pathname)};
+const quiz=(box,k,qs,after)=>{let at=0;box.innerHTML=qs.map((q,i)=>`<fieldset class="q"><legend>${bn(i+1)}/${bn(qs.length)}. ${q[0]}</legend>${q[1].map((o,j)=>`<button data-i="${i}" data-j="${j}">${o}</button>`).join("")}<p aria-live="polite"></p></fieldset>`).join("")+`<button class="nx main">পরের প্রশ্ন</button>`;
+const ans=i=>S.ans[k+i],nx=box.querySelector(".nx"),vis=()=>{const fin=qs.every((q,i)=>ans(i)!=null)&&at>=qs.length;qs.forEach((q,i)=>box.children[i].hidden=fin?ans(i)==q[2]:i!=at);nx.hidden=fin||ans(at)==null||(at==qs.length-1&&k!="test");nx.textContent=at==qs.length-1?"ফল দেখাও":"পরের প্রশ্ন"};
+const draw=()=>{qs.forEach((q,i)=>{const a=ans(i),f=box.children[i];if(a==null)return;[...f.querySelectorAll("button")].forEach((b,j)=>{b.disabled=true;b.className=j==q[2]?"good":j==a?"bad":""});f.querySelector("p").textContent=q[3]});vis();after&&after()};
+box.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b==nx){at++;vis();(box.children[at]?.querySelector("button")||nx).focus({preventScroll:true});return}S.ans[k+b.dataset.i]=+b.dataset.j;save();draw();const p=box.parentNode.querySelector(".pal p");if(p)p.textContent=+b.dataset.j==qs[b.dataset.i][2]?"হ্যাঁ, এটাই।":"উঁহু, এটা না। নিচে লিখেছি কেন।"};
+while(at<qs.length&&ans(at)!=null)at++;if(k!="test"&&at==qs.length)at--;draw()};
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.cp)copy(ST[b.dataset.cp].ai,b,"কপি করো");if(b.dataset.go)location.hash=b.dataset.go;if(b.dataset.s){S.done[b.dataset.s]=S.done[b.dataset.s]?0:1;save();progress()}});
+steps.forEach((id,i)=>quiz($("q-"+id),id,ST[i].q));$("wk").innerHTML=person("officer");
+HERO($("gm"));
+progress();show();
+
+window.LAB=LAB;
+}
+</script><script data-terms>// [কোন কোর্সে, লেখায় যেভাবে আসে, নাম, সহজ মানে]। c=সাইবার d=সিদ্ধান্ত g=জিআইএস a=এআই কোর্স l=এআই ল্যাব ও কোল্যাব পাতা x=এক্সেল w=লেখা p=কেনাকাটা
+const TERMS=[
+["x","VLOOKUP","VLOOKUP (ভি-লুকআপ)","একটা নম্বর ধরে আরেক তালিকায় খোঁজে, পেলে পাশের তথ্যটা এনে বসায়।"],
+["x","XLOOKUP","XLOOKUP (এক্স-লুকআপ)","VLOOKUP-এর নতুন আর সহজ রূপ। নতুন এক্সেলে আছে।"],
+["x","COUNTIFS","COUNTIFS","একাধিক শর্ত মিলিয়ে গোনে। যেমন পলাশপুরের বিধবা ভাতাভোগী কতজন।"],
+["x","COUNTIF","COUNTIF","শর্ত মিলিয়ে গোনে। যেমন পলাশপুর কতবার আছে।"],
+["x","SUMIF","SUMIF","শর্ত মিললে তবেই যোগ করে। যেমন শুধু পলাশপুরের টাকা।"],
+["x","IFERROR","IFERROR","সূত্রে ভুল এলে তার বদলে তোমার লেখা কথাটা দেখায়।"],
+["x","TRIM","TRIM (ট্রিম)","লেখার সামনে, পেছনে আর মাঝের বাড়তি ফাঁকা মুছে দেয়।"],
+["x","CSV","CSV ফাইল","কমা দিয়ে আলাদা করা সাদামাটা তালিকার ফাইল। সব সফটওয়্যারে খোলে।"],
+["x","পিভট টেবিল","পিভট টেবিল","তালিকাকে যেভাবে চাও সেভাবে গুনে বা যোগ করে ছোট টেবিল বানিয়ে দেয়।"],
+["x","Data Validation","Data Validation","ঘরে কী লেখা যাবে, আগেই ঠিক করে দেওয়া। যেমন শুধু তালিকা থেকে নির্বাচন।"],
+["x","Merge","Merge (মার্জ)","কয়েকটা ঘর জোড়া দিয়ে একটা বানানো।"],
+["w","নোটাংশ","নোটাংশ","নথির যে ভাগে অফিসের ভেতরের আলোচনা আর সিদ্ধান্ত লেখা হয়।"],
+["w","পত্রাংশ","পত্রাংশ","নথির যে ভাগে আসা চিঠি আর পাঠানো চিঠির কপি থাকে।"],
+["w","সম্ভাষণ","সম্ভাষণ","চিঠির শুরুর ডাক। যেমন মহোদয়।"],
+["w","সৌজন্য উক্তি","সৌজন্য উক্তি","চিঠির শেষের ভদ্রতার কথা। যেমন আপনার বিশ্বস্ত।"],
+["w","পত্রশীর্ষ","পত্রশীর্ষ","চিঠির একদম ওপরে সরকার আর অফিসের নামের অংশ।"],
+["w","অনুলিপি","অনুলিপি","একই চিঠির কপি, যাঁদের জানা দরকার তাঁদের জন্য।"],
+["w","নন-গেজেটেড","নন-গেজেটেড কর্মচারী","যাঁদের নিয়োগ বা বদলি সরকারি গেজেটে ছাপা হয় না।"],
+["w","প্রজ্ঞাপন","প্রজ্ঞাপন","সরকারি গেজেটে ছাপানোর আদেশ বা ঘোষণা।"],
+["w","আলোচ্যসূচি","আলোচ্যসূচি","সভায় কী কী নিয়ে কথা হবে, তার তালিকা।"],
+["w","ক্রোড়পত্র","ক্রোড়পত্র","নির্দেশমালার শেষে দেওয়া নমুনা আর ফরম।"],
+["w","জিও কোড","জিও কোড","প্রতিটা জেলা আর উপজেলার জন্য ঠিক করা নম্বর।"],
+["p","দাপ্তরিক প্রাক্কলন|প্রাক্কলন","দাপ্তরিক প্রাক্কলন","কেনার আগে অফিস নিজে হিসাব করে যে দর ঠিক করে।"],
+["p","বিপিপিএ","বিপিপিএ","বাংলাদেশ পাবলিক প্রকিউরমেন্ট অথরিটি। সরকারি কেনাকাটার নিয়ম এরাই দেখে।"],
+["p","ই-জিপি","ই-জিপি","সরকারি কেনাকাটার ওয়েবসাইট। দরপত্র ডাকা, জমা আর খোলা সব সেখানেই হয়।"],
+["p","অফিসপ্রধান","অফিসপ্রধান","বিধিমালায় নাম “ক্রয়কারী কার্যালয় প্রধান”। যেমন অধিদপ্তরে মহাপরিচালক।"],
+["p","অনুমোদনকারী","অনুমোদনকারী","যাঁর কেনাকাটা মঞ্জুর করার আর্থিক ক্ষমতা আছে। কার কত টাকা, সেটা আর্থিক ক্ষমতা অর্পণের আদেশে লেখা।"],
+["p","কোটেশন","কোটেশন","দোকানদারের লিখে দেওয়া দর। কয়েকজনের কাছ থেকে নিয়ে তুলনা করা হয়।"],
+["p","কার্যসম্পাদন জামানত","কার্যসম্পাদন জামানত","কাজ ঠিকমতো শেষ করবে, তার জন্য জমা রাখা টাকা। কাজ শেষ হলে ফেরত।"],
+["p","দরপত্র জামানত","দরপত্র জামানত","দর দিয়ে পরে সরে যাবে না, তার জন্য জমা রাখা টাকা।"],
+["p","কর্মদিবস","কর্মদিবস","অফিস খোলা থাকে এমন দিন। শুক্র, শনি আর সরকারি ছুটি বাদ।"],
+["p","পরিচালন বাজেট","পরিচালন বাজেট","অফিসের রোজকার খরচের টাকা। প্রকল্পের টাকা আলাদা।"],
+["p","এনপিপিআই","এনপিপিআই","সরকারি কাজের আগের দরগুলো থেকে বানানো একটা সূচক। বিপিপিএ জানিয়ে দেয়।"],
+["p","যোগসাজশ","যোগসাজশ","কয়েকজন মিলে গোপনে ঠিক করা, কে কত দর দেবে আর কে পাবে।"],
+["p","তফসিল","তফসিল","বিধিমালার শেষের তালিকা। টাকার সীমা, দিন আর ফরম সেখানে লেখা।"],
+["p","লট","লট","এক প্যাকেজের ভেতরের আলাদা ভাগ। যেমন জেলা ধরে ভাগ।"],
+["p","ওয়ারেন্টি","ওয়ারেন্টি","এই সময়ের মধ্যে নষ্ট হলে সরবরাহকারী সারিয়ে বা বদলে দেবেন।"],
+["c","OWASP Top 10","OWASP Top 10","OWASP-এর বানানো তালিকা। ওয়েবসাইটে যে ১০ রকম ভুল থেকে সবচেয়ে বেশি বিপদ হয়, সেগুলো এতে পরপর সাজানো।"],
+["c","OWASP","OWASP (ওয়াস্প)","একটা আন্তর্জাতিক সংগঠনের নাম। ওয়েবসাইট কীভাবে নিরাপদ রাখতে হয়, সেটা তারা সবাইকে বিনামূল্যে শেখায়।"],
+["c","IDOR|Insecure direct object references","IDOR (আইডর)","ঠিকানার নম্বর বদলালেই অন্যের তথ্য খুলে যাওয়ার ভুল। ধরো, তোমার আবেদন ১২৫ নম্বর। তুমি ১২৬ লিখলে, আর আরেকজনের আবেদন খুলে গেল।"],
+["c","SQL ইনজেকশন|SQL injection|ইনজেকশন|Injection","SQL ইনজেকশন","নাম লেখার ঘরে নামের বদলে ডেটাবেজের আদেশ লিখে দেওয়া। সাইট দুর্বল হলে সেই আদেশ মেনে ফেলে, পাসওয়ার্ড ছাড়াই ঢুকতে দেয়।"],
+["cal","SQL","SQL (এসকিউএল)","ডেটাবেজকে আদেশ দেওয়ার ভাষা। যেমন \"পলাশপুরের সব ভাতাভোগীর নাম দেখাও\", এই কথাটাই এই ভাষায় লিখতে হয়।"],
+["c","XSS","XSS (এক্সএসএস)","লেখার ঘরে কেউ কোড লিখে রাখল। পরে যে কর্মকর্তা লেখাটা খুললেন, কোডটা তাঁর কম্পিউটারের ব্রাউজারে চলে গেল।"],
+["c","Reflected XSS","Reflected XSS","কোডটা থাকে একটা লিংকের ভেতর। যে ওই লিংক খোলে, শুধু তার ব্রাউজারে চলে।"],
+["c","Stored XSS","Stored XSS","কোডটা সাইটে জমা থেকে যায়। যে-ই পাতাটা খোলে, তার ব্রাউজারে চলে।"],
+["c","Parameterized query","Parameterized query","আদেশ আর মানুষের লেখা আলাদা করে ডেটাবেজে পাঠানো। তখন নামের ঘরে যা-ই লেখা হোক, সেটা শুধু নাম হিসেবেই থাকে।"],
+["c","encode","Encode","কোডকে সাধারণ লেখা বানিয়ে দেখানো। তখন সেটা পড়া যায়, কিন্তু চলে না।"],
+["ca","HTML","HTML","ওয়েব পাতা বানানোর ভাষা। কোথায় শিরোনাম, কোথায় ছবি, কোথায় বোতাম, সব এতে লেখা থাকে।"],
+["c","Content Security Policy|CSP","Content Security Policy (CSP)","সাইট আগে থেকেই ব্রাউজারকে বলে দেয়, কোন জায়গার কোড চালানো যাবে। বাকি সব কোড ব্রাউজার আটকায়।"],
+["cg","কোড","কোড","কম্পিউটারকে দেওয়া লিখিত আদেশ। যা যা করতে হবে, একটার পর একটা লাইনে লেখা থাকে।"],
+["cl","OTP|ওটিপি","OTP (ওটিপি)","একবার ব্যবহারের কোড, যেটা তোমার ফোনে আসে। এটা কাউকে বলা মানে ঘরের চাবি দিয়ে দেওয়া।"],
+["ca","2FA|দ্বিতীয় যাচাই|দুই ধাপের যাচাই|দুই ধাপের নিরাপত্তা","দুই ধাপের যাচাই (2FA)","পাসওয়ার্ডের পরে আরেকবার প্রমাণ চাওয়া, যেমন ফোনে আসা কোড। এতে পাসওয়ার্ড চুরি হলেও চোর ঢুকতে পারে না।"],
+["c","NIST","NIST (নিস্ট)","যুক্তরাষ্ট্রের একটা সরকারি প্রতিষ্ঠান। পাসওয়ার্ড কেমন হওয়া উচিত, এমন নিয়ম তারা ঠিক করে, অনেক দেশ সেটা দেখে চলে।"],
+["cgdls","NID|এনআইডি","NID (এনআইডি)","জাতীয় পরিচয়পত্র। এর নম্বর বা ছবি অন্যের হাতে গেলে তোমার নামে সিম বা হিসাব খোলার চেষ্টা হতে পারে।"],
+["c","PortSwigger Web Security Academy|PortSwigger","PortSwigger (পোর্টসুইগার)","একটা ইংরেজি ওয়েবসাইট। হাতে অনুশীলনের জন্য এখানে ইচ্ছা করে দুর্বল রাখা নকল সাইট আছে, বিনা খরচে ভেঙে দেখা যায়।"],
+["c","Burp Suite Community|Burp Suite|Burp","Burp Suite (বার্প)","একটা সফটওয়্যার। ব্রাউজার থেকে সার্ভারে যে অনুরোধ যায়, সেটা মাঝপথে থামিয়ে দেখায় ও বদলাতে দেয়।"],
+["c","Proxy","Proxy (প্রক্সি)","মাঝখানে বসা যন্ত্র বা সফটওয়্যার। সব যাওয়া-আসা এর ভেতর দিয়ে হয়, তাই থামিয়ে দেখা যায়।"],
+["c","Repeater","Repeater","Burp-এর একটা অংশ। একই অনুরোধ একটু একটু বদলে বারবার পাঠানো যায়।"],
+["c","ZAP","ZAP (জ্যাপ)","বিনামূল্যের একটা সফটওয়্যার। সাইট নিজে নিজে ঘুরে দেখে, কোথায় দুর্বলতা আছে বলে দেয়।"],
+["c","Baseline","Baseline স্ক্যান","হালকা পরীক্ষা। সাইটটা শুধু ঘুরে দেখে, ভাঙার চেষ্টা করে না।"],
+["c","Active স্ক্যান","Active স্ক্যান","কড়া পরীক্ষা। সত্যি সত্যি ভাঙার চেষ্টা করে, তাই চালু সাইটে চালালে ক্ষতি হতে পারে।"],
+["c","স্ক্যানার|স্ক্যান","স্ক্যান","সফটওয়্যার দিয়ে পুরো সাইট বা সার্ভার ঘুরে দুর্বল জায়গা খোঁজা।"],
+["c","Juice Shop","Juice Shop","অনুশীলনের জন্য বানানো নকল জুসের দোকানের সাইট। ইচ্ছা করেই এতে অনেক ভুল রাখা আছে।"],
+["c","Nmap","Nmap (এনম্যাপ)","একটা সফটওয়্যার, যেটা বলে দেয় একটা কম্পিউটারের কোন কোন দরজা খোলা।"],
+["c","Docker Desktop|Docker|docker","Docker (ডকার)","একটা সফটওয়্যারকে তার দরকারি সবকিছুসহ একটা বাক্সে ভরে চালানোর ব্যবস্থা। মুছতে চাইলে বাক্সটা ফেলে দিলেই হয়।"],
+["c","WSL","WSL","উইন্ডোজের ভেতরেই লিনাক্স চালানোর ব্যবস্থা।"],
+["c","Ubuntu","Ubuntu (উবুন্টু)","উইন্ডোজের মতোই একটা ব্যবস্থা, যেটা দিয়ে কম্পিউটার চলে। বিনামূল্যের, আর বেশির ভাগ সার্ভার এ ধরনের ব্যবস্থায় চলে।"],
+["c","PowerShell","PowerShell","উইন্ডোজের একটা জানালা, যেখানে মাউস ছাড়া লিখে লিখে কম্পিউটারকে আদেশ দেওয়া যায়।"],
+["cal","localhost","localhost","তোমার নিজের কম্পিউটারের ঠিকানা। এই ঠিকানায় খোলা জিনিস বাইরের কেউ দেখে না।"],
+["cal","কমান্ড","কমান্ড","কম্পিউটারকে লিখে দেওয়া এক লাইনের আদেশ।"],
+["c","F12","F12","কিবোর্ডের ওপরের সারির একটা বোতাম। চাপলে ব্রাউজারে একটা জানালা খোলে, পাতার ভেতরে কী যাচ্ছে-আসছে দেখা যায়।"],
+["c","Network","Network","F12 জানালার একটা অংশ। তুমি বোতাম চাপলে সার্ভারে কী কী অনুরোধ গেল, তার তালিকা এখানে থাকে।"],
+["c","Response","Response","সার্ভারের পাঠানো উত্তর। পর্দায় যা দেখা যায়, এতে তার চেয়ে বেশি তথ্য থাকতে পারে।"],
+["c","HTTPS","HTTPS","ঠিকানার শুরুতে থাকে। এর মানে, তোমার আর সাইটের মাঝের কথা ঢেকে পাঠানো হচ্ছে, পথে কেউ পড়তে পারবে না। তবে নকল সাইটেও HTTPS থাকতে পারে।"],
+["c","GET","GET","সার্ভারের কাছে কিছু দেখতে চাওয়ার অনুরোধ।"],
+["c","POST","POST","সার্ভারে কিছু জমা দেওয়ার অনুরোধ, যেমন আবেদন।"],
+["c","SSH","SSH","ঢাকায় রাখা সার্ভার নিজের টেবিলে বসে চালানোর নিরাপদ পথ।"],
+["c","root","root (রুট)","সার্ভারের সবচেয়ে বড় ক্ষমতার অ্যাকাউন্ট। এটা হাতে গেলে সব মুছে ফেলা যায়, সব দেখা যায়।"],
+["c","CIRT","CIRT (সার্ট)","সাইবার হামলার ফায়ার সার্ভিস। হ্যাক হলে এদের জানাতে হয়। আমাদের জাতীয় দলটির নাম BGD e-GOV CIRT।"],
+["c","VPN","VPN (ভিপিএন)","বাইরে বসে অফিসের ভেতরের নেটওয়ার্কে ঢোকার নিরাপদ পথ। যেন ইন্টারনেটের ভেতর দিয়ে একটা ঢাকা সুড়ঙ্গ।"],
+["cal","API key","API key","অন্যের সফটওয়্যার ব্যবহার করার গোপন চাবি। পাসওয়ার্ডের মতোই লুকিয়ে রাখতে হয়।"],
+["cal","API|এপিআই","API (এপিআই)","এক সফটওয়্যার আরেক সফটওয়্যারের কাছে তথ্য চাওয়ার দরজা। মানুষ লাগে না, দুই সফটওয়্যার নিজেরাই কথা বলে।"],
+["c","WAF","WAF (ওয়াফ)","সাইটের সামনে বসা দারোয়ান। চেনা হামলা দেখলে আটকে দেয়। তবে সাইটের ভেতরের ভুল ঠিক করে না।"],
+["c","VAPT","VAPT","অনুমতি নিয়ে সাইটের দুর্বল জায়গা খোঁজা, তারপর সত্যিই ভাঙা যায় কি না দেখা। কাজটা করে বিশেষজ্ঞ দল।"],
+["c","হ্যাশ|Hash","হ্যাশ","পাসওয়ার্ডটা এমন এলোমেলো লেখা বানিয়ে রাখা, যেটা থেকে আসল পাসওয়ার্ড আর সরাসরি বের করা যায় না।"],
+["ca","এনক্রিপশন|Encryption|এনক্রিপ্ট","এনক্রিপশন","তথ্যকে তালা দিয়ে রাখা। চাবি যার কাছে আছে, শুধু সে-ই পড়তে পারে। অন্যের হাতে গেলেও অর্থহীন অক্ষর ছাড়া কিছু দেখবে না।"],
+["c","IP ঠিকানা|IP","IP ঠিকানা","ইন্টারনেটে প্রতিটি যন্ত্রের নম্বর, অনেকটা বাড়ির ঠিকানার মতো। কোথা থেকে কেউ ঢুকল, এটা দেখে আন্দাজ করা যায়।"],
+["c","পোর্ট","পোর্ট","সার্ভারের নম্বর দেওয়া দরজা। সাইটের জন্য এক দরজা, ডেটাবেজের জন্য আরেক দরজা।"],
+["c","ফায়ারওয়াল","ফায়ারওয়াল","সার্ভারের গেটের পাহারাদার। কোন দরজা দিয়ে কে ঢুকতে পারবে, সেটা ঠিক করে।"],
+["c","প্যাচ","প্যাচ","সফটওয়্যারের ফুটো বন্ধ করার আপডেট। না বসালে ফুটোটা খোলাই থাকে।"],
+["c","ফিশিং","ফিশিং","চেনা অফিস বা মানুষ সেজে পাসওয়ার্ড, কোড বা টাকা চাওয়া। বড়শি ফেলে মাছ ধরার মতো।"],
+["c","ম্যালওয়্যার","ম্যালওয়্যার","ক্ষতি করার জন্য বানানো সফটওয়্যার। ভাইরাসও এর একটা ধরন।"],
+["c","র‍্যানসমওয়্যার|মুক্তিপণ","র‍্যানসমওয়্যার","এমন সফটওয়্যার, যেটা তোমার সব ফাইলে তালা মেরে দেয়, তারপর খোলার জন্য টাকা চায়।"],
+["c","লগ","লগ","সার্ভারের হাজিরা খাতা। কে কখন ঢুকল, কী দেখল, কী বদলাল, সব লেখা থাকে।"],
+["c","সেশন","সেশন","একবার লগইন করার পর সার্ভার তোমাকে যেভাবে মনে রাখে। এ জন্যই প্রতি পাতায় আবার পাসওয়ার্ড দিতে হয় না।"],
+["c","টোকেন","টোকেন","লগইনের পর পাওয়া ডিজিটাল গেটপাস। এটা অন্যের হাতে গেলে সে পাসওয়ার্ড ছাড়াই তোমার নামে ঢুকতে পারে।"],
+["cl","সার্ভার","সার্ভার","সব সময় চালু থাকা একটা কম্পিউটার, যেখানে সাইট আর তার তথ্য থাকে। তুমি পাতা খুললে সেখান থেকেই আসে।"],
+["cal","ডেটাবেজ|ডেটাবেস","ডেটাবেজ","সাজানো তথ্যের ভান্ডার। অফিসের রেজিস্টার খাতার মতো, শুধু কম্পিউটারে, আর মুহূর্তেই খুঁজে পাওয়া যায়।"],
+["cl","ব্রাউজার","ব্রাউজার","যে সফটওয়্যারে ওয়েবসাইট খোলো, যেমন ক্রোম, এজ বা ফায়ারফক্স।"],
+["c","বট","বট","মানুষের বদলে কাজ করা প্রোগ্রাম। ঘুমায় না, তাই সারা রাত পাসওয়ার্ড আন্দাজ করতে পারে।"],
+["cl","ব্যাকআপ","ব্যাকআপ","তথ্যের বাড়তি কপি, আলাদা জায়গায় রাখা। আসলটা নষ্ট হলে এটা দিয়ে আবার চালু করা যায়।"],
+["c","লাইব্রেরি","লাইব্রেরি","অন্যের লেখা তৈরি কোড, যেটা নিজের সফটওয়্যারে বসানো হয়। পুরোনো হয়ে গেলে তার ভুলটাও তোমার সাইটে থেকে যায়।"],
+["c","MySQL","MySQL","বহুল ব্যবহৃত একটা ডেটাবেজ সফটওয়্যার।"],
+["c","Redis","Redis (রেডিস)","তথ্য অল্প সময়ের জন্য হাতের কাছে রাখার সফটওয়্যার, যাতে সাইট দ্রুত চলে।"],
+["c","path traversal|File path traversal","Path traversal","ফাইলের নামের জায়গায় অন্য ফোল্ডারের পথ লিখে সার্ভারের গোপন ফাইল পড়ে ফেলা।"],
+["c","web shell","Web shell","ছবি বা কাগজ সাজিয়ে সার্ভারে তুলে দেওয়া একটা ফাইল, যেটা দিয়ে হামলাকারী দূর থেকে সার্ভার চালায়।"],
+["c","ভেন্ডর","ভেন্ডর","যে প্রতিষ্ঠান টাকার বিনিময়ে তোমার দপ্তরের সফটওয়্যার বানায় বা দেখাশোনা করে।"],
+["c","অ্যাডমিন","অ্যাডমিন","যার হাতে সিস্টেমের বেশি ক্ষমতা, যেমন ব্যবহারকারী খোলা, বন্ধ করা, সব তালিকা দেখা।"],
+["c","হ্যাক","হ্যাক","অনুমতি ছাড়া কারও কম্পিউটার, সাইট বা অ্যাকাউন্টে ঢুকে পড়া।"],
+["cl","আপলোড","আপলোড","নিজের ফোন বা কম্পিউটার থেকে ফাইল সাইটে তুলে দেওয়া।"],
+["c","টেস্ট সাইট|টেস্ট কপি","টেস্ট সাইট","আসল সাইটের মতো দেখতে পরীক্ষার কপি। এখানে আগে সব চালিয়ে দেখা হয়। নাগরিকের আসল তথ্য এখানে রাখতে হয় না।"],
+["c","haveibeenpwned.com","haveibeenpwned.com","একটা সাইট। তোমার ইমেইল কোনো তথ্য ফাঁসের তালিকায় আছে কি না, দেখে বলে দেয়।"],
+["c","ssllabs.com/ssltest|ssllabs.com|SSL Labs","SSL Labs","একটা সাইট। তোমার সাইটের HTTPS কতটা ভালো, পরীক্ষা করে নম্বর দেয়।"],
+["c","Security Misconfiguration","Security Misconfiguration","সেটিং ভুল থাকা। যেমন কারখানার পাসওয়ার্ডটাই রয়ে গেছে।"],
+["cl","ওপেন সোর্স","ওপেন সোর্স","যে সফটওয়্যারের ভেতরের কোড সবাই দেখতে ও ব্যবহার করতে পারে।"],
+
+["g","জিআইএস|GIS","জিআইএস (GIS)","মানচিত্রের ওপর তথ্য বসিয়ে দেখার ব্যবস্থা। যেমন ম্যাপে একসঙ্গে দেখা, কোথায় ভাতাভোগী বেশি আর অফিস কত দূরে।"],
+["g","KML","KML","মানচিত্রের পিন আর দাগ রাখার ফাইল। একজন বানালে আরেকজন গুগল আর্থে খুলে একই পিন দেখতে পায়।"],
+["g","CSV","CSV","একেবারে সাদামাটা টেবিলের ফাইল। এক্সেলে খোলে, অন্য প্রায় সব সফটওয়্যারেও খোলে।"],
+["g","অক্ষাংশ","অক্ষাংশ","জায়গাটা কতটা উত্তরে বা দক্ষিণে, তার সংখ্যা। বাংলাদেশে মোটামুটি ২০ থেকে ২৭-এর মধ্যে।"],
+["g","দ্রাঘিমাংশ","দ্রাঘিমাংশ","জায়গাটা কতটা পূর্বে বা পশ্চিমে, তার সংখ্যা। বাংলাদেশে মোটামুটি ৮৮ থেকে ৯৩-এর মধ্যে।"],
+["g","জিপিএস|GPS","জিপিএস (GPS)","আকাশের স্যাটেলাইট থেকে সংকেত নিয়ে ফোন যেভাবে বোঝে তুমি এখন কোথায় দাঁড়িয়ে।"],
+["g","স্তর|Layer|লেয়ার","স্তর","মানচিত্রের ওপর রাখা একেকটা স্বচ্ছ পাতা। একটায় রাস্তা, একটায় নদী, একটায় অফিস। দরকারমতো ওঠানো-নামানো যায়।"],
+["g","স্যাটেলাইট|উপগ্রহ","স্যাটেলাইট","পৃথিবীর চারদিকে ঘোরা যন্ত্র, যেটা ওপর থেকে মাটির ছবি তোলে।"],
+["g","রাডার","রাডার","আলোর বদলে বেতার তরঙ্গ দিয়ে দেখা। তাই মেঘ থাকলেও, রাতেও ছবি পাওয়া যায়।"],
+["g","সেন্টিনেল-১|Sentinel-1|সেন্টিনেল","সেন্টিনেল-১","ইউরোপের একটা রাডার স্যাটেলাইট। মেঘের ভেতর দিয়েও দেখে, তাই বর্ষায় কোথায় পানি উঠেছে বোঝা যায়। ছবি বিনামূল্যে পাওয়া যায়।"],
+["g","গুগল আর্থ ইঞ্জিন|আর্থ ইঞ্জিন|Earth Engine","গুগল আর্থ ইঞ্জিন","গুগলের একটা সেবা। বহু বছরের স্যাটেলাইট ছবি একসঙ্গে হিসাব করতে পারে, তোমার কম্পিউটারে কিছু নামাতে হয় না।"],
+["g","গুগল আর্থ","গুগল আর্থ","ওপর থেকে তোলা পৃথিবীর ছবি দেখার বিনামূল্যের সফটওয়্যার। পিন বসানো আর দূরত্ব মাপা যায়।"],
+["g","পিন|Placemark","পিন","মানচিত্রে কোনো জায়গায় বসানো চিহ্ন। নাম আর তথ্যও লিখে রাখা যায়।"],
+["g","Measure","Measure","গুগল আর্থের মাপার ফিতা। দুই জায়গার মাঝে কত দূর, বের করে।"],
+["g","Directions","Directions","এক জায়গা থেকে আরেক জায়গায় যাওয়ার রাস্তা আর সময় দেখানোর বোতাম।"],
+["g","Import file|Import","Import","বাইরের ফাইল খুলে ভেতরে আনা। যেমন এক্সেলের তালিকা ম্যাপে তোলা।"],
+["g","Historical imagery","Historical imagery","একই জায়গার পুরোনো বছরের ছবি দেখার বোতাম।"],
+["g","Data layer","Data layer","মানচিত্রে যে তথ্যের পাতা বসানো হয়েছে, তার নাম।"],
+["g","Console","Console","আর্থ ইঞ্জিনের যে ঘরে হিসাবের ফল লেখা হয়ে আসে।"],
+["g","Run","Run","কোড চালানোর বোতাম।"],
+["gs","এক্সেল|Excel","এক্সেল","ঘর কাটা টেবিলে তালিকা রাখা ও হিসাব করার সফটওয়্যার।"],
+
+["d","MCDA|Multi-Criteria Decision Analysis","MCDA","কয়েকটা দিক দেখে বেছে নেওয়ার পদ্ধতি। প্রতিটা দিকের গুরুত্ব ঠিক করে নম্বর দাও, যার মোট বেশি সেটা আগে।"],
+["d","Multi-Objective Optimization","Multi-Objective Optimization","একসঙ্গে দুটো জিনিস চাওয়া, যেমন খরচ কম আর মানুষ বেশি। কোন কোন বাছাইয়ে দুটোর ভালো মিল হয়, সেগুলো বের করা।"],
+["d","Forecasting & Time Series Analysis","Forecasting & Time Series Analysis","আগের মাসগুলোর হিসাব দেখে সামনের মাসে কত লাগবে, তার আন্দাজ বের করা।"],
+["d","Risk Analysis & Quantitative Risk Assessment","Risk Analysis & Quantitative Risk Assessment","খারাপ কিছু ঘটার সম্ভাবনা আর ঘটলে কত ক্ষতি, দুটো সংখ্যায় মেপে দেখা।"],
+["d","Resource Allocation Optimization","Resource Allocation Optimization","হাতে থাকা টাকা, মানুষ বা জিনিস কোথায় কত দিলে সবচেয়ে বেশি কাজ হয়, তা বের করা।"],
+["d","Robust & Stochastic Optimization","Robust & Stochastic Optimization","চাহিদা ঠিক কত হবে জানা নেই। কম হলেও, বেশি হলেও যে বাছাইয়ে বড় বিপদ হয় না, সেটা খোঁজা।"],
+["d","Decision Making Under Deep Uncertainty","Decision Making Under Deep Uncertainty","অনেক বছর পরে কী হবে কেউ জানে না। তাই নানা রকম ভবিষ্যৎ ধরে দেখা, কোন পরিকল্পনা বেশির ভাগ সময় টিকে যায়।"],
+["d","Causal Inference & Program Evaluation","Causal Inference & Program Evaluation","বদলটা কি সত্যিই তোমার কাজের জন্য হলো, না এমনিতেই হতো, সেটা মেলানো। যেমন যারা সেবা পেয়েছে আর যারা পায়নি, তাদের তুলনা।"],
+["d","Simulation & Agent-Based Modeling","Simulation & Agent-Based Modeling","আসল কাজ শুরুর আগে কম্পিউটারে মহড়া দেওয়া। যেমন লাইনে মানুষ এলে কতক্ষণ দাঁড়াতে হবে, চালিয়ে দেখা।"],
+["d","Systems Thinking & System Dynamics","Systems Thinking & System Dynamics","একটা জায়গায় বদল করলে অন্য জায়গায় কী হয়, আর ঘুরে আবার নিজের ওপর কীভাবে আসে, পুরোটা একসঙ্গে দেখা।"],
+["d","Network Science & Graph Analytics","Network Science & Graph Analytics","কে কাকে চেনে, কার কথা কত জনের কাছে পৌঁছায়, সেই যোগাযোগের জাল মেপে দেখা।"],
+["d","Game Theory & Strategic Interaction","Game Theory & Strategic Interaction","তোমার লাভ-ক্ষতি যখন অন্যজনের সিদ্ধান্তের ওপরও নির্ভর করে, তখন সে কী করবে ভেবে নিজেরটা ঠিক করা।"],
+["d","পাইথন|Python","পাইথন (Python)","কম্পিউটারকে আদেশ দেওয়ার একটা সহজ ভাষা। বড় হিসাব বারবার করতে কাজে লাগে।"],
+["d","নোটবুক|Notebook","নোটবুক","এমন পাতা, যেখানে লেখা আর হিসাবের কোড পাশাপাশি থাকে। চালালে ফল নিচেই দেখা যায়।"],
+["d","এক্সেল|Excel","এক্সেল","ঘর কাটা টেবিলে তালিকা রাখা ও হিসাব করার সফটওয়্যার।"],
+["d","CSV","CSV","একেবারে সাদামাটা টেবিলের ফাইল। এক্সেলেও খোলে।"],
+["d","গড়","গড়","সব সংখ্যা যোগ করে যতটা সংখ্যা, তত দিয়ে ভাগ। যেমন তিন দিনে ১০, ২০, ৩০ জন এলে গড়ে দিনে ২০ জন।"],
+["dl","সম্ভাবনা","সম্ভাবনা","কোনো কিছু ঘটার সুযোগ কতটা। ১০০ বারের মধ্যে ৩০ বার ঘটলে সম্ভাবনা ৩০ শতাংশ।"],
+["d","গিটহাব|GitHub","গিটহাব","যেখানে মানুষ নিজের সফটওয়্যার আর কোড সবার জন্য তুলে রাখে।"],
+
+["l","ওপেনওয়েট|ওপেন মডেল","ওপেনওয়েট মডেল","যে এআই নামিয়ে নিজের কম্পিউটারে চালানো যায়, প্রতিবার কোম্পানির সার্ভারে লেখা পাঠাতে হয় না।"],
+["l","মডেল","মডেল","অনেক লেখা বা ছবি দেখে শেখা এআই। একেকটা একেক কাজে ভালো।"],
+["l","টোকেন","টোকেন","লেখার ছোট টুকরো। এআই পুরো শব্দ না পড়ে এমন টুকরো ধরে ধরে পড়ে।"],
+["l","GPU|জিপিইউ","GPU (জিপিইউ)","কম্পিউটারের একটা শক্তিশালী অংশ, একসঙ্গে অনেক হিসাব করে। এআই চালাতে এটা থাকলে কাজ অনেক দ্রুত হয়।"],
+["l","ডেটাসেট|Dataset","ডেটাসেট","একটা বিষয়ের সাজানো তথ্যের সংগ্রহ, যেমন সব উপজেলার জনসংখ্যার তালিকা।"],
+["l","নোটবুক|Notebook","নোটবুক","এমন পাতা, যেখানে লেখা আর কোড পাশাপাশি থাকে। চালালে ফল নিচেই দেখা যায়।"],
+["l","কোড","কোড","কম্পিউটারকে দেওয়া লিখিত আদেশ।"],
+["l","CSV","CSV","একেবারে সাদামাটা টেবিলের ফাইল। এক্সেলেও খোলে।"],
+["l","প্রম্পট","প্রম্পট","এআইকে লিখে দেওয়া তোমার কথা বা প্রশ্ন।"],
+["l","সেল","সেল","নোটবুকের একেকটা ঘর। প্রতিটা ঘরের কোড আলাদা করে চালানো যায়।"],
+["l","ক্যাগল|Kaggle","ক্যাগল (Kaggle)","গুগলের একটা সাইট। বিনা খরচে শক্তিশালী কম্পিউটার আর হাজার হাজার ডেটাসেট পাওয়া যায়।"],
+["l","কোল্যাব|Colab","কোল্যাব (Colab)","গুগলের একটা সেবা। ব্রাউজারেই কোড লিখে গুগলের কম্পিউটারে চালানো যায়।"],
+["l","Gemma","Gemma (জেমা)","গুগলের বানানো একটা এআই, যেটা নামিয়ে নিজের কম্পিউটারে চালানো যায়।"],
+["l","Qwen","Qwen (কোয়েন)","আলিবাবার বানানো একটা এআই, যেটা নামিয়ে নিজের কম্পিউটারে চালানো যায়।"],
+["l","SUM","SUM","এক্সেলের যোগ করার সূত্র।"],
+["l","MB|এমবি","MB (এমবি)","ফাইল কত বড়, তার মাপ। ফোনে তোলা একটা ছবি সাধারণত ২ থেকে ৫ এমবি।"],
+["s","প্রবেশন","প্রবেশন","দোষ প্রমাণ হলেও জেলে না পাঠিয়ে শর্ত দিয়ে বাড়িতে থাকার সুযোগ। একজন কর্মকর্তা নিয়মিত খোঁজ রাখেন।"],
+["s","আফটার কেয়ার","আফটার কেয়ার","জেল বা কেন্দ্র থেকে বের হওয়ার পর মানুষটিকে আবার কাজে ও সমাজে ফিরতে সাহায্য করা।"],
+["s","সেফহোম","সেফহোম","আদালতের আদেশে নারী ও শিশু-কিশোরী যেখানে নিরাপদে থাকেন।"],
+["s","সামাজিক অনুসন্ধান প্রতিবেদন","সামাজিক অনুসন্ধান প্রতিবেদন","শিশুর পরিবার, পড়াশোনা আর কেন এমন হলো, তা জেনে প্রবেশন কর্মকর্তা আদালতকে যে প্রতিবেদন দেন।"],
+["s","ক্যাপিটেশন গ্রান্ট|ক্যাপিটেশন গ্রান্টের","ক্যাপিটেশন গ্রান্ট","বেসরকারি এতিমখানার শিশুদের জন্য সরকারের দেওয়া টাকা। কতজন শিশু, তার ওপর টাকার পরিমাণ ঠিক হয়।"],
+["s","ইআরসিপিএইচ|ইআরসিপিএইচে","ইআরসিপিএইচ","টঙ্গীতে শারীরিক প্রতিবন্ধী মানুষের প্রশিক্ষণ ও পুনর্বাসনের কেন্দ্র।"],
+["s","ট্রেড|ট্রেডে|ট্রেডের","ট্রেড","যে কাজটা শেখানো হয়। যেমন সেলাই একটা ট্রেড, কম্পিউটার আরেকটা।"],
+["s","ব্রেইল","ব্রেইল","ছোট ছোট উঁচু ফোঁটা দিয়ে লেখা। চোখে না দেখেও আঙুল ছুঁয়ে পড়া যায়।"],
+["s","শিশুকল্যাণ বোর্ডের","শিশুকল্যাণ বোর্ড","জেলা ও উপজেলায় শিশুদের ভালোমন্দ দেখার কমিটি।"],
+["s","১০৯৮","১০৯৮","শিশুদের সাহায্যের ফোন নম্বর। টাকা লাগে না, দিনরাত খোলা।"],
+["s","রোগী কল্যাণ সমিতির","রোগী কল্যাণ সমিতি","হাসপাতালে গরিব রোগীর ওষুধ ও পরীক্ষার খরচে সাহায্য করে এমন সমিতি।"],
+["s","থ্যালাসেমিয়া|থ্যালাসেমিয়ার","থ্যালাসেমিয়া","জন্ম থেকে থাকা রক্তের রোগ। অনেককে নিয়মিত রক্ত নিতে হয়।"],
+["s","লিভার সিরোসিস","লিভার সিরোসিস","লিভার শক্ত হয়ে আস্তে আস্তে কাজ করা বন্ধ করে দেওয়ার রোগ।"],
+["s","হিস্টোপ্যাথলজির","হিস্টোপ্যাথলজি","শরীর থেকে একটু মাংস নিয়ে পরীক্ষা। ক্যান্সার আছে কি না এতে জানা যায়।"],
+["s","পুনঃযাচাই|আবার যাচাইয়ের","আবার যাচাই","লেখা তথ্য ঠিক আছে কি না, বাড়ি গিয়ে আরেকবার মিলিয়ে দেখা।"],
+["s","অডিট","অডিট","বছরের আয়-খরচের হিসাব বাইরের কাউকে দিয়ে মিলিয়ে দেখা।"],
+["s","সার্ভিস চার্জ","সার্ভিস চার্জ","ঋণের টাকার সঙ্গে বাড়তি যেটুকু ফেরত দিতে হয়। ১০% মানে ১০০ টাকায় ১০ টাকা।"],
+["s","কর্মদল|কর্মদলের","কর্মদল","একই গ্রামের কয়েকজন সদস্য নিয়ে গড়া ছোট দল। ঋণ আর সঞ্চয়ের কাজ এই দল ধরেই চলে।"],
+["s","অপেক্ষমাণ তালিকা","অপেক্ষমাণ তালিকা","যাঁরা ভাতা পাওয়ার উপযুক্ত, কিন্তু এবার জায়গা হয়নি, তাঁদের তালিকা। জায়গা খালি হলে এখান থেকে নেওয়া হয়।"],
+["s","প্রত্যয়নপত্র","প্রত্যয়নপত্র","দায়িত্বে থাকা কেউ জেনে-দেখে সই করে যে কাগজ দেন। প্রতিবন্ধিতার কাগজ দেন চিকিৎসক, পড়ার কাগজ দেন প্রতিষ্ঠানপ্রধান।"],
+["s","আদায়ের হার","আদায়ের হার","যত টাকা আসার কথা ছিল, তার কত ভাগ এসেছে। ১০০ টাকার জায়গায় ৮০ টাকা এলে হার ৮০%।"]
+];
+// লেখার কঠিন শব্দে দাগ দেয়, চাপলে সহজ মানে দেখায়; প্রতি ধাপে শব্দের তালিকাও বসায়
+(()=>{const boot=()=>{const K="x",esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let L=TERMS.filter(t=>t[0].includes(K)).map(t=>({w:t[1].split("|"),t:t[2],d:t[3]}));
+if(K=="a"){ // এআই কোর্সের নিজের শব্দকোষ; সাধারণ বাংলা শব্দ বা এক শব্দের দুই মানে হলে দাগ নয়
+ const no=new Set("অনুলিপি,কার্যপত্র,কার্যবিবরণী,কাজের নিয়ম,গতি,গড়,ছাঁচ,জিনি,ঝুঁকির খাতা,তথ্য প্রস্তুতি,তফসিল,দৃঢ়করণ,পটভূমি,পাঠক,প্রবেশগম্যতা,প্রেক্ষাপট,ফ্রেম,বাজেট,বিতরণ,ব্যবধান,ভূমিকা,মাইলফলক,মিলকরণ,শিরোনামা,সভার নোটিশ,সারসংক্ষেপ,স্মারক নম্বর,সেল,সিভি,হোস্ট,ট্রান্সপোর্ট,চেইন,পক্ষপাত,কমিট,ক্রেডিট,রিসোর্স,রুটস,টুল,ডেটা,এআই,ট্রেনিং,লেখকের ভূমিকা,মূল্যায়ন ছক,পূর্বাভাস,টাইমলাইন,প্রজেক্ট,জলছাপ,গ্রহণযোগ্য কোটেশন,ন্যাপকিন,গ্রহণ পরীক্ষা,হুক,নোড".normalize("NFC").split(",")),have=new Set(L.flatMap(x=>x.w));
+ document.querySelectorAll("#gl dt").forEach(dt=>{const t=dt.textContent.trim(),b=t.replace(/\s*\(.*$/,"").trim(),dd=dt.nextElementSibling;if(!dd||b.length<2||no.has(b.normalize("NFC"))||have.has(b))return;const c=dd.cloneNode(true);c.querySelectorAll("a,button").forEach(a=>a.remove());L.push({w:[b],t,d:c.textContent.trim()})})}
+const nk=s=>s.normalize("NFC").replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/ড\u09bc/g,"(?:ড\u09bc|\u09dc)").replace(/ঢ\u09bc/g,"(?:ঢ\u09bc|\u09dd)").replace(/য\u09bc/g,"(?:য\u09bc|\u09df)").replace(/ /g,"\\s+"),B="\\u0980-\\u09ff\\u200c\\u200d",Y="(?:য\\u09bc|\\u09df)",SUF=`(?:-?(?:টি|টা|টায়|টার|টাও|গুলো|গুলি|খানা))?(?:-?(?:এর|এ|ের|ের|র|কে|ে|তে|${Y}ের|${Y}ে|${Y}|দের|রা))?(?:ই|ও)?`;
+const W=L.flatMap((x,i)=>x.w.map(w=>[w,i])).sort((a,b)=>b[0].length-a[0].length);
+const RE=W.length&&new RegExp(`(?<![${B}A-Za-z0-9./-])(?:${W.map(([w])=>/[A-Za-z0-9]$/.test(w)?`(${nk(w)}(?![A-Za-z0-9]|\\.[a-z])${SUF})`:`(${nk(w)}${SUF})`).join("|")})(?![${B}])`,"g");
+if(!RE)return ()=>{};const hit=m=>{for(let i=1;i<=W.length;i++)if(m[i]!==undefined)return W[i-1][1]};
+const SKIP="a,button,h1,h2,h3,h4,summary,label,legend,pre,code,svg,script,style,input,select,textarea,option,[aria-live],.quiz,.q,.app,.stage,.out,.bub,.big,.mono,.sent,.tm,.tml,nav,header,footer,#gl,#wl,#words,#tmb,[data-no-terms]";
+const mark=(root,seen)=>{const w=document.createTreeWalker(root,4,{acceptNode:n=>n.parentElement.closest(SKIP)||!n.parentElement.closest("p,li,td,dd,small")?2:1}),N=[];while(w.nextNode())N.push(w.currentNode);
+ for(const n of N){const s=n.data;RE.lastIndex=0;let m,at=0,f=null;while(m=RE.exec(s)){const i=hit(m);if(seen.has(i))continue;seen.add(i);f=f||document.createDocumentFragment();f.append(s.slice(at,m.index));const e=document.createElement("span");e.className="tm";e.tabIndex=0;e.setAttribute("role","button");e.setAttribute("aria-expanded","false");e.dataset.t=i;e.textContent=m[0];f.append(e);at=m.index+m[0].length}if(f){f.append(s.slice(at));n.replaceWith(f)}}};
+const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+const list=(root,html)=>{const c=root.cloneNode(true);c.querySelectorAll("script,style,input,textarea,.tml,#gl,.quiz .q p").forEach(x=>x.remove());const s=c.innerHTML.replace(/<[^>]+>/g," "),F=new Set;let m;RE.lastIndex=0;while(m=RE.exec(s))F.add(hit(m));if(!F.size)return;
+ const d=document.createElement("details");d.className="tml";d.innerHTML=`<summary>এই ধাপের শব্দগুলোর সহজ মানে (${bn(F.size)}টা)</summary><dl>${[...F].map(i=>`<dt>${esc(L[i].t)}</dt><dd>${esc(L[i].d)}</dd>`).join("")}</dl>`;const q=root.querySelector(":scope>.quiz,:scope>.end");q?q.before(d):root.append(d)};
+if(K=="l")mark(document.querySelector("main"),new Set);
+
+const box=document.createElement("div");box.id="tmb";box.hidden=true;box.setAttribute("role","status");document.body.append(box);let cur=null;
+const close=()=>{if(cur){cur.setAttribute("aria-expanded","false");cur=null}box.hidden=true};
+const open=e=>{if(cur==e)return close();close();const x=L[e.dataset.t];box.innerHTML=`<b>${esc(x.t)}</b>${esc(x.d)}`;box.hidden=false;cur=e;e.setAttribute("aria-expanded","true");const r=e.getClientRects()[0],h=box.offsetHeight,W=document.documentElement.clientWidth;let y=r.bottom+8;if(y+h>innerHeight&&r.top-h-8>0)y=r.top-h-8;box.style.left=Math.max(12,Math.min(r.left,W-box.offsetWidth-12))+scrollX+"px";box.style.top=y+scrollY+"px"};
+document.addEventListener("click",e=>{const t=e.target.closest(".tm");if(t)open(t);else if(!e.target.closest("#tmb"))close()});
+document.addEventListener("keydown",e=>{if(e.key=="Escape")close();else if((e.key=="Enter"||e.key==" ")&&e.target.classList?.contains("tm")){e.preventDefault();open(e.target)}});
+addEventListener("hashchange",close);addEventListener("resize",close);
+return s=>{if(["start","words","test","book"].includes(s.id)||s.querySelector("#gl"))return;mark(s,new Set);list(s)}};
+if("x"=="l")return boot();
+const all=new Set(document.querySelectorAll("x"=="a"?"article.ch":"main>section"));let run;
+const look=()=>{for(const s of all)if(!s.hidden&&s.getClientRects().length&&!["start","words","test","book"].includes(s.id)){all.delete(s);(run=run||boot())(s)}};
+setTimeout(look);addEventListener("hashchange",()=>setTimeout(look))})();
+</script><script src="../count.js?v=2"></script><script src="/site.js?v=1" data-sb data-key="excel-course-v1" data-n="12" data-u="লেসন" data-t="এক্সেলে অফিসের কাজ"></script></body></html>
