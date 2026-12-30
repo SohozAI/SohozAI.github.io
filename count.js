@@ -1,5 +1,5 @@
 // দৈনিক গণনা: একই ব্রাউজার দিনে একবারই ধরা হয়। কোনো নাম বা কুকি রাখা হয় না।
-// data-k="ai", "cyber", "decision" বা "gis" থাকলে ১৫ সেকেন্ড পড়ার পর ওই কোর্সের পাঠক হিসেবেও ধরা হয়।
+// data-k="ai", "cyber", "decision", "gis" বা "services" থাকলে ১৫ সেকেন্ড পড়ার পর ওই কোর্সের পাঠক হিসেবেও ধরা হয়।
 {
 const A="https://count.onedss.services/",course=document.currentScript.dataset.k;
 const day=()=>new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Dhaka"});
