@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>সহজ এআই | বাংলায় এআই, ডেটা ও অফিসের কাজ শিখুন</title>
+<title>সহজ এআই | বাংলায় এআই, ডেটা ও রোজকার কাজ শিখুন</title>
 <meta name="description" content="সহজ এআই (SohozAI): বাংলায় এআই, সাইবার নিরাপত্তা, জিআইএস, এক্সেল, অফিসের লেখা ও সরকারি কেনাকাটার বিনামূল্যের কোর্স, ব্রাউজারে চলা এআই ল্যাব আর বাংলাদেশের উন্মুক্ত ডেটা।">
 <meta name="author" content="Monir Hossain">
 <link rel="canonical" href="https://sohozai.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sohozai.github.io/">
-<meta property="og:title" content="সহজ এআই | বাংলায় এআই, ডেটা ও অফিসের কাজ শিখুন"><meta property="og:site_name" content="সহজ এআই">
+<meta property="og:title" content="সহজ এআই | বাংলায় এআই, ডেটা ও রোজকার কাজ শিখুন"><meta property="og:site_name" content="সহজ এআই">
 <meta property="og:description" content="Free Bangla courses, public-service software and open data on Bangladesh.">
 <meta property="og:image" content="https://sohozai.github.io/img/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -356,7 +356,7 @@ fresh('wl',WK.map(w=>`<article class="pj">${w[5].length&&!w[6]?`<a class="shot" 
 
 $('tl').innerHTML=[['জুন ২০২২ থেকে বর্তমান','June 2022 to present','সমাজসেবা অফিসার','Social Services Officer','সংগঠন ও ব্যবস্থাপনা শাখা, সমাজসেবা অধিদফতর, ঢাকা','Organisation and Management Branch, Department of Social Services, Dhaka'],['মে ২০২১ থেকে জুন ২০২২','May 2021 to June 2022','সমাজসেবা অফিসার','Social Services Officer','হিজড়া, বেদে ও অনগ্রসর জনগোষ্ঠীর জীবনমান উন্নয়ন কর্মসূচি শাখা, সমাজসেবা অধিদফতর, ঢাকা','Hijra, Bede and Disadvantaged Communities Living Standards Development Programme Branch, Department of Social Services, Dhaka'],['২০২০ থেকে এপ্রিল ২০২১','2020 to April 2021','সমাজসেবা অফিসার','Social Services Officer','গবেষণা, মূল্যায়ন, প্রকাশনা ও জনসংযোগ শাখা, সমাজসেবা অধিদফতর, ঢাকা','Research, Evaluation, Publication & Public Relations Branch, Department of Social Services, Dhaka'],['২০১৫ থেকে ২০২০','2015 to 2020','প্রবেশন অফিসার','Probation Officer','জেলা সমাজসেবা কার্যালয়, রাজবাড়ী, সমাজসেবা অধিদফতর','District Social Services Office, Rajbari, Department of Social Services']].map(t=>`<dt>${T(t[2],t[3])}</dt><dd>${T(t[0],t[1])}<br>${T(t[4],t[5])}</dd>`).join('');
 
-const setLang=l=>{root.dataset.lang=l;root.lang=l;document.title=l=='bn'?'সহজ এআই | বাংলায় এআই, ডেটা ও অফিসের কাজ শিখুন':'SohozAI | Bangla courses on AI, data and office work';try{localStorage.setItem('pf-lang',l)}catch(e){}$('fq').placeholder=l=='bn'?'যেমন: দুই তালিকা মেলাতে হবে':'Type in Bangla';pos()};
+const setLang=l=>{root.dataset.lang=l;root.lang=l;document.title=l=='bn'?'সহজ এআই | বাংলায় এআই, ডেটা ও রোজকার কাজ শিখুন':'SohozAI | Bangla courses on AI, data and everyday work';try{localStorage.setItem('pf-lang',l)}catch(e){}$('fq').placeholder=l=='bn'?'যেমন: দুই তালিকা মেলাতে হবে':'Type in Bangla';pos()};
 let l0='bn';try{l0=localStorage.getItem('pf-lang')||'bn'}catch(e){}setLang(l0=='en'?'en':'bn');$('lang').onclick=()=>setLang(lang()=='bn'?'en':'bn');
 const mark=id=>{const A=[...document.querySelectorAll('#nav a')],k=A.findIndex(a=>a.hash=='#'+id);if(k<0&&id!='top')return;A.forEach((a,i)=>{a.classList.toggle('on',i==k);a.classList.toggle('past',i<k);i==k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)mark(e.target.id)}),{rootMargin:'-40% 0px -55%'});document.querySelectorAll('section,footer').forEach(s=>io.observe(s));
