@@ -231,6 +231,9 @@ footer{border-top:1px solid var(--line);padding-block:clamp(40px,5vw,64px) 32px}
       <tr><td><span lang="bn">সিদ্ধান্তের কোর্স পড়েছেন</span><span lang="en">Read the decision course</span></td><td id="cDe">…</td><td id="tDe">…</td></tr>
       <tr><td><span lang="bn">জিআইএস কোর্স পড়েছেন</span><span lang="en">Read the GIS course</span></td><td id="cGi">…</td><td id="tGi">…</td></tr>
       <tr><td><span lang="bn">সেবার কাজের কোর্স পড়েছেন</span><span lang="en">Read the services course</span></td><td id="cSe">…</td><td id="tSe">…</td></tr>
+      <tr><td><span lang="bn">এক্সেল কোর্স পড়েছেন</span><span lang="en">Read the Excel course</span></td><td id="cEx">…</td><td id="tEx">…</td></tr>
+      <tr><td><span lang="bn">অফিসের লেখার কোর্স পড়েছেন</span><span lang="en">Read the office writing course</span></td><td id="cWr">…</td><td id="tWr">…</td></tr>
+      <tr><td><span lang="bn">সরকারি কেনাকাটার কোর্স পড়েছেন</span><span lang="en">Read the procurement course</span></td><td id="cPr">…</td><td id="tPr">…</td></tr>
       <tr><td><span lang="bn">সাইটে এসেছেন</span><span lang="en">Visited the site</span></td><td id="cS2">…</td><td id="tSite">…</td></tr>
     </tbody></table>
   </div>
@@ -297,11 +300,11 @@ new IntersectionObserver(e=>$('scene').classList.toggle('off',!e[0].isIntersecti
 
 /* গণনা */
 const cnt=async()=>{const C=window.Count,put=(id,v)=>$(id).innerHTML=v==null?'–':N(v);let j=null;try{await C.ready;j=await C.stats()}catch(e){}
- if(!j){['cSite','cS2','cAi','cCy','cDe','cGi','cSe','tSite','tAi','tCy','tDe','tGi','tSe'].forEach(i=>put(i));$('since').innerHTML=T('এখন দেখা যাচ্ছে না','Not available now');return}
- const d=j.days[6],o=j.total,s=d.site;put('cSite',s);put('cS2',s);put('cAi',d.ai);put('cCy',d.cyber);put('cDe',d.decision||0);put('cGi',d.gis||0);put('cSe',d.services||0);put('tSite',o.site);put('tAi',o.ai);put('tCy',o.cyber);put('tDe',o.decision||0);put('tGi',o.gis||0);put('tSe',o.services||0);
+ if(!j){['cSite','cS2','cAi','cCy','cDe','cGi','cSe','cEx','cWr','cPr','tSite','tAi','tCy','tDe','tGi','tSe','tEx','tWr','tPr'].forEach(i=>put(i));$('since').innerHTML=T('এখন দেখা যাচ্ছে না','Not available now');return}
+ const d=j.days[6],o=j.total,s=d.site;put('cSite',s);put('cS2',s);put('cAi',d.ai);put('cCy',d.cyber);put('cDe',d.decision||0);put('cGi',d.gis||0);put('cSe',d.services||0);put('cEx',d.excel||0);put('tEx',o.excel||0);put('cWr',d.writing||0);put('tWr',o.writing||0);put('cPr',d.procurement||0);put('tPr',o.procurement||0);put('tSite',o.site);put('tAi',o.ai);put('tCy',o.cyber);put('tDe',o.decision||0);put('tGi',o.gis||0);put('tSe',o.services||0);
  $('cHero').hidden=s<20;$('cHero').innerHTML=T(`আজ ${bnD(s)} জন এসেছেন, দেখুন`,`${s} visitors today`);
  $('since').innerHTML=T('গণনা শুরু ২৬ ডিসেম্বর ২০২৬। একজনকে দিনে একবারই ধরা হয়।','Counting since 26 December 2026. Each person is counted once a day.');
- const rows=j.days.map(x=>x.day<'2026-12-26'?[x.day,null,null]:[x.day,x.site,x.ai+x.cyber+(x.decision||0)+(x.gis||0)+(x.services||0)]);
+ const rows=j.days.map(x=>x.day<'2026-12-26'?[x.day,null,null]:[x.day,x.site,x.ai+x.cyber+(x.decision||0)+(x.gis||0)+(x.services||0)+(x.excel||0)+(x.writing||0)+(x.procurement||0)]);
  const mx=Math.max(4,...rows.flatMap(r=>[r[1]||0,r[2]||0]));$('chart').innerHTML=rows.map(r=>r[1]==null?'<div></div>':`<div><i style="height:${r[1]/mx*82}%"><span>${N(r[1])}</span></i><i style="height:${r[2]/mx*82}%"><span>${N(r[2])}</span></i></div>`).join('');
  const wd=(k,l)=>new Date(k+'T06:00:00Z').toLocaleDateString(l,{weekday:'short',timeZone:'Asia/Dhaka'});$('days').innerHTML=rows.map((r,i)=>`<span>${i==6?T('আজ','Today'):T(wd(r[0],'bn-BD'),wd(r[0],'en-GB'))}</span>`).join('');
  $('chart').setAttribute('aria-label',rows.filter(r=>r[1]!=null).map(r=>`${r[0]}: ${r[1]} visitors, ${r[2]} readers`).join('; '))};
