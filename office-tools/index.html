@@ -131,4 +131,4 @@ $("p-o").innerHTML=OFF.map((x,i)=>`<option value="${i}">${x}</option>`).join("")
 const runP=()=>{const a=numv("p-a"),y=numv("p-y"),r=numv("p-r"),o=$("p-out");if(!(a>0)||isNaN(y)||isNaN(r)){o.innerHTML='<p class="err">টাকার ঘরে শুধু সংখ্যা লিখুন।</p>';return}const L=methods({o:+$("p-o").value,k:+$("p-k").value,a,yc:y,yr:r,u:+$("p-u").value}),G=L.filter(x=>x.ok),B=L.filter(x=>!x.ok),li=x=>`<li><b>${x.n}</b><span>${x.w} [বিধি ${x.v}]</span></li>`;
 o.innerHTML=`<p class="big">${tk(a)}: ${G[0]?.n||"কোনো পদ্ধতি মিলছে না"}</p>${G.length>1?"<p>এগুলোর যেকোনোটা নেওয়া যায়, ওপরেরটা সবচেয়ে সহজ।</p>":""}<ul class="ms">${G.map(li).join("")}</ul><details><summary>কোনগুলো এখানে চলবে না, কেন</summary><ul class="ms">${B.map(li).join("")}</ul></details>`};
 ["p-o","p-k","p-a","p-u","p-y","p-r"].forEach(i=>$(i).oninput=runP);runP();show()}
-</script><script src="../count.js?v=2" defer></script><script src="/site.js?v=2" data-sb></script></body></html>
+</script><script src="../count.js?v=3" defer></script><script src="/site.js?v=2" data-sb></script></body></html>
