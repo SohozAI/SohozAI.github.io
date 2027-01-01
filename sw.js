@@ -1,5 +1,5 @@
 // একবার খোলা পাতা ইন্টারনেট ছাড়াও খোলে। নেট থাকলে সব সময় নতুনটাই আসে।
-const C='sohozai-2',OWN=/^\/($|index\.html|(ai-training|cyber-security|decision-making|gis|services|excel|office-writing|procurement|office-tools|situations|data|ai-lab|fonts|img)\/|(count|site)\.js)/;
+const C='sohozai-2',OWN=/^\/($|index\.html|(ai-training|cyber-security|decision-making|gis|services|excel|office-writing|procurement|office-tools|situations|data|ai-lab|road|fonts|img)\/|(count|site)\.js)/;
 const key=u=>{const x=new URL(u);x.hash='';if(!/^\/img\//.test(x.pathname))x.search='';return x.href.replace(/index\.html$/,'')};
 const put=async(r,s)=>{if(s&&s.status===200&&s.type==='basic')await(await caches.open(C)).put(key(r.url||r),s)};
 self.addEventListener('install',()=>self.skipWaiting());
